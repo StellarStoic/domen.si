@@ -890,23 +890,51 @@
 /* ---- narrow ----------------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
+    /* No grid on a phone. With the body row pinned to minmax(0, 1fr) and the panes set to
+       overflow: visible, the content grew past its row and painted underneath the player bar — the station
+       card ended up behind the transport bar, and a single "auto" row still collapsed to 8 px while a
+       2262 px column scrolled through it. A plain column in normal flow has no rows to collapse and
+       nothing to stack: the player is simply the last thing in the scroll, covering nothing. */
     .radio-view {
+        display: flex;
+        flex-direction: column;
         overflow-y: auto;
     }
 
+    .radio-view > * {
+        flex: 0 0 auto;
+    }
+
     .radio-right {
-        grid-template-rows: auto auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 0;
     }
 
     .radio-view__body {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
         overflow: visible;
+        min-height: 0;
     }
 
     .radio-pane {
         overflow: visible;
         max-height: none;
+        min-width: 0;
+    }
+
+    .radio-detail,
+    .radio-contribute,
+    .radio-api {
+        min-width: 0;
+    }
+
+    /* the player is in the flow at the end of the view: reachable, covering nothing */
+    .radio-player {
+        position: static;
     }
 }
 
@@ -939,6 +967,27 @@
     .radio-form__field--homepage,
     .radio-form__field--favicon {
         grid-column: span 1;
+    }
+
+    /* Three columns in 320px left the middle one at zero width, so the change description ran one
+       character per line — "written vertically". One column, stacked, reads normally. */
+    .radio-history__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        align-items: start;
+    }
+
+    /* the field name is short, the value is not: give the value the room */
+    .radio-rows {
+        grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
+    }
+
+    .radio-history__when {
+        white-space: normal;
+    }
+
+    .radio-history__row .radio-button {
+        justify-self: start;
     }
 
     .radio-player {
