@@ -204,6 +204,14 @@ async function loadPodcastInterests(interest) {
             podcastList: listed
         },
         {
+            id: 'radio-explorer',
+            name: 'RADIO EXPLORER',
+            description: 'Search thousands of radio stations, read the directory\'s own answer, and contribute '
+                + 'to it: covers, homepages and station details, posted as domen.si — stations curator.',
+            visible: true,
+            stats: 'radioExplorer'
+        },
+        {
             id: 'pod-inspector',
             name: 'POD INSPECTOR',
             description: 'Paste an episode or feed address and read the publisher\'s own document: '

@@ -1,6 +1,15 @@
-{
-  "id": "podcasts",
-  "name": "PODCASTS",
-  "description": "Podcast subscriptions are loading from the latest Podcast Addict OPML export.",
-  "opmlSource": "assets/img/data/PodcastAddict_OPML_export_20260611_232241.opml"
+﻿{
+    "id": "podcasts",
+    "name": "PODCASTS",
+    "description": "Podcast subscriptions are loading from the latest Podcast Addict OPML export.",
+    "opmlSource": "assets/img/data/PodcastAddict_OPML_export_20260611_232241.opml",
+    "subInterests": [
+        {
+            "id": "radio-explorer",
+            "name": "RADIO EXPLORER",
+            "description": "Search 53,000 radio stations, read the directory's own answer, and contribute: covers, links and station details, posted as domen.si — stations curator.",
+            "stats": "radioExplorer",
+            "visible": true
+        }
+    ]
 }

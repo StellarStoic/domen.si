@@ -38,7 +38,6 @@ import {
     let statsLine = null;
     let listPane = null;
     let detailPane = null;
-    let formPane = null;
     let player = null;
     let playerLabel = null;
 
@@ -53,6 +52,10 @@ import {
         lastRequest: null,
         submitting: false,
         problems: [],
+        tab: 'station',
+        apiLog: [],
+        editingUuid: '',
+        contributeSource: null,
     };
 
     const element = (tag, className, text) => {
@@ -139,19 +142,34 @@ import {
         statusLine.setAttribute('role', 'status');
         statusLine.setAttribute('aria-live', 'polite');
 
-        // --- body: results on the left, whatever was opened on the right
+        // --- body: results on the left, a tabbed column on the right
         const body = element('div', 'radio-view__body');
         listPane = element('div', 'radio-pane radio-pane--list');
         listPane.id = 'radio-list';
+
+        const right = element('div', 'radio-right');
+        const tabs = element('div', 'radio-tabs');
+        tabs.setAttribute('role', 'tablist');
+        for (const [id, label, hint] of [
+            ['station', 'Station', 'what the directory holds'],
+            ['contribute', 'Contribute', 'covers, links, details'],
+            ['api', 'API', 'every request and its answer'],
+        ]) {
+            const tab = element('button', 'radio-tab');
+            tab.type = 'button';
+            tab.dataset.tab = id;
+            tab.setAttribute('role', 'tab');
+            tab.title = hint;
+            tab.appendChild(element('span', 'radio-tab__label', label));
+            tab.addEventListener('click', () => setTab(id));
+            tabs.appendChild(tab);
+        }
         detailPane = element('div', 'radio-pane radio-pane--detail');
         detailPane.id = 'radio-detail';
-        detailPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, vote for it, or curate it.'));
-        formPane = element('div', 'radio-form');
-        formPane.id = 'radio-form';
-        formPane.hidden = true;
-        detailPane.appendChild(formPane);
+        right.appendChild(tabs);
+        right.appendChild(detailPane);
         body.appendChild(listPane);
-        body.appendChild(detailPane);
+        body.appendChild(right);
 
         // --- player
         const bar = element('div', 'radio-player');
@@ -187,7 +205,8 @@ import {
     async function request(url, options = {}) {
         const started = performance.now();
         const method = options.method || (options.body ? 'POST' : 'GET');
-        const record = {url, method, status: 0, ms: 0, ok: false, body: '', json: null};
+        const record = {url, method, status: 0, ms: 0, ok: false, body: '', json: null,
+            requestBody: options.body ? String(options.body) : '', at: new Date().toISOString()};
         try {
             // the method is set explicitly: /json/vote and /json/url are POST endpoints that carry no body,
             // and inferring GET from a missing body made the record claim a POST that never happened
@@ -212,6 +231,10 @@ import {
             record.error = record.body;
         }
         state.lastRequest = record;
+        // the log is the point of the API tab: what was asked, what came back, and how long it took
+        state.apiLog.unshift(record);
+        state.apiLog.length = Math.min(state.apiLog.length, 40);
+        if (state.tab === 'api') renderApiPane();
         return record;
     }
 
@@ -334,16 +357,44 @@ import {
     async function openStation(station) {
         state.selected = station;
         state.history = [];
-        formPane.hidden = true;
-        renderDetail();
+        state.contributeSource = null;
+        state.editingUuid = '';
+        setTab('station');
     }
 
-    function renderDetail() {
-        const station = state.selected;
+    /* ---------------------------------------------------------------- tabs ---------------------------- */
+
+    function setTab(tab) {
+        state.tab = tab;
+        for (const chip of root.querySelectorAll('.radio-tab')) {
+            const active = chip.dataset.tab === tab;
+            chip.classList.toggle('is-active', active);
+            chip.setAttribute('aria-selected', String(active));
+        }
+        renderPane();
+    }
+
+    function renderPane() {
+        if (!detailPane) return;
         detailPane.textContent = '';
+        if (state.tab === 'api') { renderApiPane(); return; }
+        if (state.tab === 'contribute') { renderContributePane(state.contributeSource); return; }
+        renderStationPane();
+    }
+
+    function startContribution(station) {
+        state.contributeSource = station || null;
+        state.editingUuid = station?.uuid || '';
+        setTab('contribute');
+    }
+
+    /* ---------------------------------------------------------------- the station --------------------- */
+
+    function renderStationPane() {
+        const station = state.selected;
         if (!station) {
-            detailPane.appendChild(element('p', 'radio-empty', 'Search, then open a station.'));
-            detailPane.appendChild(formPane);
+            detailPane.appendChild(element('p', 'radio-empty',
+                'Search, then open a station to read it, play it, vote for it, or contribute to its entry.'));
             return;
         }
 
@@ -388,8 +439,8 @@ import {
         actions.appendChild(button('Copy stream URL', () => copyText(station.resolvedUrl, 'stream URL copied')));
         actions.appendChild(button('Vote for it', () => voteStation(station)));
         actions.appendChild(button('History', () => loadHistory(station), {id: 'radio-history'}));
-        actions.appendChild(button('Curate this station', () => openForm(station), {tone: 'primary'}));
-        actions.appendChild(button('Add a new station', () => openForm(null)));
+        actions.appendChild(button('Contribute to this entry', () => startContribution(station), {tone: 'primary'}));
+        actions.appendChild(button('Add a new station', () => startContribution(null)));
         card.appendChild(actions);
 
         const historyBox = element('div', 'radio-history');
@@ -398,13 +449,12 @@ import {
 
         const raw = element('details', 'radio-raw');
         raw.appendChild(element('summary', '', 'the record as the API returned it'));
-        const pre = element('pre', 'radio-code');
+        const pre = element('code', 'radio-code');
         pre.textContent = JSON.stringify(station.raw, null, 2);
         raw.appendChild(pre);
         card.appendChild(raw);
 
         detailPane.appendChild(card);
-        detailPane.appendChild(formPane);
         if (state.history.length) renderHistory();
     }
 
@@ -442,7 +492,7 @@ import {
             if (state.selected && change.url !== state.selected.raw.url) diff.push(`url ${change.url}`);
             if (state.selected && change.tags !== state.selected.raw.tags) diff.push(`tags ${change.tags}`);
             row.appendChild(element('span', 'radio-history__what', diff.length ? diff.join(' · ') : 'same name, url and tags as now'));
-            row.appendChild(button('Restore these values', () => openForm(normaliseStation(change)), {tone: 'ghost'}));
+            row.appendChild(button('Restore these values', () => startContribution(normaliseStation(change)), {tone: 'ghost'}));
             box.appendChild(row);
         }
     }
@@ -483,90 +533,145 @@ import {
 
     /* ---------------------------------------------------------------- curation ------------------------ */
 
-    function openForm(source) {
-        formPane.hidden = false;
-        formPane.textContent = '';
+    /**
+     * The contribution pane: everything the directory accepts, grouped the way a person thinks about it,
+     * with the exact JSON body shown before it is sent and the API's own answer afterwards.
+     *
+     * Covers, links and details are all here because they are all the same POST /json/add: the directory
+     * has no per-field route, so the whole station is written at once — and for an existing station that
+     * means a new version, not a patch.
+     */
+    function renderContributePane(source) {
         const editing = Boolean(source && source.uuid);
-        state.editingUuid = editing ? source.uuid : '';
         const value = source ? {
-            stationuuid: source.uuid,
-            name: source.raw.name || source.name,
-            url: source.raw.url || source.url,
-            homepage: source.raw.homepage || source.homepage,
-            favicon: source.raw.favicon || source.favicon,
-            countrycode: source.raw.countrycode || source.countrycode,
-            state: source.raw.state || source.state,
-            language: source.raw.language || source.language,
-            tags: Array.isArray(source.tags) ? source.tags.join(',') : String(source.raw ? source.raw.tags || '' : ''),
-            geo_lat: source.raw && source.raw.geo_lat != null ? String(source.raw.geo_lat) : '',
-            geo_long: source.raw && source.raw.geo_long != null ? String(source.raw.geo_long) : '',
+            name: source.raw?.name ?? source.name ?? '',
+            url: source.raw?.url ?? source.url ?? '',
+            homepage: source.raw?.homepage ?? source.homepage ?? '',
+            favicon: source.raw?.favicon ?? source.favicon ?? '',
+            countrycode: source.raw?.countrycode ?? source.countrycode ?? '',
+            state: source.raw?.state ?? source.state ?? '',
+            language: source.raw?.language ?? source.language ?? '',
+            tags: Array.isArray(source.tags) ? source.tags.join(',') : String(source.raw?.tags ?? ''),
+            geo_lat: source.raw?.geo_lat != null ? String(source.raw.geo_lat) : '',
+            geo_long: source.raw?.geo_long != null ? String(source.raw.geo_long) : '',
         } : {};
 
-        formPane.appendChild(element('h4', 'radio-form__title', editing ? `Update ${value.name}` : 'Add a station'));
+        const box = element('div', 'radio-contribute');
+        box.appendChild(element('h3', 'radio-contribute__title', editing ? `Update ${value.name || 'this station'}` : 'Add a station'));
 
-        formPane.appendChild(element('p', 'radio-form__note', editing
-            ? 'The directory has no edit route: a station posted with its own id is written as a new version of that station, and the old version stays in its history for 30 days.'
-            : 'A new station goes into the directory under this name. Every field below is the API\'s own.'));
+        const notice = element('p', 'radio-contribute__note');
+        notice.textContent = editing
+            ? 'The directory has no per-field edit route. Everything posted here becomes a new version of this station, and the previous version stays in its history for 30 days — so check the fields you are not changing.'
+            : 'A new entry in the directory. Covers, homepages and details all travel in the same POST, so nothing here is optional in a second step.';
+        box.appendChild(notice);
 
-        const fields = [
-            ['name', 'Name (required)', 'text'],
-            ['url', 'Stream URL (required)', 'text'],
-            ['homepage', 'Homepage', 'text'],
-            ['favicon', 'Favicon URL', 'text'],
-            ['countrycode', 'Country code (SI)', 'text'],
-            ['state', 'State / region', 'text'],
-            ['language', 'Language', 'text'],
-            ['tags', 'Tags, comma separated', 'text'],
-            ['geo_lat', 'Latitude', 'text'],
-            ['geo_long', 'Longitude', 'text'],
-        ];
         const inputs = {};
-        const grid = element('div', 'radio-form__grid');
-        for (const [key, label, type] of fields) {
-            const wrap = element('label', `radio-form__field radio-form__field--${key}`);
-            wrap.appendChild(element('span', 'radio-form__label', label));
-            const input = element('input', 'radio-form__input');
-            input.type = type;
+        const field = (key, label, options = {}) => {
+            const wrap = element('label', `radio-field radio-field--${key}`);
+            wrap.appendChild(element('span', 'radio-field__label', label));
+            const input = element(options.multiline ? 'textarea' : 'input', 'radio-field__input');
+            if (options.multiline) input.rows = 3;
+            input.type = 'text';
             input.id = `radio-field-${key}`;
             input.value = value[key] || '';
-            input.addEventListener('input', preview);
+            input.placeholder = options.placeholder || '';
+            input.spellcheck = false;
+            input.autocomplete = 'off';
+            input.addEventListener('input', () => { preview(); if (key === 'favicon') paintCover(); });
             inputs[key] = input;
             wrap.appendChild(input);
-            grid.appendChild(wrap);
-        }
-        formPane.appendChild(grid);
+            if (options.hint) wrap.appendChild(element('span', 'radio-field__hint', options.hint));
+            return wrap;
+        };
 
-        const previewBox = element('pre', 'radio-code radio-form__preview');
+        const group = (title, hint, children) => {
+            const section = element('fieldset', 'radio-group');
+            section.appendChild(element('legend', 'radio-group__title', title));
+            if (hint) section.appendChild(element('p', 'radio-group__hint', hint));
+            const grid = element('div', 'radio-group__grid');
+            for (const child of children) grid.appendChild(child);
+            section.appendChild(grid);
+            return section;
+        };
+
+        // --- identity
+        box.appendChild(group('Station', 'The two fields the directory insists on.', [
+            field('name', 'Name', {placeholder: 'Radio Student'}),
+            field('url', 'Stream URL', {placeholder: 'https://stream.example.com:8000/live'}),
+        ]));
+
+        // --- links and artwork, with the cover shown rather than described
+        const cover = element('div', 'radio-cover');
+        const coverImage = element('img', 'radio-cover__image');
+        coverImage.alt = 'cover preview';
+        coverImage.addEventListener('error', () => { coverImage.removeAttribute('src'); coverImage.classList.add('is-missing'); });
+        coverImage.addEventListener('load', () => coverImage.classList.remove('is-missing'));
+        const coverNote = element('p', 'radio-cover__note', 'A cover is the favicon URL the directory stores. Paste one and it is shown here before anything is sent.');
+        cover.appendChild(coverImage);
+        cover.appendChild(coverNote);
+
+        box.appendChild(group('Links and cover', 'The homepage a listener lands on, and the image the directory shows.', [
+            field('homepage', 'Homepage', {placeholder: 'https://www.radiostudent.si/'}),
+            field('favicon', 'Cover / favicon URL', {placeholder: 'https://…/logo.png', hint: 'jpg, png or webp — the directory keeps the address, not the file'}),
+            cover,
+        ]));
+
+        // --- place and tags
+        box.appendChild(group('Place and tags', 'Where the station is, what it speaks, how it is filed.', [
+            field('countrycode', 'Country code', {placeholder: 'SI'}),
+            field('state', 'State / region', {placeholder: 'Ljubljana'}),
+            field('language', 'Language', {placeholder: 'slovene'}),
+            field('tags', 'Tags', {placeholder: 'college, alternative, talk', hint: 'comma separated; lower case and duplicates are tidied before sending'}),
+        ]));
+
+        box.appendChild(group('On the map (optional)', 'Decimal degrees, if the station publishes a location.', [
+            field('geo_lat', 'Latitude', {placeholder: '46.0569'}),
+            field('geo_long', 'Longitude', {placeholder: '14.5058'}),
+        ]));
+
+        const previewBox = element('code', 'radio-code radio-contribute__payload');
         previewBox.id = 'radio-payload';
-        formPane.appendChild(element('h5', 'radio-form__subtitle', 'What will be sent'));
-        formPane.appendChild(previewBox);
+        box.appendChild(element('h4', 'radio-contribute__subtitle', 'What will be sent'));
+        box.appendChild(previewBox);
 
         const problemsBox = element('ul', 'radio-problems');
         problemsBox.id = 'radio-problems';
-        formPane.appendChild(problemsBox);
+        box.appendChild(problemsBox);
 
-        const actions = element('div', 'radio-form__actions');
+        const actions = element('div', 'radio-contribute__actions');
         const send = element('button', 'radio-button radio-button--primary', editing ? 'Send this update' : 'Add this station');
         send.type = 'button';
         send.id = 'radio-submit';
         send.addEventListener('click', () => submitStation(inputs, editing));
+        const duplicate = element('button', 'radio-button radio-button--ghost', 'Is this stream already listed?');
+        duplicate.type = 'button';
+        duplicate.id = 'radio-duplicate';
+        duplicate.addEventListener('click', () => checkDuplicate(inputs));
         const cancel = element('button', 'radio-button radio-button--ghost', 'Cancel');
         cancel.type = 'button';
-        cancel.addEventListener('click', () => {
-            formPane.hidden = true;
-            formPane.textContent = '';
-        });
+        cancel.addEventListener('click', () => setTab('station'));
         actions.appendChild(send);
+        actions.appendChild(duplicate);
         actions.appendChild(cancel);
-        formPane.appendChild(actions);
+        box.appendChild(actions);
 
         const answer = element('div', 'radio-answer');
         answer.id = 'radio-answer';
-        formPane.appendChild(answer);
+        box.appendChild(answer);
+
+        const duplicateBox = element('div', 'radio-duplicate-result');
+        duplicateBox.id = 'radio-duplicate-result';
+        box.appendChild(duplicateBox);
+
+        function paintCover() {
+            const address = inputs.favicon.value.trim();
+            if (!address) { coverImage.removeAttribute('src'); coverImage.classList.add('is-missing'); return; }
+            coverImage.src = address;
+        }
 
         function preview() {
             const built = buildStationPayload({
-                stationuuid: value.stationuuid,
+                stationuuid: state.editingUuid,
                 ...Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.value])),
             });
             state.problems = built.problems;
@@ -581,12 +686,44 @@ import {
             return built;
         }
 
-        inputs.name.addEventListener('keydown', event => {
-            if (event.key === 'Enter') submitStation(inputs, editing);
-        });
+        detailPane.appendChild(box);
         preview();
-        formPane.scrollIntoView({block: 'nearest'});
-        inputs.name.focus();
+        paintCover();
+        const first = inputs.name;
+        if (first) { first.focus(); first.setSelectionRange?.(first.value.length, first.value.length); }
+    }
+
+    /** "Is this stream already listed?" — the directory can answer that itself, before a duplicate is made. */
+    async function checkDuplicate(inputs) {
+        const box = document.getElementById('radio-duplicate-result');
+        const url = inputs.url.value.trim();
+        if (!box) return;
+        box.textContent = '';
+        if (!url) { box.appendChild(element('p', 'radio-note', 'a stream URL is needed to look it up')); return; }
+        box.appendChild(element('p', 'radio-note', 'asking the directory…'));
+        const record = await request(`${API_HOST}/json/stations/byurl?url=${encodeURIComponent(url)}`);
+        box.textContent = '';
+        const found = Array.isArray(record.json) ? record.json : [];
+        if (!found.length) {
+            box.appendChild(element('p', 'radio-note', record.error
+                ? `the lookup did not complete: ${record.error}`
+                : 'no station in the directory carries that stream URL — a new entry would not duplicate one'));
+            return;
+        }
+        box.appendChild(element('p', 'radio-note', `${found.length} station${found.length === 1 ? '' : 's'} already use that URL:`));
+        for (const raw of found.slice(0, 5)) {
+            const station = normaliseStation(raw);
+            const row = element('div', 'radio-row radio-row--compact');
+            const text = element('div', 'radio-row__text');
+            text.appendChild(element('p', 'radio-row__name', station.name));
+            text.appendChild(element('p', 'radio-row__meta', [station.country, streamLabel(station), station.uuid].filter(Boolean).join(' · ')));
+            row.appendChild(text);
+            const openIt = element('button', 'radio-button radio-button--small', 'Open it');
+            openIt.type = 'button';
+            openIt.addEventListener('click', () => { openStation(station); setTab('station'); });
+            row.appendChild(openIt);
+            box.appendChild(row);
+        }
     }
 
     async function submitStation(inputs, editing) {
@@ -603,7 +740,8 @@ import {
         const answerBox = document.getElementById('radio-answer');
         if (answerBox) {
             answerBox.textContent = '';
-            answerBox.appendChild(element('p', 'radio-answer__pending', `sending as ${curatorNote(editing ? 'update' : 'new station')}…`));
+            answerBox.appendChild(element('p', 'radio-answer__line radio-answer__line--meta',
+                `sending as ${curatorNote(editing ? 'update' : 'new station')}…`));
         }
         const record = await request(`${API_HOST}/json/add`, {method: 'POST', body: JSON.stringify(built.payload)});
         state.submitting = false;
@@ -618,11 +756,86 @@ import {
             answerBox.appendChild(element('p', 'radio-answer__line', `station id ${answer.uuid}`));
             const view = button('Open the station as the directory now has it', async () => {
                 const fresh = await request(`${API_HOST}/json/stations/byuuid/${answer.uuid}`);
-                if (Array.isArray(fresh.json) && fresh.json.length) openStation(normaliseStation(fresh.json[0]));
+                if (Array.isArray(fresh.json) && fresh.json.length) { openStation(normaliseStation(fresh.json[0])); setTab('station'); }
             });
             answerBox.appendChild(view);
         }
         setStatus(answer.ok ? `the directory accepted it: ${answer.message}` : `the directory refused it: ${answer.message}`, answer.ok ? 'good' : 'bad');
+        if (state.tab === 'api') renderApiPane();
+    }
+
+    /* ---------------------------------------------------------------- the API tab --------------------- */
+
+    /**
+     * Every request this tool made, newest first, with what was sent and what came back.
+     *
+     * This is the answer to "I want to see the API response": not a summary of it, the body, exactly as the
+     * directory wrote it — because the interesting failures are the ones a summary smooths over.
+     */
+    function renderApiPane() {
+        if (!detailPane) return;
+        detailPane.textContent = '';
+        const box = element('div', 'radio-api');
+        const head = element('div', 'radio-api__head');
+        head.appendChild(element('h3', 'radio-api__title', `API calls (${state.apiLog.length})`));
+        const copy = button('Copy log', () => copyText(apiLogText(), 'the log is on the clipboard'));
+        const clear = button('Clear', () => { state.apiLog = []; renderApiPane(); });
+        head.appendChild(copy);
+        head.appendChild(clear);
+        box.appendChild(head);
+
+        if (!state.apiLog.length) {
+            box.appendChild(element('p', 'radio-empty', 'Nothing yet. Search, open a station, vote, or contribute — every call lands here with its answer.'));
+            detailPane.appendChild(box);
+            return;
+        }
+
+        for (const record of state.apiLog) {
+            const row = element('details', 'radio-api__row');
+            const summary = element('summary', 'radio-api__summary');
+            summary.appendChild(element('span', `radio-api__status radio-api__status--${record.error ? 'bad' : record.ok ? 'good' : 'warn'}`,
+                record.error ? 'ERR' : String(record.status)));
+            summary.appendChild(element('span', 'radio-api__method', record.method));
+            summary.appendChild(element('span', 'radio-api__path', `${record.url.replace(API_HOST, '').split('?')[0]}`));
+            summary.appendChild(element('span', 'radio-api__ms', `${record.ms} ms`));
+            row.appendChild(summary);
+
+            const body = element('div', 'radio-api__body');
+            body.appendChild(element('p', 'radio-api__line', record.url));
+            if (record.requestBody) {
+                body.appendChild(element('h5', 'radio-api__subtitle', 'sent'));
+                const sent = element('code', 'radio-code');
+                sent.textContent = pretty(record.requestBody);
+                body.appendChild(sent);
+            }
+            body.appendChild(element('h5', 'radio-api__subtitle', 'received'));
+            const received = element('code', 'radio-code');
+            received.textContent = record.error ? record.error : pretty(record.body);
+            body.appendChild(received);
+            row.appendChild(body);
+            box.appendChild(row);
+        }
+        detailPane.appendChild(box);
+    }
+
+    function pretty(text) {
+        try {
+            return JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+            return String(text || '');
+        }
+    }
+
+    function apiLogText() {
+        const lines = [`RADIO EXPLORER — API log — ${nowIso()}`, ''];
+        for (const record of state.apiLog) {
+            lines.push(`${record.method} ${record.url}`);
+            lines.push(`  → ${record.error ? `did not complete: ${record.error}` : `${record.status} in ${record.ms} ms`}`);
+            if (record.requestBody) lines.push('  sent:', pretty(record.requestBody).split('\n').map(l => `    ${l}`).join('\n'));
+            lines.push('  received:', pretty(record.error || record.body).split('\n').map(l => `    ${l}`).join('\n'));
+            lines.push('');
+        }
+        return lines.join('\n');
     }
 
     /* ---------------------------------------------------------------- clipboard ------------------------ */
@@ -735,9 +948,11 @@ import {
         state.history = [];
         state.lastAnswer = null;
         listPane.textContent = '';
-        listPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, vote for it, or curate it.'));
-        renderDetail();
-        formPane.hidden = true;
+        listPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, vote for it, or contribute to its entry.'));
+        state.apiLog = [];
+        state.contributeSource = null;
+        state.editingUuid = '';
+        setTab('station');
         setStatus('');
         player.pause();
         player.removeAttribute('src');
