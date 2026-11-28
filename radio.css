@@ -224,6 +224,63 @@
     gap: 12px;
 }
 
+/* ---- results mode ------------------------------------------------------------------------------
+
+   A search that has answered is not a form any more. The headings, the fields and the directory totals
+   step aside so the cell holds the count and the stations; BACK stays exactly where it was, because it
+   leaves the cell and has nothing to do with the search. The right column only appears once a station is
+   opened, so the list gets the whole width until then. */
+
+.radio-view.is-results .radio-view__titles,
+.radio-view.is-results .radio-search,
+.radio-view.is-results .radio-stats {
+    display: none;
+}
+
+.radio-view.is-results .radio-view__head {
+    justify-content: flex-end;
+    padding-bottom: 2px;
+}
+
+.radio-view.is-results .radio-resultsbar {
+    display: flex;
+}
+
+.radio-view.is-results .radio-view__body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.radio-view.is-results .radio-right {
+    display: none;
+}
+
+.radio-view.is-results.has-station .radio-view__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.radio-view.is-results.has-station .radio-right {
+    display: grid;
+}
+
+.radio-resultsbar {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 8px;
+}
+
+.radio-resultsbar .radio-status {
+    padding: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.radio-resultsbar__again {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+}
+
 /* ---- tabs ------------------------------------------------------------------------------------- */
 
 .radio-tabs {
@@ -936,6 +993,18 @@
     .radio-player {
         position: static;
     }
+
+    .radio-view.is-results.has-station .radio-view__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* the phone head is column-reverse for the search form; in results mode it is one row again so the
+       BACK button sits where it sits on a desktop — top right */
+    .radio-view.is-results .radio-view__head {
+        flex-direction: row;
+        justify-content: flex-end;
+        padding-bottom: 0;
+    }
 }
 
 @media (max-width: 640px) {
@@ -948,6 +1017,7 @@
     .radio-search,
     .radio-stats,
     .radio-status,
+    .radio-resultsbar,
     .radio-view__body,
     .radio-player {
         padding-left: 14px;
@@ -956,8 +1026,15 @@
 
     .radio-search__input { flex: 1 1 100%; }
 
+    /* The title was sharing one line with Play and the vote count in 320 px, so "Christmas FM Non-stop!"
+       broke over three lines. Text first, actions underneath. */
     .radio-row {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .radio-row__actions {
+        justify-content: space-between;
     }
 
     .radio-row__icon { display: none; }

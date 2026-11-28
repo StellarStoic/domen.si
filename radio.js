@@ -137,10 +137,17 @@ import {
 
         statsLine = element('p', 'radio-stats');
         statsLine.id = 'radio-stats';
+        const resultsBar = element('div', 'radio-resultsbar');
         statusLine = element('p', 'radio-status');
         statusLine.id = 'radio-status';
         statusLine.setAttribute('role', 'status');
         statusLine.setAttribute('aria-live', 'polite');
+        const newSearch = element('button', 'radio-button radio-button--ghost radio-resultsbar__again', 'New search');
+        newSearch.type = 'button';
+        newSearch.id = 'radio-new-search';
+        newSearch.addEventListener('click', () => exitResults());
+        resultsBar.appendChild(statusLine);
+        resultsBar.appendChild(newSearch);
 
         // --- body: results on the left, a tabbed column on the right
         const body = element('div', 'radio-view__body');
@@ -190,7 +197,7 @@ import {
         root.appendChild(head);
         root.appendChild(form);
         root.appendChild(statsLine);
-        root.appendChild(statusLine);
+        root.appendChild(resultsBar);
         root.appendChild(body);
         root.appendChild(bar);
         container.appendChild(root);
@@ -268,6 +275,25 @@ import {
 
     /* ---------------------------------------------------------------- search -------------------------- */
 
+    /**
+     * Results mode. Once a search has answered, the page stops being a search form: the headings, the
+     * fields and the directory totals go away, and the cell holds the count and the stations. BACK stays
+     * where it is — it is the way out of the cell, not part of the search.
+     */
+    function enterResults() {
+        state.mode = 'results';
+        root.classList.add('is-results');
+        document.getElementById('radio-new-search')?.focus({preventScroll: true});
+    }
+
+    function exitResults() {
+        state.mode = 'search';
+        root.classList.remove('is-results', 'has-station');
+        state.selected = null;
+        renderPane();
+        queryField?.focus();
+    }
+
     function setStatus(text, tone) {
         if (!statusLine) return;
         statusLine.textContent = text || '';
@@ -297,6 +323,7 @@ import {
         }
         const batch = record.json.map(normaliseStation);
         state.stations = more ? state.stations.concat(batch) : batch;
+        if (!more && batch.length) enterResults();
         renderList(more);
         setStatus(batch.length
             ? `${state.stations.length} station${state.stations.length === 1 ? '' : 's'} · ${record.ms} ms · sorted by ${orderSelect.options[orderSelect.selectedIndex].text}`
@@ -356,6 +383,7 @@ import {
 
     async function openStation(station) {
         state.selected = station;
+        root.classList.add('has-station');
         state.history = [];
         state.contributeSource = null;
         state.editingUuid = '';
@@ -952,6 +980,8 @@ import {
         state.apiLog = [];
         state.contributeSource = null;
         state.editingUuid = '';
+        root.classList.remove('is-results', 'has-station');
+        state.mode = 'search';
         setTab('station');
         setStatus('');
         player.pause();
@@ -975,7 +1005,8 @@ import {
 
     function close() {
         state.open = false;
-        if (root) root.hidden = true;
+        if (root) { root.hidden = true; root.classList.remove('is-results', 'has-station'); }
+        state.mode = 'search';
         container?.classList.remove('has-radio');
         // only take the panel away if it is still showing this tool's description
         const panel = document.getElementById('info-panel');
