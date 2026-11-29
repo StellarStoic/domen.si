@@ -1009,7 +1009,7 @@ def compose(spec, lang):
         "lang": lang,
         "title": spec["title"][lang],
         "standfirst": spec["standfirst"][lang],
-        "author": "Domen",
+        "author": "AI",
         "dateISO": "2026-11-29",
         "date": {"sl": "29. november 2026", "en": "29 November 2026"}[lang],
         "blocks": blocks,

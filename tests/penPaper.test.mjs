@@ -138,6 +138,12 @@ test('validate() refuses a document the view cannot render', () => {
     assert.ok(problems.some(p => p.includes('read') && p.includes('no article id')));
 });
 
+test('the byline is AI, on every piece and in both languages', () => {
+    for (const {entry, lang, doc} of DOCS) {
+        assert.equal(doc.author, 'AI', `${entry.id}/${lang}`);
+    }
+});
+
 test('every figure and download the article points at exists in the repo', () => {
     for (const {doc} of DOCS) {
         for (const block of doc.blocks) {
