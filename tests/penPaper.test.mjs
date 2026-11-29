@@ -95,23 +95,26 @@ test('paths and language pairs', () => {
 });
 
 test('validate() accepts every shipped article, in both languages', () => {
-    assert.equal(DOCS.length, 4, 'two pieces, each in two languages');
+    assert.equal(DOCS.length, 6, 'three pieces, each in two languages');
     for (const {entry, lang, doc} of DOCS) {
         assert.deepEqual(validate(doc), [], `${entry.id}/${lang}`);
         assert.equal(doc.id, entry.id);
         assert.equal(doc.lang, lang);
     }
     const ids = new Set(DOCS.map(d => d.doc.id));
-    assert.deepEqual([...ids].sort(), ['afere-2026', 'mediji-2026']);
+    assert.deepEqual([...ids].sort(), ['afere-2026', 'mediji-2026', 'uredba-2025-1707']);
 });
 
-test('each piece points at the other with a read block', () => {
+test('the paired pieces point at each other; a standalone essay points at nothing', () => {
     for (const {entry, lang, doc} of DOCS) {
         const reads = doc.blocks.filter(b => b.t === 'read');
-        assert.equal(reads.length, 1, `${entry.id}/${lang} names the other piece once`);
-        const other = reads[0].article;
-        assert.notEqual(other, entry.id, 'it points at the other piece, not itself');
-        assert.ok(DOCS.some(d => d.doc.id === other), 'and that piece exists');
+        if (entry.pair) {
+            assert.equal(reads.length, 1, `${entry.id}/${lang} names the other piece once`);
+            assert.notEqual(reads[0].article, entry.id, 'it points at the other piece, not itself');
+            assert.ok(DOCS.some(d => d.doc.id === reads[0].article), 'and that piece exists');
+        } else {
+            assert.equal(reads.length, 0, `${entry.id}/${lang} stands alone`);
+        }
     }
 });
 
@@ -148,8 +151,8 @@ test('every figure and download the article points at exists in the repo', () =>
     }
 });
 
-test('the shelf lists two pieces, each in both languages with its own PDF', () => {
-    assert.equal(shelfIndex.articles.length, 2);
+test('the shelf lists three pieces, each in both languages with its own PDF', () => {
+    assert.equal(shelfIndex.articles.length, 3);
     for (const entry of shelfIndex.articles) {
         assert.deepEqual(entry.languages, ['sl', 'en']);
         for (const lang of entry.languages) {
@@ -159,7 +162,9 @@ test('the shelf lists two pieces, each in both languages with its own PDF', () =
         assert.ok(shelfIndex.note?.sl && shelfIndex.note?.en, 'the shelf carries its own note');
     }
     const pdfs = shelfIndex.articles.flatMap(e => Object.values(e.pdf));
-    assert.equal(new Set(pdfs).size, 4, 'four PDFs, no name reused');
+    assert.equal(new Set(pdfs).size, 6, 'six PDFs, no name reused');
+    const paired = shelfIndex.articles.filter(a => a.pair).map(a => a.id);
+    assert.deepEqual(paired, ['mediji-2026', 'afere-2026'], 'the two media pieces are the pair');
 });
 
 test('the board wires the cube to the view', () => {

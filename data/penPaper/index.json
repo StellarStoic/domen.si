@@ -30,7 +30,8 @@
    "figures": {
     "sl": "assets/pen-paper/mediji-os-sl.png",
     "en": "assets/pen-paper/media-axis-en.png"
-   }
+   },
+   "pair": true
   },
   {
    "id": "afere-2026",
@@ -62,11 +63,45 @@
    "figures": {
     "sl": "assets/pen-paper/korupcija-sl.png",
     "en": "assets/pen-paper/korupcija-en.png"
-   }
+   },
+   "pair": true
+  },
+  {
+   "id": "uredba-2025-1707",
+   "languages": [
+    "sl",
+    "en"
+   ],
+   "title": {
+    "sl": "Uredba, ki mi v avto vgradi izvršitelja — in nihče mi je ne razloži",
+    "en": "The regulation that installs an enforcer in my car — and nobody explains it"
+   },
+   "standfirst": {
+    "sl": "Državljan Evrope sem, ki ga zanima, kaj se dogaja z njegovim avtomobilom. Ko sem dobil posnetek dveh strani Uradnega lista, sem najprej pomislil, da je ponarejen. Ni. In prav to je težava.",
+    "en": "I am a European citizen who wants to know what is happening to his own car. When a screenshot of two pages of the Official Journal reached me, I assumed it was forged. It is not. That is exactly the problem."
+   },
+   "date": {
+    "sl": "29. november 2026",
+    "en": "29 November 2026"
+   },
+   "dateISO": "2026-11-29",
+   "files": {
+    "sl": "data/penPaper/uredba-2025-1707-sl.json",
+    "en": "data/penPaper/uredba-2025-1707-en.json"
+   },
+   "pdf": {
+    "sl": "downloads/uredba-2025-1707-sl.pdf",
+    "en": "downloads/regulation-2025-1707-en.pdf"
+   },
+   "figures": {
+    "sl": "assets/pen-paper/obm-2025-1707.jpg",
+    "en": "assets/pen-paper/obm-2025-1707.jpg"
+   },
+   "pair": false
   }
  ],
  "note": {
-  "sl": "Dva članka, ki se dopolnjujeta: lastništvo pojasni, kdo lahko pritisne; afere pokažejo, kdo je pritisnil. Oba sta na voljo v slovenščini in angleščini ter kot PDF.",
-  "en": "Two pieces that complete each other: ownership explains who could apply pressure; the affairs show who did. Both exist in Slovene and English and as a PDF."
+  "sl": "Dva članka o medijih, ki se dopolnjujeta — lastništvo pojasni, kdo lahko pritisne, afere pokažejo, kdo je pritisnil — in esej o uredbi, ki mi v avto vgradi izvršitelja. Vse v slovenščini in angleščini ter kot PDF.",
+  "en": "Two pieces on the media that complete each other — ownership explains who could apply pressure, the affairs show who did — plus an essay on the regulation that installs an enforcer in my car. All in Slovene and English, and as PDFs."
  }
 }

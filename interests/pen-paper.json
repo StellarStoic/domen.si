@@ -1,8 +1,8 @@
 {
     "id": "penPaper",
     "name": "PEN & PAPER",
-    "description": "Napisano z viri, v dveh delih: <strong>kdo ima slovenske medije</strong> (lastniške verige, dve karti) in <strong>odmevne korupcijske afere</strong> (kdo se pojavlja, s kakšnim izidom in kdo jih razkriva). Slovensko in angleško, s povezavo do vsake trditve in s PDF.",
-    "descriptionEn": "Written with sources, in two parts: <strong>who owns Slovenian media</strong> (ownership chains, two charts) and <strong>the high-profile corruption affairs</strong> (who appears, with what outcome, and who broke them). Slovene and English, with a link behind every claim and a PDF.",
+    "description": "Napisano z viri: <strong>kdo ima slovenske medije</strong> (lastniške verige, dve karti), <strong>odmevne korupcijske afere</strong> (kdo se pojavlja in kdo jih razkriva) in <strong>esej o uredbi 2025/1707</strong>, ki mi v avto vgradi izvršitelja. Slovensko in angleško, s povezavo do vsake trditve in s PDF.",
+    "descriptionEn": "Written with sources: <strong>who owns Slovenian media</strong> (ownership chains, two charts), <strong>the high-profile corruption affairs</strong> (who appears and who breaks them), and an <strong>essay on Regulation 2025/1707</strong>, which installs an enforcer in my car. Slovene and English, with a link behind every claim and a PDF.",
     "stats": "penPaper",
     "visible": true
 }

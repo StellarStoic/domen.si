@@ -1,0 +1,180 @@
+{
+ "id": "uredba-2025-1707",
+ "lang": "en",
+ "title": "The regulation that installs an enforcer in my car — and nobody explains it",
+ "standfirst": "I am a European citizen who wants to know what is happening to his own car. When a screenshot of two pages of the Official Journal reached me, I assumed it was forged. It is not. That is exactly the problem.",
+ "author": "Domen",
+ "dateISO": "2026-11-29",
+ "date": "29 November 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "What this is",
+   "text": "This is a commentary, not a report. Every number and every quotation in it has been checked against the text of Regulation 2025/1707 in the Official Journal; the opinion about them is mine. The links to the original are at the end."
+  },
+  {
+   "t": "h2",
+   "text": "How I got here"
+  },
+  {
+   "t": "p",
+   "text": "A screenshot reached me: two pages of the Official Journal of the European Union, marked up in yellow and pink. On the left, a vehicle must carry an “inducement method” to ensure that faults in the emissions system get repaired; on the right, the manufacturer picks one of four options, all of which end with the car not starting."
+  },
+  {
+   "t": "p",
+   "text": "My first reaction was that it was forged. Such things circulate; somebody paints three sentences and adds a headline. So I went looking for the original — and the original is real. Commission Implementing Regulation (EU) 2025/1707 of 25 July 2025, published in the Official Journal on 5 September 2025, contains exactly those sentences, with the same numbers. No letter was added and none removed."
+  },
+  {
+   "t": "p",
+   "text": "And that is what bothers me. Not that Europe makes rules — that is its job. What bothers me is that I had to suspect a forgery in order to find out what applies to my own car, and that I had to go into the Official Journal to discover that this is not a conspiracy but an annex to a regulation nobody read."
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/obm-2025-1707.jpg",
+   "alt": "Two pages of the EU Official Journal containing Regulation 2025/1707, marked up in yellow and pink",
+   "caption": "The screenshot I received: the Official Journal pages of Regulation 2025/1707 of 5 September 2025. The colour marks are not mine — the sender added them. Click for full size. Source: Official Journal of the EU, © European Union, 2025; reuse of EU documents is permitted with attribution."
+  },
+  {
+   "t": "h2",
+   "text": "What the regulation actually says"
+  },
+  {
+   "t": "p",
+   "text": "Nothing secret. Just a mechanism, written in a language only type-approval houses read. Let us take it in order:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The car has an **OBM** system that monitors the emissions hardware continuously. If it detects a fault or an interference, the monitoring status is set to “Error”.",
+    "From that moment an **“OBM warning distance” counter** runs, increasing by 0.1 km for every 0.1 km driven with the engine running.",
+    "When the counter passes **2 400 km** (about 1 491 miles), an **inducement method** activates at the start of the next trip — first warnings, then restrictions.",
+    "The manufacturer chooses **one of four** options: **A** — at most 20 engine starts, then none; **B** — one more full tank, i.e. the average range of a tank, then none; **C** — after the next refuelling the car will not start; **D** — fuel lockout, the filler simply will not open.",
+    "After a repair, a **generic scan tool** — not only a franchised dealer — may deactivate the inducement so the car starts; you then get at most **400 km** (about 249 miles) of driving to validate the fix.",
+    "If the fault returns, the counter is set to **2 401 km**, the inducement reactivates at once, and only **3 engine starts** are permitted.",
+    "Exemptions: rescue services, armed forces, civil defence, fire services and police, and only the manufacturer may permanently deactivate it. On hybrids, **zero-emission driving may stay unrestricted**."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Why this bothers me as a citizen"
+  },
+  {
+   "t": "p",
+   "text": "It is not that Europe pursues emissions cheating. It is how it has designed this, and how it tells me about it."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**The presumption of guilt sits in the sensor.** The regulation does not distinguish between a fraudster who removed a filter and a man with a failed sensor. Both are “Error” first, both get the same clock. Until proven otherwise, I am, to the system, a fault rather than an owner.",
+    "**The arithmetic is invisible.** 2,400 km, 400 km and three starts are written in an annex I was never handed. Those figures exist inside my car but not in my language. I will learn what they mean when the car is standing still and refusing to start — the worst possible way to inform anybody.",
+    "**The repair window is too short for real life.** 400 km and then three starts: enough if the workshop is around the corner. Not enough for someone in the countryside, for a family on a journey, for a car that fails on a Sunday night on a motorway between two countries.",
+    "**The fault is inherited.** I can buy a used car already deep into the cycle. The warning history is not part of the documentation a seller must hand me in readable form. I pay for someone else's neglect.",
+    "**The deciding code is neither mine nor public.** What counts as “interference” and what as “fault” is set by the manufacturer's software. Type-approval documentation is not open; I cannot check whether the system distinguishes error from fraud. I have to believe — and belief is not a legal standard.",
+    "**Europe writes the architecture and leaves the menu to industry.** The regulation does not pick one solution; it offers four and lets the manufacturer choose. The citizen therefore does not even know who opted for fuel lockout — Brussels or the badge I drive. Responsibility is spread until it disappears."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "And the bureaucratic irony that irritates me most: the same logic — warn, restrict, refuse to start — has applied for a decade to the AdBlue tank. Instead of simplifying and explaining it, Europe widened it from one tank to *every* monitored fault and *every* suspected interference. The rule became broader and no explanation was produced."
+  },
+  {
+   "t": "h2",
+   "text": "What is good in it"
+  },
+  {
+   "t": "p",
+   "text": "Fairness requires this too, or my anger would be just anger. Three things in the regulation are right:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**A generic diagnostic tool can lift the inducement**, not only a franchised dealer. That is a deliberate choice in favour of independent workshops and of an owner who is not trapped inside one brand.",
+    "**The manufacturer must inform the buyer** about how the warnings and the inducement work — in the manual or otherwise. Weak, because it stops at the manual, but the obligation exists and can be enforced.",
+    "**Exemptions for rescue, fire, police and the armed forces**, and the rule that only the manufacturer may deactivate the system permanently. Somebody thought about vehicles that must not fail."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What I would demand"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**One sheet of explanation in my language**, attached to every new vehicle and every type-approval: what happens, when, with which numbers, and what I am supposed to do. Not an annex; one sheet.",
+    "**A readable warning history** when a used car is sold, available through the standard diagnostic port, not only in the brand's service database.",
+    "**A safe harbour for a fault without fault.** If an authorised inspection confirms a component failed rather than someone interfered, the counter resets without the three-start limit and without the burden of proof landing on me.",
+    "**No fuel lockout on passenger cars.** Option D should stay for commercial fleets or be deleted; a sealed filler is an interference with property that no sensor fault justifies.",
+    "**An appeal that is not at the manufacturer.** Before the car goes silent there must be a route to an independent body — not only to a workshop paid by the party that recorded the fault.",
+    "**Open type-approval documentation** for the OBM and inducement logic, at least the part that decides when a vehicle stops starting. I paid for it; I may know how it works."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Where the original is"
+  },
+  {
+   "t": "p",
+   "text": "Do not believe me and do not believe the screenshot. The original is public and readable: Commission Implementing Regulation (EU) 2025/1707 in the [Official Journal](https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj), in [EUR-Lex by CELEX number](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1707) and as a [machine-readable copy from the Publications Office](http://publications.europa.eu/resource/celex/32025R1707). Its use is governed by the parent [Euro 7 regulation (EU) 2024/1257](https://eur-lex.europa.eu/eli/reg/2024/1257/oj), which applies to new type-approvals of cars and light vans from 29 November 2026 and to all new such vehicles from 29 November 2027. Your 2019 car is not affected by this regulation."
+  },
+  {
+   "t": "p",
+   "text": "I checked every highlighted sentence in the screenshot, one by one, against the original. All are verbatim. That is both good and bad news: good, because the system works and the document is not forged; bad, because a document that decides whether I get to work tomorrow is published in a form only its authors can read. Until that changes, screenshots with pink backgrounds will circulate instead of explanations — and we will believe them, because we have nothing else."
+  },
+  {
+   "t": "h2",
+   "text": "What stays with me"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**The document is not fake; the communication is.** The regulation is real, the screenshot is accurate, the explanation does not exist. That is a problem of access, not of truth.",
+    "**The rule is defensible technically and blind politically.** It punishes a failure exactly like a fraud until the opposite is proven.",
+    "**Proportionality is a question of numbers.** 2,400 km of warning is fair; 400 km and three starts to validate a repair are not.",
+    "**Responsibility must have a name.** If fuel lockout is permitted, it must be clear who chose it — and the citizen needs a route of appeal that is not the seller.",
+    "**Europe defends itself with readability, not with explanation.** One sheet in my own language would do more for trust than ten annexes nobody reads."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "A note on method"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "I read the original in full and compared every highlighted sentence in the screenshot with it; all are verbatim, numbers included (2 400 km, 20 starts, 400 km, 3 starts).",
+    "Regulation 2025/1707 does not itself set its start date; that comes from the parent Euro 7 regulation (EU) 2024/1257 — new type-approvals from 29 November 2026, all new vehicles from 29 November 2027.",
+    "The screenshot is reproduced under the EU's reuse policy for official documents; the credit is under the image. The colour marks are not mine — they were added by whoever sent it to me, which is precisely why I went to check."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Sources"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "Commission Implementing Regulation (EU) 2025/1707 of 25 July 2025 (OJ, 5 Sep 2025) — ELI",
+     "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj"
+    },
+    {
+     "label": "EUR-Lex: CELEX 32025R1707",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1707"
+    },
+    {
+     "label": "Publications Office: machine-readable copy of the act (Cellar)",
+     "url": "http://publications.europa.eu/resource/celex/32025R1707"
+    },
+    {
+     "label": "Regulation (EU) 2024/1257 (Euro 7) — the parent act and its application dates",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj"
+    }
+   ]
+  },
+  {
+   "t": "download",
+   "label": "Download the essay as a PDF",
+   "href": "downloads/regulation-2025-1707-en.pdf"
+  }
+ ]
+}

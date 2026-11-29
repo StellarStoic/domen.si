@@ -47,6 +47,11 @@ L = {
     "kpk2025": "https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf",
     "kpk2024": "https://www.kpk-rs.si/storage/uploads/5a0a2713-69c1-4d8b-b251-c2acb2eee4d9/Letno-poro%C4%8Dilo-2024_WEB.pdf",
     "nakratko": "https://nakratko.online/mediji",
+    # primary sources for the essay
+    "oj_eli": "https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj",
+    "oj_celex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1707",
+    "oj_cellar": "http://publications.europa.eu/resource/celex/32025R1707",
+    "euro7": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj",
     # outlets
     "rtv": "https://www.rtvslo.si/",
     "sta": "https://www.sta.si/",
@@ -679,6 +684,278 @@ def affairs_sections(lang):
     }
 
 
+
+def essay_sections(lang):
+    """The commentary: first person, one citizen, the same facts as the verification — and the argument
+    that the failure is not the clause but the distance between the clause and the person it acts on."""
+    if lang == "sl":
+        return {
+            "intro": [
+                {"t": "note", "title": "Kaj je to", "text":
+                    "To je komentar, ne poročilo. Vsaka številka in vsak citat v njem je preverjen v izvirnem besedilu Uredbe "
+                    "2025/1707 v Uradnem listu EU; mnenje o njih je moje. Povezave do izvirnika so na koncu."},
+                {"t": "h2", "text": "Kako sem prišel do tega"},
+                {"t": "p", "text":
+                    "Dobil sem posnetek dveh strani Uradnega lista Evropske unije, prečrtanih z rumenim in roza. Na levi piše, da mora "
+                    "imeti vozilo »prisilno metodo«, s katero naj bi zagotovili, da se okvare izpušnega sistema popravijo; na desni, "
+                    "da proizvajalec izbere eno od štirih možnosti, ki se končajo tako, da avto ne vžge več."},
+                {"t": "p", "text":
+                    "Moj prvi odziv je bil, da je to ponarejeno. Takšne stvari krožijo; nekdo obarva tri povedi in doda svoj naslov. "
+                    "Zato sem poiskal izvirnik — in izvirnik je resničen. Uredba Komisije (EU) 2025/1707 z dne 25. julija 2025, "
+                    "objavljena v Uradnem listu 5. septembra 2025, vsebuje natanko te povedi, z istimi številkami. Nobena črka ni "
+                    "bila dodana in nobena vzeta."},
+                {"t": "p", "text":
+                    "In prav to me moti. Ne da si Evropa postavlja pravila — to je njeno delo. Moti me, da sem moral dvomiti v "
+                    "ponaredek, da bi izvedel, kaj velja za moj avto, in da sem moral v Uradni list, da bi izvedel, da ne gre za "
+                    "zaroto, ampak za aneks k uredbi, ki je nihče ni prebral."},
+                {"t": "figure", "src": "assets/pen-paper/obm-2025-1707.jpg",
+                 "alt": "Dve strani Uradnega lista EU z Uredbo 2025/1707, z rumenimi in roza oznakami",
+                 "caption": "Posnetek, ki sem ga dobil: strani Uradnega lista EU z Uredbo 2025/1707 z dne 5. 9. 2025. Obarve niso moje — dodal jih je pošiljatelj. Klikni za polno velikost. Vir: Uradni list EU, © Evropska unija, 2025; ponovna uporaba dokumentov EU je dovoljena z navedbo vira."},
+            ],
+            "body": [
+                {"t": "h2", "text": "Kaj v uredbi v resnici piše"},
+                {"t": "p", "text":
+                    "Nič skrivnega. Samo mehanizem, napisan v jeziku, ki ga razumejo samo homologacijske hiše. Preberimo ga po vrsti:"},
+                {"t": "ul", "items": [
+                    "Avto ima sistem **OBM**, ki stalno spremlja naprave za nadzor izpustov. Če zazna okvaro ali poseg, se stanje nadzora postavi na »Error«.",
+                    "Od tistega trenutka teče števec **»OBM warning distance«**, ki se povečuje za 0,1 km na vsakih 0,1 km vožnje z delujočim motorjem.",
+                    "Ko števec preseže **2 400 km** (približno 1 491 milj), se pri naslednji vožnji aktivira **prisilna metoda** — najprej opozorila, nato omejitve.",
+                    "Proizvajalec izbere **eno od štirih** možnosti: **A** — največ 20 vžigov motorja, nato ne več; **B** — še ena polna posoda goriva oziroma povprečni doseg rezervoarja, nato ne več; **C** — po naslednjem tankanju avto ne vžge; **D** — blokada tankanja, torej bencinska pipa se ne odpre.",
+                    "Po popravilu lahko **preprosto diagnostično orodje** (ne le pooblaščeni servis) prisilo deaktivira, da se avto lahko vžge; sledi največ **400 km** (približno 249 milj) vožnje za preveritev popravila.",
+                    "Če se napaka vrne, se števec postavi na **2 401 km**, prisila se aktivira takoj, in takrat so dovoljeni le še **3 vžigi**.",
+                    "Izjeme: reševalne službe, vojska, civilna zaščita, gasilci in policija; trajno jih sme deaktivirati le proizvajalec. Pri hibridih lahko **vožnja brez motorja z notranjim zgorevanjem ostane neomejena**.",
+                ]},
+                {"t": "h2", "text": "Zakaj me to moti kot državljana"},
+                {"t": "p", "text":
+                    "Ne moti me, da Evropa preganja goljufanje pri izpustih. Moti me, kako si je to zamislila in kako mi to sporoča."},
+                {"t": "ul", "items": [
+                    "**Domneva krivde je vgrajena v senzor.** Uredba ne razlikuje med goljufom, ki je odstranil filter, in človekom, "
+                    "ki ima pokvarjen senzor. Oba sta najprej »Error«, oba dobita isto uro. Dokler se ne izkaže nasprotno, sem za sistem "
+                    "okvara, ne lastnik.",
+                    "**Aritmetika je nevidna.** 2 400 km in 400 km in trije vžigi so zapisani v aneksu, ki ga nisem nikoli prejel. "
+                    "V mojem avtomobilu te številke obstajajo, v mojem jeziku pa ne. Izvedel bom, kaj pomenijo, ko bo avto stal in "
+                    "ne bo hotel vžgati — to je najslabši možen način obveščanja.",
+                    "**Okno za popravilo je prekratko za resnično življenje.** 400 km in nato trije vžigi: to je dovolj, če imaš "
+                    "servis za vogalom. Ni dovolj za nekoga na podeželju, za družino na poti, za avto, ki crkne v nedeljo zvečer na "
+                    "avtocesti med dvema državama.",
+                    "**Napaka se podeduje.** Rabljeni avto lahko kupim s števcem, ki je že globoko v ciklu. Zgodovina opozoril ni "
+                    "del dokumentacije, ki bi mi jo moral prodajalec izročiti v berljivi obliki. Plačam za tujo malomarnost.",
+                    "**Koda, ki odloča, ni moja in ni javna.** Kaj je »poseg« in kaj »okvara«, določa programska oprema proizvajalca. "
+                    "Homologacijska dokumentacija ni odprta; ne morem preveriti, ali sistem pravilno razlikuje med napako in goljufijo. "
+                    "Verjeti moram — to pa ni pravni standard, to je veroizpoved.",
+                    "**Evropa napiše arhitekturo, industriji pusti meni.** Uredba ne izbere ene rešitve; ponudi štiri in prepusti "
+                    "proizvajalcu, naj izbere. Državljan tako ne ve niti tega, kdo se je odločil za blokado tankanja — Bruselj ali "
+                    "blagovna znamka, ki jo vozim. Odgovornost je razpršena do nevidnosti.",
+                ]},
+                {"t": "p", "text":
+                    "In še birokratska ironija, ki me najbolj moti: enaka logika — opozori, omeji, ne dovoli vžiga — že desetletje "
+                    "velja za posodo z AdBlue. Namesto da bi jo poenostavili in razložili, jo je Evropa razširila z ene posode na "
+                    "*vsako* nadzorovano napako in *vsak* sum posega. Pravilo je postalo širše, razlaga pa ni nastala nobena."},
+                {"t": "h2", "text": "Kar je v uredbi dobro"},
+                {"t": "p", "text":
+                    "Pošteno je treba povedati tudi to, ker bi sicer moja jeza bila le jeza. V uredbi so tri stvari, ki so v redu:"},
+                {"t": "ul", "items": [
+                    "**Prisilo lahko prekliče preprosto diagnostično orodje**, ne le pooblaščeni servis. To je zavestna odločitev v "
+                    "korist neodvisnih serviserjev in v korist lastnika, ki ni ujet v eno blagovno znamko.",
+                    "**Proizvajalec mora kupca obvestiti** o delovanju opozoril in prisile — v priročniku ali drugače. Slabo, ker "
+                    "ostaja pri priročniku, a obveznost obstaja in jo je mogoče iztožiti.",
+                    "**Izjeme za reševalce, gasilce, policijo in vojsko** ter pravilo, da trajno deaktivacijo opravi le proizvajalec. "
+                    "Nekdo je pomislil na vozila, ki ne smejo odpovedati.",
+                ]},
+                {"t": "h2", "text": "Kaj bi kot državljan zahteval"},
+                {"t": "ol", "items": [
+                    "**En list razlage v mojem jeziku**, priložen vsakemu novemu vozilu in vsaki homologaciji: kaj se zgodi, kdaj, s "
+                    "kakšnimi številkami in kaj storim. Ne aneks; en list.",
+                    "**Berljivo zgodovino opozoril** pri prodaji rabljenega vozila, dostopno prek standardnega diagnostičnega vmesnika, "
+                    "ne le v servisni bazi znamke.",
+                    "**Varno pristanišče za okvaro brez krivde.** Če pooblaščeni pregled potrdi, da je šlo za okvaro sestavnega dela in "
+                    "ne za poseg, se števec ponastavi brez treh vžigov in brez stroškov dokazovanja na meni.",
+                    "**Brez blokade tankanja na osebnih vozilih.** Možnost D naj ostane za komercialna vozila ali naj se črta; bencinska "
+                    "pipa je poseg v lastnino, ki ni sorazmeren z napako senzorja.",
+                    "**Pritožbo, ki ni pri proizvajalcu.** Preden avto utihne, mora obstajati pot do neodvisnega organa — ne le do "
+                    "servisa, ki je plačan od tistega, ki je napako zapisal.",
+                    "**Odprto homologacijsko dokumentacijo** za logiko OBM in prisile, vsaj v delu, ki se tiče tega, kdaj vozilo neha "
+                    "vžigati. Plačal sem ga jaz; smem vedeti, kako deluje.",
+                ]},
+                {"t": "h2", "text": "Kje je izvirnik"},
+                {"t": "p", "text":
+                    "Ne verjemite ne meni ne posnetku. Izvirnik je javen in ga je mogoče prebrati: Uredba Komisije (EU) 2025/1707 v "
+                    f"[Uradnem listu EU]({L['oj_eli']}), v [bazi EUR-Lex po oznaki CELEX]({L['oj_celex']}) in v "
+                    f"[strojno berljivi različici Urada za publikacije]({L['oj_cellar']}). Uporabo ureja matična uredba "
+                    f"[Evro 7 (EU) 2024/1257]({L['euro7']}), ki se za nova tipska odobritva osebnih vozil in lahkih dostavnih vozil "
+                    "uporablja od 29. novembra 2026, za vsa nova vozila pa od 29. novembra 2027. Vaš avto iz leta 2019 ta uredba ne zanima."},
+                {"t": "p", "text":
+                    "Preveril sem vsako obarvano poved v posnetku, eno po eno, proti izvirniku. Vse so dobesedne. To je hkrati dobra "
+                    "in slaba novica: dobra, ker sistem deluje in dokument ni ponarejen; slaba, ker je dokument, ki odloča o tem, ali "
+                    "bom jutri prišel na delo, objavljen na način, ki ga razumejo samo tisti, ki so ga napisali. Dokler bo tako, bodo "
+                    "namesto razlage krožili posnetki z roza ozadjem — in ljudje jim bomo verjeli, ker nimamo česa drugega."},
+            ],
+            "take": [
+                {"t": "h2", "text": "Kaj od tega ostane"},
+                {"t": "ol", "items": [
+                    "**Dokument ni lažen; komunikacija je.** Uredba je resnična, posnetek je točen, razlage ni. To ni problem resnice, ampak problem dostopa.",
+                    "**Pravilo je tehnično obrambno, politično pa slepo.** Kaznuje napako enako kot goljufijo, dokler se ne izkaže drugače.",
+                    "**Sorazmernost je vprašanje številk.** 2 400 km opozarjanja je pošteno; 400 km in trije vžigi za preveritev popravila niso.",
+                    "**Odgovornost mora imeti ime.** Če je blokada tankanja dovoljena, mora biti jasno, kdo jo je izbral — in državljan mora imeti pot do pritožbe, ki ni pri prodajalcu.",
+                    "**Evropa se ne brani s pojasnilom, ampak z berljivostjo.** En list v mojem jeziku bi naredil več za zaupanje kot deset aneksov, ki jih nihče ne prebere.",
+                ]},
+            ],
+            "method": [
+                {"t": "h2", "text": "Opomba o metodi"},
+                {"t": "ul", "items": [
+                    "Izvirnik sem prebral v celoti in vsako obarvano poved v posnetku primerjal z njim; vse so dobesedne, vključno s številkami (2 400 km, 20 vžigov, 400 km, 3 vžigi).",
+                    "Uredba 2025/1707 sama ne določa začetka uporabe; ta izhaja iz matične uredbe Evro 7 (EU) 2024/1257 — nova tipska odobritva od 29. novembra 2026, vsa nova vozila od 29. novembra 2027.",
+                    "Posnetek je objavljen z dovoljenjem za ponovno uporabo dokumentov EU; vir je naveden pod sliko. Obarve na posnetku niso moje — dodal jih je tisti, ki mi ga je poslal, in prav zato sem šel preverjat.",
+                ]},
+            ],
+            "sources": [
+                {"t": "h2", "text": "Viri"},
+                {"t": "sources", "items": [
+                    {"label": "Uredba Komisije (EU) 2025/1707 z dne 25. 7. 2025 (Uradni list EU, 5. 9. 2025) — ELI", "url": L["oj_eli"]},
+                    {"label": "EUR-Lex: CELEX 32025R1707", "url": L["oj_celex"]},
+                    {"label": "Urad za publikacije EU: strojno berljiva različica akta (Cellar)", "url": L["oj_cellar"]},
+                    {"label": "Uredba (EU) 2024/1257 (Evro 7) — matična uredba in datumi uporabe", "url": L["euro7"]},
+                ]},
+            ],
+            "next": [],
+            "download": [{"t": "download", "label": "Prenesi esej kot PDF", "href": "downloads/uredba-2025-1707-sl.pdf"}],
+        }
+
+    return {
+        "intro": [
+            {"t": "note", "title": "What this is", "text":
+                "This is a commentary, not a report. Every number and every quotation in it has been checked against the text of "
+                "Regulation 2025/1707 in the Official Journal; the opinion about them is mine. The links to the original are at "
+                "the end."},
+            {"t": "h2", "text": "How I got here"},
+            {"t": "p", "text":
+                "A screenshot reached me: two pages of the Official Journal of the European Union, marked up in yellow and pink. On the "
+                "left, a vehicle must carry an \u201cinducement method\u201d to ensure that faults in the emissions system get repaired; on "
+                "the right, the manufacturer picks one of four options, all of which end with the car not starting."},
+            {"t": "p", "text":
+                "My first reaction was that it was forged. Such things circulate; somebody paints three sentences and adds a headline. "
+                "So I went looking for the original \u2014 and the original is real. Commission Implementing Regulation (EU) 2025/1707 of "
+                "25 July 2025, published in the Official Journal on 5 September 2025, contains exactly those sentences, with the same "
+                "numbers. No letter was added and none removed."},
+            {"t": "p", "text":
+                "And that is what bothers me. Not that Europe makes rules \u2014 that is its job. What bothers me is that I had to suspect a "
+                "forgery in order to find out what applies to my own car, and that I had to go into the Official Journal to discover "
+                "that this is not a conspiracy but an annex to a regulation nobody read."},
+            {"t": "figure", "src": "assets/pen-paper/obm-2025-1707.jpg",
+             "alt": "Two pages of the EU Official Journal containing Regulation 2025/1707, marked up in yellow and pink",
+             "caption": "The screenshot I received: the Official Journal pages of Regulation 2025/1707 of 5 September 2025. The colour marks are not mine \u2014 the sender added them. Click for full size. Source: Official Journal of the EU, \u00a9 European Union, 2025; reuse of EU documents is permitted with attribution."},
+        ],
+        "body": [
+            {"t": "h2", "text": "What the regulation actually says"},
+            {"t": "p", "text":
+                "Nothing secret. Just a mechanism, written in a language only type-approval houses read. Let us take it in order:"},
+            {"t": "ul", "items": [
+                "The car has an **OBM** system that monitors the emissions hardware continuously. If it detects a fault or an interference, the monitoring status is set to \u201cError\u201d.",
+                "From that moment an **\u201cOBM warning distance\u201d counter** runs, increasing by 0.1 km for every 0.1 km driven with the engine running.",
+                "When the counter passes **2 400 km** (about 1 491 miles), an **inducement method** activates at the start of the next trip \u2014 first warnings, then restrictions.",
+                "The manufacturer chooses **one of four** options: **A** \u2014 at most 20 engine starts, then none; **B** \u2014 one more full tank, i.e. the average range of a tank, then none; **C** \u2014 after the next refuelling the car will not start; **D** \u2014 fuel lockout, the filler simply will not open.",
+                "After a repair, a **generic scan tool** \u2014 not only a franchised dealer \u2014 may deactivate the inducement so the car starts; you then get at most **400 km** (about 249 miles) of driving to validate the fix.",
+                "If the fault returns, the counter is set to **2 401 km**, the inducement reactivates at once, and only **3 engine starts** are permitted.",
+                "Exemptions: rescue services, armed forces, civil defence, fire services and police, and only the manufacturer may permanently deactivate it. On hybrids, **zero-emission driving may stay unrestricted**.",
+            ]},
+            {"t": "h2", "text": "Why this bothers me as a citizen"},
+            {"t": "p", "text":
+                "It is not that Europe pursues emissions cheating. It is how it has designed this, and how it tells me about it."},
+            {"t": "ul", "items": [
+                "**The presumption of guilt sits in the sensor.** The regulation does not distinguish between a fraudster who removed a "
+                "filter and a man with a failed sensor. Both are \u201cError\u201d first, both get the same clock. Until proven otherwise, I am, "
+                "to the system, a fault rather than an owner.",
+                "**The arithmetic is invisible.** 2,400 km, 400 km and three starts are written in an annex I was never handed. Those "
+                "figures exist inside my car but not in my language. I will learn what they mean when the car is standing still and "
+                "refusing to start \u2014 the worst possible way to inform anybody.",
+                "**The repair window is too short for real life.** 400 km and then three starts: enough if the workshop is around the "
+                "corner. Not enough for someone in the countryside, for a family on a journey, for a car that fails on a Sunday night "
+                "on a motorway between two countries.",
+                "**The fault is inherited.** I can buy a used car already deep into the cycle. The warning history is not part of the "
+                "documentation a seller must hand me in readable form. I pay for someone else's neglect.",
+                "**The deciding code is neither mine nor public.** What counts as \u201cinterference\u201d and what as \u201cfault\u201d is set by the "
+                "manufacturer's software. Type-approval documentation is not open; I cannot check whether the system distinguishes "
+                "error from fraud. I have to believe \u2014 and belief is not a legal standard.",
+                "**Europe writes the architecture and leaves the menu to industry.** The regulation does not pick one solution; it "
+                "offers four and lets the manufacturer choose. The citizen therefore does not even know who opted for fuel lockout \u2014 "
+                "Brussels or the badge I drive. Responsibility is spread until it disappears.",
+            ]},
+            {"t": "p", "text":
+                "And the bureaucratic irony that irritates me most: the same logic \u2014 warn, restrict, refuse to start \u2014 has applied for "
+                "a decade to the AdBlue tank. Instead of simplifying and explaining it, Europe widened it from one tank to *every* "
+                "monitored fault and *every* suspected interference. The rule became broader and no explanation was produced."},
+            {"t": "h2", "text": "What is good in it"},
+            {"t": "p", "text":
+                "Fairness requires this too, or my anger would be just anger. Three things in the regulation are right:"},
+            {"t": "ul", "items": [
+                "**A generic diagnostic tool can lift the inducement**, not only a franchised dealer. That is a deliberate choice in "
+                "favour of independent workshops and of an owner who is not trapped inside one brand.",
+                "**The manufacturer must inform the buyer** about how the warnings and the inducement work \u2014 in the manual or "
+                "otherwise. Weak, because it stops at the manual, but the obligation exists and can be enforced.",
+                "**Exemptions for rescue, fire, police and the armed forces**, and the rule that only the manufacturer may deactivate "
+                "the system permanently. Somebody thought about vehicles that must not fail.",
+            ]},
+            {"t": "h2", "text": "What I would demand"},
+            {"t": "ol", "items": [
+                "**One sheet of explanation in my language**, attached to every new vehicle and every type-approval: what happens, "
+                "when, with which numbers, and what I am supposed to do. Not an annex; one sheet.",
+                "**A readable warning history** when a used car is sold, available through the standard diagnostic port, not only in "
+                "the brand's service database.",
+                "**A safe harbour for a fault without fault.** If an authorised inspection confirms a component failed rather than "
+                "someone interfered, the counter resets without the three-start limit and without the burden of proof landing on me.",
+                "**No fuel lockout on passenger cars.** Option D should stay for commercial fleets or be deleted; a sealed filler is "
+                "an interference with property that no sensor fault justifies.",
+                "**An appeal that is not at the manufacturer.** Before the car goes silent there must be a route to an independent "
+                "body \u2014 not only to a workshop paid by the party that recorded the fault.",
+                "**Open type-approval documentation** for the OBM and inducement logic, at least the part that decides when a vehicle "
+                "stops starting. I paid for it; I may know how it works.",
+            ]},
+            {"t": "h2", "text": "Where the original is"},
+            {"t": "p", "text":
+                "Do not believe me and do not believe the screenshot. The original is public and readable: Commission Implementing "
+                f"Regulation (EU) 2025/1707 in the [Official Journal]({L['oj_eli']}), in [EUR-Lex by CELEX number]({L['oj_celex']}) and "
+                f"as a [machine-readable copy from the Publications Office]({L['oj_cellar']}). Its use is governed by the parent "
+                f"[Euro 7 regulation (EU) 2024/1257]({L['euro7']}), which applies to new type-approvals of cars and light vans from "
+                "29 November 2026 and to all new such vehicles from 29 November 2027. Your 2019 car is not affected by this regulation."},
+            {"t": "p", "text":
+                "I checked every highlighted sentence in the screenshot, one by one, against the original. All are verbatim. That is "
+                "both good and bad news: good, because the system works and the document is not forged; bad, because a document that "
+                "decides whether I get to work tomorrow is published in a form only its authors can read. Until that changes, "
+                "screenshots with pink backgrounds will circulate instead of explanations \u2014 and we will believe them, because we have "
+                "nothing else."},
+        ],
+        "take": [
+            {"t": "h2", "text": "What stays with me"},
+            {"t": "ol", "items": [
+                "**The document is not fake; the communication is.** The regulation is real, the screenshot is accurate, the explanation does not exist. That is a problem of access, not of truth.",
+                "**The rule is defensible technically and blind politically.** It punishes a failure exactly like a fraud until the opposite is proven.",
+                "**Proportionality is a question of numbers.** 2,400 km of warning is fair; 400 km and three starts to validate a repair are not.",
+                "**Responsibility must have a name.** If fuel lockout is permitted, it must be clear who chose it \u2014 and the citizen needs a route of appeal that is not the seller.",
+                "**Europe defends itself with readability, not with explanation.** One sheet in my own language would do more for trust than ten annexes nobody reads.",
+            ]},
+        ],
+        "method": [
+            {"t": "h2", "text": "A note on method"},
+            {"t": "ul", "items": [
+                "I read the original in full and compared every highlighted sentence in the screenshot with it; all are verbatim, numbers included (2 400 km, 20 starts, 400 km, 3 starts).",
+                "Regulation 2025/1707 does not itself set its start date; that comes from the parent Euro 7 regulation (EU) 2024/1257 \u2014 new type-approvals from 29 November 2026, all new vehicles from 29 November 2027.",
+                "The screenshot is reproduced under the EU's reuse policy for official documents; the credit is under the image. The colour marks are not mine \u2014 they were added by whoever sent it to me, which is precisely why I went to check.",
+            ]},
+        ],
+        "sources": [
+            {"t": "h2", "text": "Sources"},
+            {"t": "sources", "items": [
+                {"label": "Commission Implementing Regulation (EU) 2025/1707 of 25 July 2025 (OJ, 5 Sep 2025) \u2014 ELI", "url": L["oj_eli"]},
+                {"label": "EUR-Lex: CELEX 32025R1707", "url": L["oj_celex"]},
+                {"label": "Publications Office: machine-readable copy of the act (Cellar)", "url": L["oj_cellar"]},
+                {"label": "Regulation (EU) 2024/1257 (Euro 7) \u2014 the parent act and its application dates", "url": L["euro7"]},
+            ]},
+        ],
+        "next": [],
+        "download": [{"t": "download", "label": "Download the essay as a PDF", "href": "downloads/regulation-2025-1707-en.pdf"}],
+    }
+
+
 ARTICLES = [
     {"id": "mediji-2026", "sections": media_sections,
      "title": {"sl": "Kdo ima slovenske medije — in kje stojijo",
@@ -689,7 +966,8 @@ ARTICLES = [
          "en": "Two charts that put in one place who owns which outlet and where each outlet sits. The first of two pieces: "
                "with the ownership chains, the method, and a link behind every claim."},
      "pdf": {"sl": "downloads/mediji-in-lastnistvo-sl.pdf", "en": "downloads/media-ownership-en.pdf"},
-     "figures": {"sl": "assets/pen-paper/mediji-os-sl.png", "en": "assets/pen-paper/media-axis-en.png"}},
+     "figures": {"sl": "assets/pen-paper/mediji-os-sl.png", "en": "assets/pen-paper/media-axis-en.png"},
+     "pair": True},
     {"id": "afere-2026", "sections": affairs_sections,
      "title": {"sl": "Odmevne korupcijske afere: kdo se pojavlja in kdo jih razkriva",
                "en": "The high-profile corruption affairs: who appears, and who breaks them"},
@@ -699,14 +977,25 @@ ARTICLES = [
          "en": "Sixteen names, twenty-seven appearances across twenty years and one final conviction. The second of two pieces: "
                "who appears most often in the affairs, with what outcome, and which outlet broke them."},
      "pdf": {"sl": "downloads/korupcijske-afere-sl.pdf", "en": "downloads/corruption-affairs-en.pdf"},
-     "figures": {"sl": "assets/pen-paper/korupcija-sl.png", "en": "assets/pen-paper/korupcija-en.png"}},
+     "figures": {"sl": "assets/pen-paper/korupcija-sl.png", "en": "assets/pen-paper/korupcija-en.png"},
+     "pair": True},
+    {"id": "uredba-2025-1707", "sections": essay_sections,
+     "title": {"sl": "Uredba, ki mi v avto vgradi izvršitelja — in nihče mi je ne razloži",
+               "en": "The regulation that installs an enforcer in my car — and nobody explains it"},
+     "standfirst": {
+         "sl": "Državljan Evrope sem, ki ga zanima, kaj se dogaja z njegovim avtomobilom. Ko sem dobil posnetek dveh strani "
+               "Uradnega lista, sem najprej pomislil, da je ponarejen. Ni. In prav to je težava.",
+         "en": "I am a European citizen who wants to know what is happening to his own car. When a screenshot of two pages of the "
+               "Official Journal reached me, I assumed it was forged. It is not. That is exactly the problem."},
+     "pdf": {"sl": "downloads/uredba-2025-1707-sl.pdf", "en": "downloads/regulation-2025-1707-en.pdf"},
+     "figures": {"sl": "assets/pen-paper/obm-2025-1707.jpg", "en": "assets/pen-paper/obm-2025-1707.jpg"}},
 ]
 
 SHELF_NOTE = {
-    "sl": "Dva članka, ki se dopolnjujeta: lastništvo pojasni, kdo lahko pritisne; afere pokažejo, kdo je pritisnil. "
-          "Oba sta na voljo v slovenščini in angleščini ter kot PDF.",
-    "en": "Two pieces that complete each other: ownership explains who could apply pressure; the affairs show who did. "
-          "Both exist in Slovene and English and as a PDF.",
+    "sl": "Dva članka o medijih, ki se dopolnjujeta — lastništvo pojasni, kdo lahko pritisne, afere pokažejo, kdo je pritisnil — "
+          "in esej o uredbi, ki mi v avto vgradi izvršitelja. Vse v slovenščini in angleščini ter kot PDF.",
+    "en": "Two pieces on the media that complete each other — ownership explains who could apply pressure, the affairs show who "
+          "did — plus an essay on the regulation that installs an enforcer in my car. All in Slovene and English, and as PDFs.",
 }
 
 
@@ -746,6 +1035,7 @@ def main():
             "files": {lang: f"data/penPaper/{spec['id']}-{lang}.json" for lang in ("sl", "en")},
             "pdf": spec["pdf"],
             "figures": spec["figures"],
+            "pair": bool(spec.get("pair")),
         })
     index = {"articles": entries, "note": SHELF_NOTE}
     p = OUT / "index.json"

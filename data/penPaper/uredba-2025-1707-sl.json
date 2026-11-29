@@ -1,0 +1,180 @@
+{
+ "id": "uredba-2025-1707",
+ "lang": "sl",
+ "title": "Uredba, ki mi v avto vgradi izvršitelja — in nihče mi je ne razloži",
+ "standfirst": "Državljan Evrope sem, ki ga zanima, kaj se dogaja z njegovim avtomobilom. Ko sem dobil posnetek dveh strani Uradnega lista, sem najprej pomislil, da je ponarejen. Ni. In prav to je težava.",
+ "author": "Domen",
+ "dateISO": "2026-11-29",
+ "date": "29. november 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "Kaj je to",
+   "text": "To je komentar, ne poročilo. Vsaka številka in vsak citat v njem je preverjen v izvirnem besedilu Uredbe 2025/1707 v Uradnem listu EU; mnenje o njih je moje. Povezave do izvirnika so na koncu."
+  },
+  {
+   "t": "h2",
+   "text": "Kako sem prišel do tega"
+  },
+  {
+   "t": "p",
+   "text": "Dobil sem posnetek dveh strani Uradnega lista Evropske unije, prečrtanih z rumenim in roza. Na levi piše, da mora imeti vozilo »prisilno metodo«, s katero naj bi zagotovili, da se okvare izpušnega sistema popravijo; na desni, da proizvajalec izbere eno od štirih možnosti, ki se končajo tako, da avto ne vžge več."
+  },
+  {
+   "t": "p",
+   "text": "Moj prvi odziv je bil, da je to ponarejeno. Takšne stvari krožijo; nekdo obarva tri povedi in doda svoj naslov. Zato sem poiskal izvirnik — in izvirnik je resničen. Uredba Komisije (EU) 2025/1707 z dne 25. julija 2025, objavljena v Uradnem listu 5. septembra 2025, vsebuje natanko te povedi, z istimi številkami. Nobena črka ni bila dodana in nobena vzeta."
+  },
+  {
+   "t": "p",
+   "text": "In prav to me moti. Ne da si Evropa postavlja pravila — to je njeno delo. Moti me, da sem moral dvomiti v ponaredek, da bi izvedel, kaj velja za moj avto, in da sem moral v Uradni list, da bi izvedel, da ne gre za zaroto, ampak za aneks k uredbi, ki je nihče ni prebral."
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/obm-2025-1707.jpg",
+   "alt": "Dve strani Uradnega lista EU z Uredbo 2025/1707, z rumenimi in roza oznakami",
+   "caption": "Posnetek, ki sem ga dobil: strani Uradnega lista EU z Uredbo 2025/1707 z dne 5. 9. 2025. Obarve niso moje — dodal jih je pošiljatelj. Klikni za polno velikost. Vir: Uradni list EU, © Evropska unija, 2025; ponovna uporaba dokumentov EU je dovoljena z navedbo vira."
+  },
+  {
+   "t": "h2",
+   "text": "Kaj v uredbi v resnici piše"
+  },
+  {
+   "t": "p",
+   "text": "Nič skrivnega. Samo mehanizem, napisan v jeziku, ki ga razumejo samo homologacijske hiše. Preberimo ga po vrsti:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Avto ima sistem **OBM**, ki stalno spremlja naprave za nadzor izpustov. Če zazna okvaro ali poseg, se stanje nadzora postavi na »Error«.",
+    "Od tistega trenutka teče števec **»OBM warning distance«**, ki se povečuje za 0,1 km na vsakih 0,1 km vožnje z delujočim motorjem.",
+    "Ko števec preseže **2 400 km** (približno 1 491 milj), se pri naslednji vožnji aktivira **prisilna metoda** — najprej opozorila, nato omejitve.",
+    "Proizvajalec izbere **eno od štirih** možnosti: **A** — največ 20 vžigov motorja, nato ne več; **B** — še ena polna posoda goriva oziroma povprečni doseg rezervoarja, nato ne več; **C** — po naslednjem tankanju avto ne vžge; **D** — blokada tankanja, torej bencinska pipa se ne odpre.",
+    "Po popravilu lahko **preprosto diagnostično orodje** (ne le pooblaščeni servis) prisilo deaktivira, da se avto lahko vžge; sledi največ **400 km** (približno 249 milj) vožnje za preveritev popravila.",
+    "Če se napaka vrne, se števec postavi na **2 401 km**, prisila se aktivira takoj, in takrat so dovoljeni le še **3 vžigi**.",
+    "Izjeme: reševalne službe, vojska, civilna zaščita, gasilci in policija; trajno jih sme deaktivirati le proizvajalec. Pri hibridih lahko **vožnja brez motorja z notranjim zgorevanjem ostane neomejena**."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Zakaj me to moti kot državljana"
+  },
+  {
+   "t": "p",
+   "text": "Ne moti me, da Evropa preganja goljufanje pri izpustih. Moti me, kako si je to zamislila in kako mi to sporoča."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Domneva krivde je vgrajena v senzor.** Uredba ne razlikuje med goljufom, ki je odstranil filter, in človekom, ki ima pokvarjen senzor. Oba sta najprej »Error«, oba dobita isto uro. Dokler se ne izkaže nasprotno, sem za sistem okvara, ne lastnik.",
+    "**Aritmetika je nevidna.** 2 400 km in 400 km in trije vžigi so zapisani v aneksu, ki ga nisem nikoli prejel. V mojem avtomobilu te številke obstajajo, v mojem jeziku pa ne. Izvedel bom, kaj pomenijo, ko bo avto stal in ne bo hotel vžgati — to je najslabši možen način obveščanja.",
+    "**Okno za popravilo je prekratko za resnično življenje.** 400 km in nato trije vžigi: to je dovolj, če imaš servis za vogalom. Ni dovolj za nekoga na podeželju, za družino na poti, za avto, ki crkne v nedeljo zvečer na avtocesti med dvema državama.",
+    "**Napaka se podeduje.** Rabljeni avto lahko kupim s števcem, ki je že globoko v ciklu. Zgodovina opozoril ni del dokumentacije, ki bi mi jo moral prodajalec izročiti v berljivi obliki. Plačam za tujo malomarnost.",
+    "**Koda, ki odloča, ni moja in ni javna.** Kaj je »poseg« in kaj »okvara«, določa programska oprema proizvajalca. Homologacijska dokumentacija ni odprta; ne morem preveriti, ali sistem pravilno razlikuje med napako in goljufijo. Verjeti moram — to pa ni pravni standard, to je veroizpoved.",
+    "**Evropa napiše arhitekturo, industriji pusti meni.** Uredba ne izbere ene rešitve; ponudi štiri in prepusti proizvajalcu, naj izbere. Državljan tako ne ve niti tega, kdo se je odločil za blokado tankanja — Bruselj ali blagovna znamka, ki jo vozim. Odgovornost je razpršena do nevidnosti."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "In še birokratska ironija, ki me najbolj moti: enaka logika — opozori, omeji, ne dovoli vžiga — že desetletje velja za posodo z AdBlue. Namesto da bi jo poenostavili in razložili, jo je Evropa razširila z ene posode na *vsako* nadzorovano napako in *vsak* sum posega. Pravilo je postalo širše, razlaga pa ni nastala nobena."
+  },
+  {
+   "t": "h2",
+   "text": "Kar je v uredbi dobro"
+  },
+  {
+   "t": "p",
+   "text": "Pošteno je treba povedati tudi to, ker bi sicer moja jeza bila le jeza. V uredbi so tri stvari, ki so v redu:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Prisilo lahko prekliče preprosto diagnostično orodje**, ne le pooblaščeni servis. To je zavestna odločitev v korist neodvisnih serviserjev in v korist lastnika, ki ni ujet v eno blagovno znamko.",
+    "**Proizvajalec mora kupca obvestiti** o delovanju opozoril in prisile — v priročniku ali drugače. Slabo, ker ostaja pri priročniku, a obveznost obstaja in jo je mogoče iztožiti.",
+    "**Izjeme za reševalce, gasilce, policijo in vojsko** ter pravilo, da trajno deaktivacijo opravi le proizvajalec. Nekdo je pomislil na vozila, ki ne smejo odpovedati."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kaj bi kot državljan zahteval"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**En list razlage v mojem jeziku**, priložen vsakemu novemu vozilu in vsaki homologaciji: kaj se zgodi, kdaj, s kakšnimi številkami in kaj storim. Ne aneks; en list.",
+    "**Berljivo zgodovino opozoril** pri prodaji rabljenega vozila, dostopno prek standardnega diagnostičnega vmesnika, ne le v servisni bazi znamke.",
+    "**Varno pristanišče za okvaro brez krivde.** Če pooblaščeni pregled potrdi, da je šlo za okvaro sestavnega dela in ne za poseg, se števec ponastavi brez treh vžigov in brez stroškov dokazovanja na meni.",
+    "**Brez blokade tankanja na osebnih vozilih.** Možnost D naj ostane za komercialna vozila ali naj se črta; bencinska pipa je poseg v lastnino, ki ni sorazmeren z napako senzorja.",
+    "**Pritožbo, ki ni pri proizvajalcu.** Preden avto utihne, mora obstajati pot do neodvisnega organa — ne le do servisa, ki je plačan od tistega, ki je napako zapisal.",
+    "**Odprto homologacijsko dokumentacijo** za logiko OBM in prisile, vsaj v delu, ki se tiče tega, kdaj vozilo neha vžigati. Plačal sem ga jaz; smem vedeti, kako deluje."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kje je izvirnik"
+  },
+  {
+   "t": "p",
+   "text": "Ne verjemite ne meni ne posnetku. Izvirnik je javen in ga je mogoče prebrati: Uredba Komisije (EU) 2025/1707 v [Uradnem listu EU](https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj), v [bazi EUR-Lex po oznaki CELEX](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1707) in v [strojno berljivi različici Urada za publikacije](http://publications.europa.eu/resource/celex/32025R1707). Uporabo ureja matična uredba [Evro 7 (EU) 2024/1257](https://eur-lex.europa.eu/eli/reg/2024/1257/oj), ki se za nova tipska odobritva osebnih vozil in lahkih dostavnih vozil uporablja od 29. novembra 2026, za vsa nova vozila pa od 29. novembra 2027. Vaš avto iz leta 2019 ta uredba ne zanima."
+  },
+  {
+   "t": "p",
+   "text": "Preveril sem vsako obarvano poved v posnetku, eno po eno, proti izvirniku. Vse so dobesedne. To je hkrati dobra in slaba novica: dobra, ker sistem deluje in dokument ni ponarejen; slaba, ker je dokument, ki odloča o tem, ali bom jutri prišel na delo, objavljen na način, ki ga razumejo samo tisti, ki so ga napisali. Dokler bo tako, bodo namesto razlage krožili posnetki z roza ozadjem — in ljudje jim bomo verjeli, ker nimamo česa drugega."
+  },
+  {
+   "t": "h2",
+   "text": "Kaj od tega ostane"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Dokument ni lažen; komunikacija je.** Uredba je resnična, posnetek je točen, razlage ni. To ni problem resnice, ampak problem dostopa.",
+    "**Pravilo je tehnično obrambno, politično pa slepo.** Kaznuje napako enako kot goljufijo, dokler se ne izkaže drugače.",
+    "**Sorazmernost je vprašanje številk.** 2 400 km opozarjanja je pošteno; 400 km in trije vžigi za preveritev popravila niso.",
+    "**Odgovornost mora imeti ime.** Če je blokada tankanja dovoljena, mora biti jasno, kdo jo je izbral — in državljan mora imeti pot do pritožbe, ki ni pri prodajalcu.",
+    "**Evropa se ne brani s pojasnilom, ampak z berljivostjo.** En list v mojem jeziku bi naredil več za zaupanje kot deset aneksov, ki jih nihče ne prebere."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Opomba o metodi"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Izvirnik sem prebral v celoti in vsako obarvano poved v posnetku primerjal z njim; vse so dobesedne, vključno s številkami (2 400 km, 20 vžigov, 400 km, 3 vžigi).",
+    "Uredba 2025/1707 sama ne določa začetka uporabe; ta izhaja iz matične uredbe Evro 7 (EU) 2024/1257 — nova tipska odobritva od 29. novembra 2026, vsa nova vozila od 29. novembra 2027.",
+    "Posnetek je objavljen z dovoljenjem za ponovno uporabo dokumentov EU; vir je naveden pod sliko. Obarve na posnetku niso moje — dodal jih je tisti, ki mi ga je poslal, in prav zato sem šel preverjat."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Viri"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "Uredba Komisije (EU) 2025/1707 z dne 25. 7. 2025 (Uradni list EU, 5. 9. 2025) — ELI",
+     "url": "https://eur-lex.europa.eu/eli/reg_impl/2025/1707/oj"
+    },
+    {
+     "label": "EUR-Lex: CELEX 32025R1707",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1707"
+    },
+    {
+     "label": "Urad za publikacije EU: strojno berljiva različica akta (Cellar)",
+     "url": "http://publications.europa.eu/resource/celex/32025R1707"
+    },
+    {
+     "label": "Uredba (EU) 2024/1257 (Evro 7) — matična uredba in datumi uporabe",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1257/oj"
+    }
+   ]
+  },
+  {
+   "t": "download",
+   "label": "Prenesi esej kot PDF",
+   "href": "downloads/uredba-2025-1707-sl.pdf"
+  }
+ ]
+}
