@@ -507,7 +507,17 @@
         padding: 0 0 10px;
         gap: 12px;
         -webkit-overflow-scrolling: touch;
+        /* a native horizontal scrollbar under one row of chips reads as a broken layout, so the strip
+           hides its bar and fades at the right edge instead: a row you can drag, without a bar to drag. */
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent);
     }
+
+    .pen-paper-toc::-webkit-scrollbar { height: 0; }
+
+    .pen-paper-toc__link { padding-bottom: 3px; }
 
     .pen-paper-toc__title { display: none; }
 
