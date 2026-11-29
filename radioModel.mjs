@@ -260,3 +260,88 @@ export function formatRadioReport({input, status, when, blocks, title}) {
     }
     return `${lines.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`;
 }
+
+/* ------------------------------------------------------------------ in-stream metadata --------------- */
+
+/**
+ * Where a station's ICY metadata is read.
+ *
+ * It has to be a server: Icecast and Shoutcast interleave the text with the audio and send no CORS header,
+ * so a page cannot read those bytes, and an <audio> element decodes the audio and drops the text. This route
+ * reads the first block and answers JSON.
+ */
+export const ICY_ENDPOINT = 'https://woopod.com/api/v1/icy';
+
+/** The metadata address for one stream. */
+export function icyQuery(streamUrl) {
+    return `${ICY_ENDPOINT}?u=${encodeURIComponent(String(streamUrl || ''))}`;
+}
+
+/**
+ * What the pane should say about one metadata answer.
+ *
+ * Kept as a function of the result alone so the states can be tested without a browser: every failure the
+ * route reports — a station with no icy-metaint, a private address, a timeout — has its own sentence, because
+ * "no metadata" and "we could not ask" are different things to a listener.
+ */
+export function describeIcy(result) {
+    if (!result || result.pending) {
+        return {state: 'pending', headline: 'asking the station what it is playing…'};
+    }
+    if (result.ok && result.title) {
+        return {
+            state: 'title',
+            headline: result.title,
+            artist: result.artist || null,
+            song: result.song || null,
+            artwork: result.artwork || null,
+            stationLine: [result.icy?.name, result.icy?.genre, result.icy?.br ? `${result.icy.br} kbps` : null]
+                .filter(Boolean).join(' · ') || null,
+            note: null,
+        };
+    }
+    const reason = result.reason || 'no-icy-metadata';
+    const table = {
+        'no-icy-metadata': {
+            headline: 'this station publishes no in-stream metadata',
+            note: 'Its stream carries audio only — an HLS station, or an Icecast mount with metadata switched off. '
+                + 'Nothing is missing on this page; the station simply sends no title.',
+        },
+        'forbidden-destination': {
+            headline: 'that address was refused',
+            note: 'The metadata route only reads public addresses, so a station pointing at a private one cannot be checked.',
+        },
+        timeout: {headline: 'the station did not answer in time', note: 'A busy or distant mount can take longer than the route waits.'},
+        unreachable: {headline: 'the station could not be reached', note: 'It may be down, or refuse this kind of request.'},
+        'upstream-status': {headline: 'the station answered with an error', note: result.detail || null},
+        'dns-error': {headline: 'that station name does not resolve', note: result.detail || null},
+        'empty-block': {headline: 'the station sent an empty metadata block', note: 'It is between songs, or it publishes titles only now and then.'},
+        'bad-request': {headline: 'the stream address could not be read', note: result.detail || null},
+    };
+    const known = table[reason] || {headline: 'the metadata could not be read', note: result.detail || null};
+    return {state: reason === 'no-icy-metadata' ? 'none' : 'error', headline: known.headline, note: known.note,
+        detail: result.detail || null, reason};
+}
+
+/** The technical view: the headers and the block, in the order the station sent them. */
+export function icyTechnical(result) {
+    if (!result || result.pending) return [];
+    const rows = [
+        ['stream', result.url],
+        ['HTTP', result.status ? String(result.status) : null],
+        ['content-type', result.contentType],
+        ['server', result.server],
+        ['icy-metaint', result.metaint ? String(result.metaint) : null],
+        ['icy-name', result.icy?.name],
+        ['icy-genre', result.icy?.genre],
+        ['icy-br', result.icy?.br],
+        ['icy-url', result.icy?.url],
+        ['icy-description', result.icy?.description],
+        ['icy-pub', result.icy?.pub],
+        ['icy-notice', result.icy?.notice],
+        ['bytes read', result.bytesRead ? `${result.bytesRead.toLocaleString('en-US')} bytes before the block` : null],
+        ['blocks seen', result.blocksSeen ? String(result.blocksSeen) : null],
+        ['answered in', typeof result.elapsedMs === 'number' ? `${result.elapsedMs} ms` : null],
+    ];
+    return rows.filter(([, value]) => value !== null && value !== undefined && value !== '');
+}

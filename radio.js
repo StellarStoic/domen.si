@@ -16,7 +16,10 @@
 import {
     API_HOST,
     countryOptions,
+    describeIcy,
     describeWriteResponse,
+    icyQuery,
+    icyTechnical,
     formatRadioReport,
     normaliseStation,
     playability,
@@ -24,7 +27,7 @@ import {
     stationRows,
     streamLabel,
     summariseStats,
-} from './radioModel.mjs?v=1';
+} from './radioModel.mjs?v=2';
 
 (function initRadioExplorer(global) {
     let container = null;
@@ -46,6 +49,8 @@ import {
         stations: [],
         selected: null,
         history: [],
+        nowPlaying: {station: null, result: null},
+        nowTimer: null,
         countries: [],
         lastAnswer: null,
         lastRequest: null,
@@ -401,6 +406,8 @@ import {
         root.classList.add('has-station');
         state.history = [];
         setTab('station');
+        // a look for every station opened; the polling starts only when it is actually playing
+        loadNowPlaying(station);
     }
 
     /* ---------------------------------------------------------------- tabs ---------------------------- */
@@ -447,6 +454,11 @@ import {
         if (sub) titles.appendChild(element('p', 'radio-detail__meta', sub));
         head.appendChild(titles);
         card.appendChild(head);
+
+        const now = element('div', 'radio-now');
+        now.id = 'radio-now';
+        card.appendChild(now);
+        renderNowPlaying(station);
 
         const table = element('dl', 'radio-rows');
         for (const [label, value] of stationRows(station)) {
@@ -502,6 +514,123 @@ import {
 
         detailPane.appendChild(card);
         if (state.history.length) renderHistory();
+    }
+
+    /* ---------------------------------------------------------------- now playing -------------------- */
+
+    /**
+     * Ask the metadata route what this station is playing.
+     *
+     * The route reads the station's own interleaved metadata block; the work is not done here because a page
+     * is not allowed to read those bytes (no CORS header on any station) and an <audio> element throws the
+     * text away. Every answer, including the refusals, goes into the API tab.
+     */
+    async function loadNowPlaying(station, {quiet = false} = {}) {
+        if (!station) return;
+        const streamUrl = station.resolvedUrl || station.url;
+        if (!streamUrl) return;
+        if (!quiet) {
+            state.nowPlaying = {station: station.uuid, result: {pending: true}};
+            renderNowPlaying(station);
+        }
+        const record = await request(icyQuery(streamUrl));
+        if (state.selected?.uuid !== station.uuid) return;      // a different station took the pane
+        state.nowPlaying = {station: station.uuid, result: record.json || {ok: false, reason: 'unreachable', detail: record.error || `HTTP ${record.status}`}};
+        renderNowPlaying(station);
+    }
+
+    /** Refresh while audio is playing: a song lasts minutes, so twenty seconds is often enough and cheap. */
+    function watchNowPlaying() {
+        stopWatchingNowPlaying();
+        state.nowTimer = global.setInterval(() => {
+            if (!state.open || !state.selected) { stopWatchingNowPlaying(); return; }
+            if (!player || player.paused) { stopWatchingNowPlaying(); return; }
+            loadNowPlaying(state.selected, {quiet: true});
+        }, 20000);
+    }
+
+    function stopWatchingNowPlaying() {
+        if (state.nowTimer) {
+            global.clearInterval(state.nowTimer);
+            state.nowTimer = null;
+        }
+    }
+
+    function renderNowPlaying(station) {
+        const box = document.getElementById('radio-now');
+        if (!box || !station) return;
+        box.textContent = '';
+        const snapshot = state.nowPlaying;
+        const result = snapshot.station === station.uuid ? snapshot.result : {pending: true};
+        const view = describeIcy(result);
+
+        if (view.state === 'pending') {
+            box.appendChild(element('p', 'radio-now__state', view.headline));
+            return;
+        }
+
+        if (view.state === 'title') {
+            const card = element('div', 'radio-now__card');
+            if (view.artwork) {
+                const art = element('img', 'radio-now__art');
+                art.src = view.artwork;
+                art.alt = '';
+                art.loading = 'lazy';
+                art.addEventListener('error', () => art.remove());
+                card.appendChild(art);
+            }
+            const body = element('div', 'radio-now__body');
+            body.appendChild(element('p', 'radio-now__eyebrow', 'now playing'));
+            // the station's own string first: the split underneath is a guess about a dash
+            body.appendChild(element('p', 'radio-now__title', view.headline));
+            if (view.artist || view.song) {
+                const line = element('p', 'radio-now__split');
+                if (view.artist) line.appendChild(element('span', 'radio-now__artist', view.artist));
+                if (view.artist && view.song) line.appendChild(element('span', 'radio-now__dash', ' — '));
+                if (view.song) line.appendChild(element('span', 'radio-now__song', view.song));
+                body.appendChild(line);
+            }
+            if (view.stationLine) body.appendChild(element('p', 'radio-now__station', view.stationLine));
+            // the timestamp belongs to the text, not to the row: as a sibling of the artwork it was
+            // squeezed into a column of its own beside the title
+            body.appendChild(element('p', 'radio-now__stamp',
+                `read from the stream ${new Date().toLocaleTimeString('en-GB', {hour12: false})}`));
+            card.appendChild(body);
+            box.appendChild(card);
+        } else {
+            box.appendChild(element('p', `radio-now__state radio-now__state--${view.state === 'none' ? 'quiet' : 'bad'}`, view.headline));
+            if (view.note) box.appendChild(element('p', 'radio-now__note', view.note));
+        }
+
+        // the technical layer: the answer exactly as it arrived, for anyone who wants to see it
+        const technical = icyTechnical(result);
+        if (technical.length) {
+            const details = element('details', 'radio-now__raw');
+            details.appendChild(element('summary', '', 'what the stream said'));
+            const list = element('dl', 'radio-rows radio-rows--tight');
+            for (const [label, value] of technical) {
+                list.appendChild(element('dt', 'radio-rows__key', label));
+                list.appendChild(element('dd', 'radio-rows__value', value));
+            }
+            details.appendChild(list);
+            if (result.raw) {
+                details.appendChild(element('p', 'radio-now__rawlabel', 'the metadata block, verbatim'));
+                const pre = element('code', 'radio-code');
+                pre.textContent = JSON.stringify(result.raw);
+                details.appendChild(pre);
+            }
+            if (result.fields && Object.keys(result.fields).length) {
+                details.appendChild(element('p', 'radio-now__rawlabel', 'the fields parsed out of it'));
+                const parsed = element('code', 'radio-code');
+                parsed.textContent = JSON.stringify(result.fields, null, 2);
+                details.appendChild(parsed);
+            }
+            box.appendChild(details);
+        }
+
+        const again = button('Ask again', () => loadNowPlaying(station));
+        again.classList.add('radio-now__again');
+        box.appendChild(again);
     }
 
     function button(label, handler, options = {}) {
@@ -562,6 +691,8 @@ import {
         try {
             await player.play();
             playerLabel.textContent = `playing ${station.name}`;
+            loadNowPlaying(station, {quiet: true});
+            watchNowPlaying();
         } catch {
             playerLabel.textContent = `${station.name} did not start — the browser refused it (mixed content or an unsupported codec); open it in a player`;
         }
@@ -733,6 +864,7 @@ import {
                     <li>Search by name, country, tag, codec and bitrate, ordered by clicks, votes, trend, name or bitrate.</li>
                     <li>The whole station record: stream and resolved stream, homepage, favicon, tags, country and region, language, codec and bitrate, votes, clicks and trend, last check, and the station id.</li>
                     <li>Every earlier version of a station from the last 30 days, so a change can be seen before it is trusted.</li>
+                    <li>What the station is playing right now: Icecast and Shoutcast interleave a title into the audio stream, and this page reads it through the metadata route, with the raw block and every icy header a click away.</li>
                 </ul>
                 <h4 class="radio-panel__heading">Voting and counting</h4>
                 <ul class="radio-panel__list">
@@ -766,6 +898,8 @@ import {
         listPane.textContent = '';
         listPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, or vote for it.'));
         state.apiLog = [];
+        stopWatchingNowPlaying();
+        state.nowPlaying = {station: null, result: null};
         root.classList.remove('is-results', 'has-station');
         state.mode = 'search';
         setTab('station');
@@ -791,6 +925,8 @@ import {
 
     function close() {
         state.open = false;
+        stopWatchingNowPlaying();
+        state.nowPlaying = {station: null, result: null};
         if (root) { root.hidden = true; root.classList.remove('is-results', 'has-station'); }
         state.mode = 'search';
         container?.classList.remove('has-radio');

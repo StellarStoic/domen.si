@@ -1054,3 +1054,125 @@
 
     .radio-player__audio { width: 100%; }
 }
+
+/* ---- now playing ---------------------------------------------------------------------------------
+
+   The card is the pretty layer and the numbers are not: a title can be long, a station can call its own
+   stream "Classic Vinyl on walmradio.com", and artwork arrives from a stranger's server at whatever size it
+   likes. So the artwork is capped, the title wraps, and the technical answer stays folded away. */
+
+.radio-now {
+    margin: 12px 0 14px;
+}
+
+.radio-now__state {
+    margin: 0;
+    color: var(--ink-soft, #8a8f98);
+    font-size: 0.9rem;
+}
+
+.radio-now__state--bad {
+    color: var(--bad, #c9603f);
+}
+
+.radio-now__card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px;
+    border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+    border-radius: 10px;
+}
+
+.radio-now__art {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.radio-now__body {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.radio-now__eyebrow {
+    margin: 0 0 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft, #8a8f98);
+}
+
+.radio-now__title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.radio-now__split {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-soft, #8a8f98);
+    overflow-wrap: anywhere;
+}
+
+.radio-now__station {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft, #8a8f98);
+    overflow-wrap: anywhere;
+}
+
+.radio-now__stamp {
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+    color: var(--ink-soft, #8a8f98);
+}
+
+.radio-now__note {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft, #8a8f98);
+}
+
+.radio-now__raw {
+    margin-top: 10px;
+}
+
+.radio-now__raw summary {
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--ink-soft, #8a8f98);
+}
+
+.radio-now__rawlabel {
+    margin: 10px 0 4px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft, #8a8f98);
+}
+
+.radio-rows--tight {
+    font-size: 0.82rem;
+}
+
+.radio-now__again {
+    margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+    .radio-now__card {
+        flex-direction: column;
+    }
+
+    .radio-now__art {
+        width: 100%;
+        height: auto;
+        max-height: 160px;
+    }
+}
