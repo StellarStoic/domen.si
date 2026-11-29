@@ -1,4 +1,4 @@
-// RADIO EXPLORER — the board's window on radio-browser.info, reading and writing.
+// RADIO EXPLORER — the board's window on radio-browser.info. Reading, playing, voting.
 //
 // The rules live in radioModel.mjs and are covered by node --test. This file is the view, the network and
 // the player, and it keeps four promises:
@@ -6,17 +6,16 @@
 //   * every request is a plain GET or POST with no custom headers, because the API's preflight allows only
 //     `origin, x-requested-with, content-type, user-agent` — a house header would fail the preflight and
 //     look like the API was down;
-//   * a write is previewed before it is sent: the exact JSON body is on screen first, and the API's own
-//     words come back afterwards, refusals included;
+//   * the only writes are the two the directory accepts without an account — a vote and a click count —
+//     and neither happens on its own, only when a person presses the button;
 //   * a station is connected to the directory the honest way — the click counter is posted before the
 //     stream opens, so the station that got played is the station that got credited;
-//   * nothing is added, edited or voted by this page on its own. Every write is a button a person pressed.
+//   * adding or editing a station is not offered at all. The directory refuses anonymous submissions, so
+//     the form was removed rather than left there failing every time.
 
 import {
     API_HOST,
-    buildStationPayload,
     countryOptions,
-    curatorNote,
     describeWriteResponse,
     formatRadioReport,
     normaliseStation,
@@ -50,12 +49,9 @@ import {
         countries: [],
         lastAnswer: null,
         lastRequest: null,
-        submitting: false,
         problems: [],
         tab: 'station',
         apiLog: [],
-        editingUuid: '',
-        contributeSource: null,
     };
 
     const element = (tag, className, text) => {
@@ -159,7 +155,6 @@ import {
         tabs.setAttribute('role', 'tablist');
         for (const [id, label, hint] of [
             ['station', 'Station', 'what the directory holds'],
-            ['contribute', 'Contribute', 'covers, links, details'],
             ['api', 'API', 'every request and its answer'],
         ]) {
             const tab = element('button', 'radio-tab');
@@ -348,6 +343,21 @@ import {
         listPane.appendChild(more);
     }
 
+    /**
+     * A station that cannot play here is something to put in a player, not something to read about, and a
+     * row has no room for a sentence: the action is a headphones icon with the reason as its tooltip.
+     */
+    function headphonesButton(handler, label) {
+        const node = element('button', 'radio-button radio-button--ghost radio-button--icon');
+        node.type = 'button';
+        node.title = label;
+        node.setAttribute('aria-label', label);
+        node.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+            + '<path fill="currentColor" d="M12 3a8 8 0 0 0-8 8v5a3 3 0 0 0 3 3h1.2a1.3 1.3 0 0 0 1.3-1.3v-4.4a1.3 1.3 0 0 0-1.3-1.3H6v-1a6 6 0 1 1 12 0v1h-2.2a1.3 1.3 0 0 0-1.3 1.3v4.4a1.3 1.3 0 0 0 1.3 1.3H18a3 3 0 0 0 3-3v-5a8 8 0 0 0-8-8z"/></svg>';
+        node.addEventListener('click', handler);
+        return node;
+    }
+
     function stationRow(station) {
         const row = element('article', 'radio-row');
         if (station.favicon) {
@@ -369,11 +379,16 @@ import {
 
         const actions = element('div', 'radio-row__actions');
         const playable = playability(station.resolvedUrl, {hls: station.hls});
-        const play = element('button', 'radio-button radio-button--small', playable.ok ? '▶ Play' : '↗ Open');
-        play.type = 'button';
-        play.title = playable.ok ? 'Count the click, then play here' : playable.reason;
-        play.addEventListener('click', () => (playable.ok ? playStation(station) : openStream(station)));
-        actions.appendChild(play);
+        if (playable.ok) {
+            const play = element('button', 'radio-button radio-button--small', '▶ Play');
+            play.type = 'button';
+            play.title = 'Count the click, then play here';
+            play.addEventListener('click', () => playStation(station));
+            actions.appendChild(play);
+        } else {
+            actions.appendChild(headphonesButton(() => openStream(station),
+                `Open ${station.name} in a new tab — ${playable.reason}`));
+        }
         actions.appendChild(element('span', 'radio-row__count', station.votes ? `${station.votes.toLocaleString('en-US')} votes` : ''));
         row.appendChild(actions);
         return row;
@@ -385,8 +400,6 @@ import {
         state.selected = station;
         root.classList.add('has-station');
         state.history = [];
-        state.contributeSource = null;
-        state.editingUuid = '';
         setTab('station');
     }
 
@@ -406,14 +419,7 @@ import {
         if (!detailPane) return;
         detailPane.textContent = '';
         if (state.tab === 'api') { renderApiPane(); return; }
-        if (state.tab === 'contribute') { renderContributePane(state.contributeSource); return; }
         renderStationPane();
-    }
-
-    function startContribution(station) {
-        state.contributeSource = station || null;
-        state.editingUuid = station?.uuid || '';
-        setTab('contribute');
     }
 
     /* ---------------------------------------------------------------- the station --------------------- */
@@ -422,7 +428,7 @@ import {
         const station = state.selected;
         if (!station) {
             detailPane.appendChild(element('p', 'radio-empty',
-                'Search, then open a station to read it, play it, vote for it, or contribute to its entry.'));
+                'Search, then open a station to read it, play it, or vote for it.'));
             return;
         }
 
@@ -460,15 +466,27 @@ import {
         card.appendChild(table);
 
         const playable = playability(station.resolvedUrl, {hls: station.hls});
-        if (!playable.ok) card.appendChild(element('p', 'radio-note', `Cannot play here: ${playable.reason}.`));
+        const insecure = /^http:\/\//i.test(String(station.resolvedUrl || ''));
+        if (insecure) {
+            // the plain-http case gets its own sentence: it is the one failure a person can neither fix nor
+            // guess, and "cannot play here" alone reads like the station is broken rather than the browser
+            card.appendChild(element('p', 'radio-note radio-note--warn',
+                'This station streams over plain http. Modern browsers block insecure audio on an https page, '
+                + 'so it usually will not play here — use the headphones button to open the stream in a player.'));
+        } else if (!playable.ok) {
+            card.appendChild(element('p', 'radio-note', `Cannot play here: ${playable.reason}.`));
+        }
 
         const actions = element('div', 'radio-detail__actions');
-        actions.appendChild(button(playable.ok ? '▶ Play here' : '↗ Open the stream', () => (playable.ok ? playStation(station) : openStream(station))));
+        if (playable.ok) {
+            actions.appendChild(button('▶ Play here', () => playStation(station)));
+        } else {
+            actions.appendChild(headphonesButton(() => openStream(station),
+                `Open the stream in a new tab — ${playable.reason}`));
+        }
         actions.appendChild(button('Copy stream URL', () => copyText(station.resolvedUrl, 'stream URL copied')));
         actions.appendChild(button('Vote for it', () => voteStation(station)));
         actions.appendChild(button('History', () => loadHistory(station), {id: 'radio-history'}));
-        actions.appendChild(button('Contribute to this entry', () => startContribution(station), {tone: 'primary'}));
-        actions.appendChild(button('Add a new station', () => startContribution(null)));
         card.appendChild(actions);
 
         const historyBox = element('div', 'radio-history');
@@ -520,7 +538,6 @@ import {
             if (state.selected && change.url !== state.selected.raw.url) diff.push(`url ${change.url}`);
             if (state.selected && change.tags !== state.selected.raw.tags) diff.push(`tags ${change.tags}`);
             row.appendChild(element('span', 'radio-history__what', diff.length ? diff.join(' · ') : 'same name, url and tags as now'));
-            row.appendChild(button('Restore these values', () => startContribution(normaliseStation(change)), {tone: 'ghost'}));
             box.appendChild(row);
         }
     }
@@ -532,6 +549,11 @@ import {
      * stream opens so the count belongs to the station that actually got played.
      */
     async function playStation(station) {
+        if (/^http:\/\//i.test(String(station.resolvedUrl || '')) && global.location.protocol === 'https:') {
+            // the headphones button is the route, and saying why is kinder than a silent failure
+            setStatus(`${station.name} streams over plain http, which modern browsers block on an https page — use the headphones button`, 'bad');
+            return;
+        }
         playerLabel.textContent = `opening ${station.name}…`;
         const counted = await request(`${API_HOST}/json/url/${station.uuid}`, {method: 'POST'});
         const target = counted.json && counted.json.url ? counted.json.url : station.resolvedUrl;
@@ -559,239 +581,6 @@ import {
         state.lastAnswer = {kind: 'vote', station: station.name, answer, record};
     }
 
-    /* ---------------------------------------------------------------- curation ------------------------ */
-
-    /**
-     * The contribution pane: everything the directory accepts, grouped the way a person thinks about it,
-     * with the exact JSON body shown before it is sent and the API's own answer afterwards.
-     *
-     * Covers, links and details are all here because they are all the same POST /json/add: the directory
-     * has no per-field route, so the whole station is written at once — and for an existing station that
-     * means a new version, not a patch.
-     */
-    function renderContributePane(source) {
-        const editing = Boolean(source && source.uuid);
-        const value = source ? {
-            name: source.raw?.name ?? source.name ?? '',
-            url: source.raw?.url ?? source.url ?? '',
-            homepage: source.raw?.homepage ?? source.homepage ?? '',
-            favicon: source.raw?.favicon ?? source.favicon ?? '',
-            countrycode: source.raw?.countrycode ?? source.countrycode ?? '',
-            state: source.raw?.state ?? source.state ?? '',
-            language: source.raw?.language ?? source.language ?? '',
-            tags: Array.isArray(source.tags) ? source.tags.join(',') : String(source.raw?.tags ?? ''),
-            geo_lat: source.raw?.geo_lat != null ? String(source.raw.geo_lat) : '',
-            geo_long: source.raw?.geo_long != null ? String(source.raw.geo_long) : '',
-        } : {};
-
-        const box = element('div', 'radio-contribute');
-        box.appendChild(element('h3', 'radio-contribute__title', editing ? `Update ${value.name || 'this station'}` : 'Add a station'));
-
-        const notice = element('p', 'radio-contribute__note');
-        notice.textContent = editing
-            ? 'The directory has no per-field edit route. Everything posted here becomes a new version of this station, and the previous version stays in its history for 30 days — so check the fields you are not changing.'
-            : 'A new entry in the directory. Covers, homepages and details all travel in the same POST, so nothing here is optional in a second step.';
-        box.appendChild(notice);
-
-        const inputs = {};
-        const field = (key, label, options = {}) => {
-            const wrap = element('label', `radio-field radio-field--${key}`);
-            wrap.appendChild(element('span', 'radio-field__label', label));
-            const input = element(options.multiline ? 'textarea' : 'input', 'radio-field__input');
-            if (options.multiline) input.rows = 3;
-            input.type = 'text';
-            input.id = `radio-field-${key}`;
-            input.value = value[key] || '';
-            input.placeholder = options.placeholder || '';
-            input.spellcheck = false;
-            input.autocomplete = 'off';
-            input.addEventListener('input', () => { preview(); if (key === 'favicon') paintCover(); });
-            inputs[key] = input;
-            wrap.appendChild(input);
-            if (options.hint) wrap.appendChild(element('span', 'radio-field__hint', options.hint));
-            return wrap;
-        };
-
-        const group = (title, hint, children) => {
-            const section = element('fieldset', 'radio-group');
-            section.appendChild(element('legend', 'radio-group__title', title));
-            if (hint) section.appendChild(element('p', 'radio-group__hint', hint));
-            const grid = element('div', 'radio-group__grid');
-            for (const child of children) grid.appendChild(child);
-            section.appendChild(grid);
-            return section;
-        };
-
-        // --- identity
-        box.appendChild(group('Station', 'The two fields the directory insists on.', [
-            field('name', 'Name', {placeholder: 'Radio Student'}),
-            field('url', 'Stream URL', {placeholder: 'https://stream.example.com:8000/live'}),
-        ]));
-
-        // --- links and artwork, with the cover shown rather than described
-        const cover = element('div', 'radio-cover');
-        const coverImage = element('img', 'radio-cover__image');
-        coverImage.alt = 'cover preview';
-        coverImage.addEventListener('error', () => { coverImage.removeAttribute('src'); coverImage.classList.add('is-missing'); });
-        coverImage.addEventListener('load', () => coverImage.classList.remove('is-missing'));
-        const coverNote = element('p', 'radio-cover__note', 'A cover is the favicon URL the directory stores. Paste one and it is shown here before anything is sent.');
-        cover.appendChild(coverImage);
-        cover.appendChild(coverNote);
-
-        box.appendChild(group('Links and cover', 'The homepage a listener lands on, and the image the directory shows.', [
-            field('homepage', 'Homepage', {placeholder: 'https://www.radiostudent.si/'}),
-            field('favicon', 'Cover / favicon URL', {placeholder: 'https://…/logo.png', hint: 'jpg, png or webp — the directory keeps the address, not the file'}),
-            cover,
-        ]));
-
-        // --- place and tags
-        box.appendChild(group('Place and tags', 'Where the station is, what it speaks, how it is filed.', [
-            field('countrycode', 'Country code', {placeholder: 'SI'}),
-            field('state', 'State / region', {placeholder: 'Ljubljana'}),
-            field('language', 'Language', {placeholder: 'slovene'}),
-            field('tags', 'Tags', {placeholder: 'college, alternative, talk', hint: 'comma separated; lower case and duplicates are tidied before sending'}),
-        ]));
-
-        box.appendChild(group('On the map (optional)', 'Decimal degrees, if the station publishes a location.', [
-            field('geo_lat', 'Latitude', {placeholder: '46.0569'}),
-            field('geo_long', 'Longitude', {placeholder: '14.5058'}),
-        ]));
-
-        const previewBox = element('code', 'radio-code radio-contribute__payload');
-        previewBox.id = 'radio-payload';
-        box.appendChild(element('h4', 'radio-contribute__subtitle', 'What will be sent'));
-        box.appendChild(previewBox);
-
-        const problemsBox = element('ul', 'radio-problems');
-        problemsBox.id = 'radio-problems';
-        box.appendChild(problemsBox);
-
-        const actions = element('div', 'radio-contribute__actions');
-        const send = element('button', 'radio-button radio-button--primary', editing ? 'Send this update' : 'Add this station');
-        send.type = 'button';
-        send.id = 'radio-submit';
-        send.addEventListener('click', () => submitStation(inputs, editing));
-        const duplicate = element('button', 'radio-button radio-button--ghost', 'Is this stream already listed?');
-        duplicate.type = 'button';
-        duplicate.id = 'radio-duplicate';
-        duplicate.addEventListener('click', () => checkDuplicate(inputs));
-        const cancel = element('button', 'radio-button radio-button--ghost', 'Cancel');
-        cancel.type = 'button';
-        cancel.addEventListener('click', () => setTab('station'));
-        actions.appendChild(send);
-        actions.appendChild(duplicate);
-        actions.appendChild(cancel);
-        box.appendChild(actions);
-
-        const answer = element('div', 'radio-answer');
-        answer.id = 'radio-answer';
-        box.appendChild(answer);
-
-        const duplicateBox = element('div', 'radio-duplicate-result');
-        duplicateBox.id = 'radio-duplicate-result';
-        box.appendChild(duplicateBox);
-
-        function paintCover() {
-            const address = inputs.favicon.value.trim();
-            if (!address) { coverImage.removeAttribute('src'); coverImage.classList.add('is-missing'); return; }
-            coverImage.src = address;
-        }
-
-        function preview() {
-            const built = buildStationPayload({
-                stationuuid: state.editingUuid,
-                ...Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.value])),
-            });
-            state.problems = built.problems;
-            previewBox.textContent = JSON.stringify(built.payload, null, 2);
-            problemsBox.textContent = '';
-            for (const problem of built.problems) {
-                problemsBox.appendChild(element('li', `radio-problems__item radio-problems__item--${problem.level}`,
-                    `${problem.field}: ${problem.text}`));
-            }
-            send.disabled = !built.ok;
-            send.title = built.ok ? '' : 'fix the errors above first';
-            return built;
-        }
-
-        detailPane.appendChild(box);
-        preview();
-        paintCover();
-        const first = inputs.name;
-        if (first) { first.focus(); first.setSelectionRange?.(first.value.length, first.value.length); }
-    }
-
-    /** "Is this stream already listed?" — the directory can answer that itself, before a duplicate is made. */
-    async function checkDuplicate(inputs) {
-        const box = document.getElementById('radio-duplicate-result');
-        const url = inputs.url.value.trim();
-        if (!box) return;
-        box.textContent = '';
-        if (!url) { box.appendChild(element('p', 'radio-note', 'a stream URL is needed to look it up')); return; }
-        box.appendChild(element('p', 'radio-note', 'asking the directory…'));
-        const record = await request(`${API_HOST}/json/stations/byurl?url=${encodeURIComponent(url)}`);
-        box.textContent = '';
-        const found = Array.isArray(record.json) ? record.json : [];
-        if (!found.length) {
-            box.appendChild(element('p', 'radio-note', record.error
-                ? `the lookup did not complete: ${record.error}`
-                : 'no station in the directory carries that stream URL — a new entry would not duplicate one'));
-            return;
-        }
-        box.appendChild(element('p', 'radio-note', `${found.length} station${found.length === 1 ? '' : 's'} already use that URL:`));
-        for (const raw of found.slice(0, 5)) {
-            const station = normaliseStation(raw);
-            const row = element('div', 'radio-row radio-row--compact');
-            const text = element('div', 'radio-row__text');
-            text.appendChild(element('p', 'radio-row__name', station.name));
-            text.appendChild(element('p', 'radio-row__meta', [station.country, streamLabel(station), station.uuid].filter(Boolean).join(' · ')));
-            row.appendChild(text);
-            const openIt = element('button', 'radio-button radio-button--small', 'Open it');
-            openIt.type = 'button';
-            openIt.addEventListener('click', () => { openStation(station); setTab('station'); });
-            row.appendChild(openIt);
-            box.appendChild(row);
-        }
-    }
-
-    async function submitStation(inputs, editing) {
-        if (state.submitting) return;
-        const built = buildStationPayload({
-            stationuuid: editing ? state.editingUuid : '',
-            ...Object.fromEntries(Object.entries(inputs).map(([key, input]) => [key, input.value])),
-        });
-        if (!built.ok) {
-            setStatus('the form still has errors — nothing was sent', 'bad');
-            return;
-        }
-        state.submitting = true;
-        const answerBox = document.getElementById('radio-answer');
-        if (answerBox) {
-            answerBox.textContent = '';
-            answerBox.appendChild(element('p', 'radio-answer__line radio-answer__line--meta',
-                `sending as ${curatorNote(editing ? 'update' : 'new station')}…`));
-        }
-        const record = await request(`${API_HOST}/json/add`, {method: 'POST', body: JSON.stringify(built.payload)});
-        state.submitting = false;
-        const answer = describeWriteResponse(record.json || {});
-        state.lastAnswer = {kind: editing ? 'update' : 'add', answer, record, payload: built.payload};
-        if (!answerBox) return;
-        answerBox.textContent = '';
-        answerBox.appendChild(element('p', `radio-answer__line radio-answer__line--${answer.ok ? 'good' : 'bad'}`,
-            record.error ? `did not complete — ${record.error}` : answer.message));
-        answerBox.appendChild(element('p', 'radio-answer__line radio-answer__line--meta', networkNote(record)));
-        if (answer.uuid) {
-            answerBox.appendChild(element('p', 'radio-answer__line', `station id ${answer.uuid}`));
-            const view = button('Open the station as the directory now has it', async () => {
-                const fresh = await request(`${API_HOST}/json/stations/byuuid/${answer.uuid}`);
-                if (Array.isArray(fresh.json) && fresh.json.length) { openStation(normaliseStation(fresh.json[0])); setTab('station'); }
-            });
-            answerBox.appendChild(view);
-        }
-        setStatus(answer.ok ? `the directory accepted it: ${answer.message}` : `the directory refused it: ${answer.message}`, answer.ok ? 'good' : 'bad');
-        if (state.tab === 'api') renderApiPane();
-    }
-
     /* ---------------------------------------------------------------- the API tab --------------------- */
 
     /**
@@ -813,7 +602,7 @@ import {
         box.appendChild(head);
 
         if (!state.apiLog.length) {
-            box.appendChild(element('p', 'radio-empty', 'Nothing yet. Search, open a station, vote, or contribute — every call lands here with its answer.'));
+            box.appendChild(element('p', 'radio-empty', 'Nothing yet. Search, open a station, or vote — every call lands here with its answer.'));
             detailPane.appendChild(box);
             return;
         }
@@ -938,22 +727,21 @@ import {
             <div class="radio-panel">
                 <p class="radio-panel__eyebrow">radio-browser.info</p>
                 <h3 class="radio-panel__title">RADIO EXPLORER</h3>
-                <p class="radio-panel__lede">A window on a directory of ${'53,401'} stations that anyone can read and anyone can correct. Reading is free; writing is a decision, so every write is previewed first.</p>
+                <p class="radio-panel__lede">A window on a directory of ${'53,401'} stations, read straight from the API and played wherever the browser allows it.</p>
                 <h4 class="radio-panel__heading">Reading</h4>
                 <ul class="radio-panel__list">
                     <li>Search by name, country, tag, codec and bitrate, ordered by clicks, votes, trend, name or bitrate.</li>
                     <li>The whole station record: stream and resolved stream, homepage, favicon, tags, country and region, language, codec and bitrate, votes, clicks and trend, last check, and the station id.</li>
                     <li>Every earlier version of a station from the last 30 days, so a change can be seen before it is trusted.</li>
                 </ul>
-                <h4 class="radio-panel__heading">Writing, as ${'domen.si — stations curator'}</h4>
+                <h4 class="radio-panel__heading">Voting and counting</h4>
                 <ul class="radio-panel__list">
-                    <li>Add a station: the API's own fields, with the exact JSON shown before it is sent.</li>
-                    <li>Update a station: the directory has no edit route, so a station carrying its own id is written as a new version — the old one stays in the history.</li>
                     <li>Vote for a station, and count a click before playing, which is how the directory knows a station is alive.</li>
+                    <li>Those two are the only writes here. Adding and editing a station are not offered, because the directory refuses submissions that come without an account — the form was removed instead of being left to fail.</li>
                 </ul>
                 <h4 class="radio-panel__heading">What it will not pretend</h4>
                 <ul class="radio-panel__list">
-                    <li>A plain-http stream cannot play from an https page, and an HLS stream has no route through an &lt;audio&gt; element. Both are reported with the reason and an offer to open the stream elsewhere.</li>
+                    <li>A station that streams over plain http usually will not play here: modern browsers block insecure audio on an https page. An HLS stream has no route through an &lt;audio&gt; element either. Both are reported with the reason and a headphones button that opens the stream in a player.</li>
                     <li>A vote and a click are counted once per call; the directory also weighs them by address, so a page cannot inflate them and this one does not try.</li>
                     <li>A failed request is reported as unreadable here — a blocker, an offline machine and a missing header look identical from inside a page.</li>
                 </ul>
@@ -976,10 +764,8 @@ import {
         state.history = [];
         state.lastAnswer = null;
         listPane.textContent = '';
-        listPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, vote for it, or contribute to its entry.'));
+        listPane.appendChild(element('p', 'radio-empty', 'Search, then open a station to read it, play it, or vote for it.'));
         state.apiLog = [];
-        state.contributeSource = null;
-        state.editingUuid = '';
         root.classList.remove('is-results', 'has-station');
         state.mode = 'search';
         setTab('station');

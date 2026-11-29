@@ -315,41 +315,7 @@
 
 /* ---- contribution ----------------------------------------------------------------------------- */
 
-.radio-contribute {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px;
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    background: var(--surface);
-}
-
-.radio-contribute__title {
-    margin: 0;
-    font-size: 0.95rem;
-}
-
 .radio-contribute__note,
-.radio-contribute__subtitle {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.76rem;
-    line-height: 1.5;
-}
-
-.radio-contribute__subtitle {
-    margin-top: 4px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-size: 0.7rem;
-}
-
-.radio-contribute__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
 
 .radio-group {
     margin: 0;
@@ -551,6 +517,21 @@
 }
 
 .radio-empty,
+.radio-button--icon {
+    padding: 4px 8px;
+    line-height: 1;
+}
+
+.radio-button--icon svg {
+    display: block;
+}
+
+.radio-note--warn {
+    border-left: 2px solid var(--warn, #d9a13b);
+    padding-left: 10px;
+    color: var(--ink, inherit);
+}
+
 .radio-note {
     margin: 0;
     color: var(--ink-soft);

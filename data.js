@@ -206,8 +206,8 @@ async function loadPodcastInterests(interest) {
         {
             id: 'radio-explorer',
             name: 'RADIO EXPLORER',
-            description: 'Search thousands of radio stations, read the directory\'s own answer, and contribute '
-                + 'to it: covers, homepages and station details, posted as domen.si — stations curator.',
+            description: 'Search thousands of radio stations and read the directory\'s own answer for each '
+                + 'one: stream, homepage, tags, country, codec and bitrate, votes, clicks and history.',
             visible: true,
             stats: 'radioExplorer'
         },

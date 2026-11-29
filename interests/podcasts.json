@@ -7,7 +7,7 @@
         {
             "id": "radio-explorer",
             "name": "RADIO EXPLORER",
-            "description": "Search 53,000 radio stations, read the directory's own answer, and contribute: covers, links and station details, posted as domen.si — stations curator.",
+            "description": "Search 53,000 radio stations and read the directory's own answer for each one: stream, homepage, tags, country, codec and bitrate, votes, clicks and history.",
             "stats": "radioExplorer",
             "visible": true
         }

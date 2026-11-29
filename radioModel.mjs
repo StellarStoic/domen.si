@@ -83,7 +83,7 @@ export function playability(url, options = {}) {
         return {ok: false, reason: 'the stream URL is not a URL'};
     }
     if (parsed.protocol === 'http:' && options.pageIsHttps !== false) {
-        return {ok: false, reason: 'the stream is plain http, which a browser blocks from an https page — open it in a player instead'};
+        return {ok: false, reason: 'the stream is plain http, and modern browsers usually block insecure audio on an https page — open it in a player instead'};
     }
     if (!['http:', 'https:'].includes(parsed.protocol)) {
         return {ok: false, reason: `a ${parsed.protocol} address cannot be played here`};
