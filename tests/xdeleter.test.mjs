@@ -40,9 +40,13 @@ test('pressing the cube opens the view, and the shell knows about it', () => {
     // a board rebuild closes it before the container is cleared, or a stale overlay survives
     assert.ok(SCRIPT.indexOf('xdeleterView?.close') < SCRIPT.indexOf('container.innerHTML'),
         'the close has to precede the clear');
-    // BACK leaves the overlay before it steps anywhere else
-    const helper = SCRIPT.match(/function leaveNewestOverlays\(\) \{[\s\S]{0,1200}/);
-    assert.ok(helper, 'the overlay helper has to exist');
+    // BACK leaves the overlay before it steps anywhere else. The window is measured by index, not by a
+    // character count: every new view adds lines to this function and a fixed window breaks a file nobody
+    // touched (it did, twice).
+    const helperStart = SCRIPT.indexOf('function leaveNewestOverlays() {');
+    const helperEnd = SCRIPT.indexOf('function goBack() {', helperStart);
+    assert.ok(helperStart > -1 && helperEnd > helperStart, 'the overlay helper has to exist');
+    const helper = [SCRIPT.slice(helperStart, helperEnd)];
     // a comment sits between the opening brace and the call, so allow it rather than pinning the prose
     assert.match(SCRIPT, /function goBack\(\) \{[\s\S]{0,200}?if \(leaveNewestOverlays\(\)\) \{/,
         'BACK has to try the overlays first');

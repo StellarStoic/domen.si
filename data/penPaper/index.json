@@ -1,0 +1,36 @@
+{
+ "articles": [
+  {
+   "id": "mediji-2026",
+   "languages": [
+    "sl",
+    "en"
+   ],
+   "title": {
+    "sl": "Kdo ima slovenske medije — in kje stojijo",
+    "en": "Who owns Slovenian media — and where they stand"
+   },
+   "standfirst": {
+    "sl": "Tri karte, ki na enem mestu pokažejo, kdo je čigav medij, kam se posamezen medij uvršča in kdo se v odmevnih aferah pojavlja najpogosteje. Vsaka trditev ima povezavo do vira, vsaka oseba povezavo do svojega profila.",
+    "en": "Three charts that put in one place who owns which outlet, where each outlet sits, and who appears most often in the high-profile corruption affairs. Every claim carries a link to its source and every person a link to their own profile."
+   },
+   "date": {
+    "sl": "29. november 2026",
+    "en": "29 November 2026"
+   },
+   "dateISO": "2026-11-29",
+   "files": {
+    "sl": "data/penPaper/mediji-2026-sl.json",
+    "en": "data/penPaper/mediji-2026-en.json"
+   },
+   "pdf": {
+    "sl": "downloads/mediji-in-lastnistvo-sl.pdf",
+    "en": "downloads/media-ownership-en.pdf"
+   },
+   "figures": {
+    "sl": "assets/pen-paper/mediji-os-sl.png",
+    "en": "assets/pen-paper/media-axis-en.png"
+   }
+  }
+ ]
+}

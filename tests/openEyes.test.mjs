@@ -174,7 +174,10 @@ test('pressing the cube opens the view — all five wiring sites', () => {
     assert.ok(renderBrain.indexOf('openEyesView?.close?.()') < renderBrain.indexOf("container.innerHTML = ''"),
         'the view must be closed before the container is cleared');
     // BACK leaves the recording, then the view
-    assert.match(SCRIPT, /function leaveNewestOverlays\(\)[\s\S]{0,400}openEyesView/);
+    const oeStart = SCRIPT.indexOf('function leaveNewestOverlays() {');
+    const oeEnd = SCRIPT.indexOf('function goBack() {', oeStart);
+    assert.ok(oeStart > -1 && oeEnd > oeStart);
+    assert.ok(SCRIPT.slice(oeStart, oeEnd).includes('openEyesView'));
     // every gesture handler must leave the view alone, or the board pans under the finger
     // only the view lists — `.closest('.board-zoom')` is a control, not a gesture target
     const gestureLists = SCRIPT.split('\n')

@@ -1,0 +1,560 @@
+/* PEN & PAPER — the written pieces on the board.
+   One view over #brain-container with two screens: the shelf and the reader. The reader is a real reading
+   column — serif text, 68ch, room between the lines — because the rest of the site is a board of labels and
+   this is the one place where prose has to be comfortable. Colours come from the palette roles only, so the
+   white theme needs nothing from this file. */
+
+.pen-paper-view {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    background: var(--page);
+    color: var(--ink);
+}
+
+.pen-paper-view[hidden] { display: none !important; }
+
+.pen-paper-view__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 18px 10px;
+    border-bottom: 2px solid var(--rule);
+    background: var(--page);
+}
+
+.pen-paper-view__title {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.pen-paper-view__sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.pen-paper-view__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.pen-paper-lang,
+.pen-paper-view__close {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border: 1px solid var(--surface-edge);
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+}
+
+.pen-paper-lang:hover,
+.pen-paper-view__close:hover { border-color: var(--ink); color: var(--ink); }
+
+.pen-paper-lang.is-active {
+    border-color: var(--active);
+    color: var(--active-text);
+}
+
+.pen-paper-view__close {
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 10px 6px;
+}
+
+.pen-paper-view__body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    padding: 22px 18px 60px;
+}
+
+/* ── the shelf ─────────────────────────────────────────────────────────────────────────────── */
+
+.pen-paper-shelf { max-width: 980px; margin: 0 auto; }
+
+.pen-paper-shelf__intro {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 12px;
+    margin-bottom: 26px;
+}
+
+.pen-paper-card {
+    border: 1px solid var(--surface-edge);
+    background: var(--surface);
+    padding: 20px 20px 16px;
+    margin-bottom: 18px;
+}
+
+.pen-paper-card__title {
+    font-family: 'Courier New', monospace;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+}
+
+.pen-paper-card__standfirst {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--soft);
+    margin-bottom: 10px;
+}
+
+.pen-paper-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pen-paper-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.pen-paper-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 9px 14px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+}
+
+.pen-paper-btn:hover { background: var(--ink); color: var(--page); }
+
+.pen-paper-btn--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+.pen-paper-btn--primary:hover { filter: brightness(1.1); background: var(--accent); color: var(--accent-ink); }
+
+.pen-paper-btn--ghost { border-color: var(--surface-edge); color: var(--soft); }
+
+.pen-paper-error,
+.pen-paper-loading {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 0;
+}
+
+.pen-paper-error { color: var(--accent-text); }
+
+/* ── the reader ────────────────────────────────────────────────────────────────────────────── */
+
+.pen-paper-reader { padding-top: 18px; }
+
+.pen-paper-back {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--surface-edge);
+    color: var(--soft);
+    padding: 7px 12px;
+    cursor: pointer;
+    margin-bottom: 22px;
+}
+
+.pen-paper-back:hover { border-color: var(--ink); color: var(--ink); }
+
+.pen-paper-doc__head {
+    max-width: 72ch;
+    margin: 0 auto 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--surface-edge);
+}
+
+.pen-paper-doc__kicker {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent-text);
+    margin-bottom: 10px;
+}
+
+.pen-paper-doc__title {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(23px, 3.4vw, 34px);
+    line-height: 1.24;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+}
+
+.pen-paper-doc__standfirst {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+.pen-paper-doc__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pen-paper-dot { color: var(--surface-edge); }
+
+.pen-paper-doc {
+    display: grid;
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 34px;
+    align-items: start;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.pen-paper-toc {
+    position: sticky;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px 12px;
+    border-left: 2px solid var(--surface-edge);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.pen-paper-toc__title {
+    font-family: 'Courier New', monospace;
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.pen-paper-toc__link {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--soft);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    padding-left: 8px;
+    margin-left: -2px;
+}
+
+.pen-paper-toc__link:hover { color: var(--ink); border-left-color: var(--active); }
+
+.pen-paper-toc__pdf {
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+.pen-paper-toc__pdf:hover { text-decoration: underline; }
+
+.pen-paper-text { max-width: 72ch; }
+
+.pen-paper-h2 {
+    font-family: 'Courier New', monospace;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+    margin: 44px 0 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--surface-edge);
+}
+
+.pen-paper-text > .pen-paper-h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+
+.pen-paper-h3 {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin: 30px 0 10px;
+    color: var(--ink);
+}
+
+.pen-paper-p,
+.pen-paper-lead,
+.pen-paper-list li,
+.pen-paper-note__text {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 17.5px;
+    line-height: 1.72;
+    margin-bottom: 18px;
+}
+
+.pen-paper-lead { font-size: 19px; color: var(--soft); }
+
+.pen-paper-list { margin: 0 0 20px; padding-left: 22px; }
+.pen-paper-list li { margin-bottom: 12px; padding-left: 4px; }
+.pen-paper-list li::marker { color: var(--accent-text); }
+
+.pen-paper-text a,
+.pen-paper-note a,
+.pen-paper-figure__caption a,
+.pen-paper-person a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+}
+
+.pen-paper-text a:hover,
+.pen-paper-person a:hover { color: var(--accent-text); }
+
+.pen-paper-note {
+    border: 1px solid var(--surface-edge);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: 16px 18px 6px;
+    margin: 0 0 26px;
+}
+
+.pen-paper-note__title {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 9px;
+}
+
+.pen-paper-note__text { font-size: 16px; margin-bottom: 12px; }
+
+.pen-paper-figure { margin: 8px 0 30px; }
+
+.pen-paper-figure__link { display: block; }
+
+.pen-paper-figure__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--surface-edge);
+    background: #0f1218;
+}
+
+.pen-paper-figure__caption {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.pen-paper-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 6px 0 26px;
+}
+
+.pen-paper-person {
+    border: 1px solid var(--surface-edge);
+    background: var(--surface);
+    padding: 13px 14px;
+}
+
+.pen-paper-person__name {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.pen-paper-person__role {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.pen-paper-person__affairs {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--soft);
+    margin-bottom: 8px;
+}
+
+.pen-paper-person__outcome {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    border-top: 1px dotted var(--surface-edge);
+    padding-top: 7px;
+}
+
+.pen-paper-sources { margin: 0 0 24px; padding-left: 24px; }
+
+.pen-paper-sources li {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 9px;
+    color: var(--soft);
+}
+
+.pen-paper-sources a { color: var(--soft); }
+.pen-paper-sources a:hover { color: var(--ink); }
+.pen-paper-source__note { color: var(--muted); }
+
+.pen-paper-download-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 34px;
+}
+
+.pen-paper-download {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+.pen-paper-download:hover { filter: brightness(1.1); }
+
+.pen-paper-download-open {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-decoration: underline;
+}
+
+.pen-paper-panel p {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--soft);
+    margin-top: 6px;
+}
+
+.pen-paper-panel__title {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--ink);
+}
+
+/* ── a narrow cell ────────────────────────────────────────────────────────────────────────
+   The board hands this view a cell, not the window: at a 1280 px window the cell is around 865 px,
+   which leaves a 599 px reading column and shrinks a 1640 px chart to a third. Below 1350 px of window
+   the contents list therefore becomes a strip above the text, and the prose gets the whole cell. */
+
+@media (max-width: 1350px) {
+    .pen-paper-doc { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 100%; }
+
+    .pen-paper-toc {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        border-left: none;
+        border-bottom: 1px solid var(--surface-edge);
+        padding: 0 0 10px;
+        gap: 12px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pen-paper-toc__title { display: none; }
+
+    .pen-paper-toc__link {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 0;
+    }
+
+    .pen-paper-toc__link:hover { border-bottom-color: var(--active); }
+
+    .pen-paper-toc__pdf { margin-top: 0; white-space: nowrap; }
+
+    .pen-paper-text { max-width: none; }
+    .pen-paper-text > .pen-paper-p,
+    .pen-paper-text > .pen-paper-lead,
+    .pen-paper-text > .pen-paper-list,
+    .pen-paper-text > .pen-paper-note,
+    .pen-paper-text > .pen-paper-h2,
+    .pen-paper-text > .pen-paper-h3,
+    .pen-paper-text > .pen-paper-people,
+    .pen-paper-text > .pen-paper-sources,
+    .pen-paper-text > .pen-paper-download-wrap { max-width: 72ch; }
+}
+
+/* ── the phone ─────────────────────────────────────────────────────────────────────────────
+   One column, bigger buttons, room for a thumb. */
+
+@media (max-width: 900px) {
+    .pen-paper-view__head {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 12px 8px;
+    }
+
+    .pen-paper-view__title { font-size: 16px; letter-spacing: 2px; }
+    .pen-paper-view__sub { display: none; }
+    .pen-paper-view__body { padding: 16px 12px 48px; }
+
+    .pen-paper-p,
+    .pen-paper-lead,
+    .pen-paper-list li,
+    .pen-paper-note__text { font-size: 16.5px; }
+
+    .pen-paper-h2 { font-size: 19px; margin-top: 34px; }
+    .pen-paper-doc__title { font-size: 23px; }
+    .pen-paper-doc__standfirst { font-size: 16.5px; }
+    .pen-paper-people { grid-template-columns: minmax(0, 1fr); }
+}

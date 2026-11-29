@@ -1,0 +1,451 @@
+{
+ "id": "mediji-2026",
+ "lang": "sl",
+ "title": "Kdo ima slovenske medije — in kje stojijo",
+ "standfirst": "Tri karte, ki na enem mestu pokažejo, kdo je čigav medij, kam se posamezen medij uvršča in kdo se v odmevnih aferah pojavlja najpogosteje. Vsaka trditev ima povezavo do vira, vsaka oseba povezavo do svojega profila.",
+ "author": "Domen",
+ "dateISO": "2026-11-29",
+ "date": "29. november 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "Kako brati ta članek",
+   "text": "Karte so približek, ne meritev resnice. Prva in druga karta temeljita na objavljenih analizah vsebine, na lastniških podatkih iz registrov in na dokumentiranih dejanjih lastnikov. Tretja šteje afere, v katerih je oseba imenovana — pojavljanje v aferi ni dokaz krivde, zato je pri vsakem imenu zapisan izid postopka. Lastništvo pove, kdo bi lahko izvajal pritisk; ne pove, kaj uredništvo piše."
+  },
+  {
+   "t": "h2",
+   "text": "Na kratko"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Lastništvo je registrsko dejstvo, naklonjenost ni.** V Sloveniji ima država tri medije v treh različnih pravnih oblikah, tuji kapital štiri, domači podjetniki vrsto dnevnih hiš, desni politični blok pa lastno medijsko skupino ([pregled lastništva](https://nakratko.online/mediji)).",
+    "**Na eni osi večina medijev stoji levo od sredine.** Edina objavljena meritev po posameznih medijih — raziskava *Raziskava medijske krajine*, naročena na ministrstvu za kulturo — je levosredinske vsebine našla povsod razen na [Nova24tv.si](https://nova24tv.si/). Raziskava je sporna, a je edina, ki je karkoli preštela.",
+    "**Na dveh oseh se slika razcepi.** Tržno usmerjene [Finance](https://www.finance.si/) so družbeno liberalne, katoliška [Družina](https://www.druzina.si/) je gospodarsko sredinska in kulturno konservativna. Levi konservativni kvadrant je pri nas prazen.",
+    "**Afere so orodje obeh polov.** Vsak blok ima svoj kanon: [Necenzurirano](https://necenzurirano.si/) sestavlja seznam afer desnice od leta 2005, [Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/) seznam afer Golobove vlade od leta 2022.",
+    "**Pravnomočnih obsodb je malo.** Od šestnajstih imen v tretji karti je pravnomočno obsojena ena oseba; v aferi Patria je zadeva po razveljavitvi sodbe [zastarala](https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija))."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kdo je čigav"
+  },
+  {
+   "t": "p",
+   "text": "Preden koga umestimo levo ali desno, velja vedeti, kdo ga plačuje. Spodnji seznam sledi lastniškim verigam iz [pregleda lastništva slovenskih medijev](https://nakratko.online/mediji), ki se opira na impresume, sodni register in poročila Pod črto ter projekta EurOMo."
+  },
+  {
+   "t": "h3",
+   "text": "Država — tri različne pravne oblike"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[RTV Slovenija](https://www.rtvslo.si/) je javni zavod, ustanoviteljica je Republika Slovenija; financira se iz RTV-prispevka, proračuna in oglaševanja.",
+    "[STA](https://www.sta.si/) je družba v izključni državni lasti z javno službo, urejeno z zakonom (ZSTAgen-1, februar 2026).",
+    "[Siol.net](https://siol.net/) je v TSmedii, ki je del [Telekoma Slovenije](https://www.telekom.si/) — državne *poslovne* skupine, ne javne službe. Prav ta razlika je pomembna: ista skupina je bila po dokumentih, ki jih je objavil Necenzurirano, vir denarja za medij SDS."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Tuji kapital"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[24ur.com, POP TV in Kanal A](https://www.24ur.com/) — POP TV d.o.o. ← Pro Plus ← CME ← **PPF** (Češka, Daniel Křetínský), posel sklenjen oktobra 2020.",
+    "[Žurnal24](https://www.zurnal24.si/) — Styria (Avstrija).",
+    "[Finance](https://www.finance.si/) — Bonnier News Business AB, 100 %.",
+    "[Planet TV](https://planet.tv/) — TV2 Adria d.o.o., fizična oseba **József Vida**; Telekom Slovenije je televizijo septembra 2020 prodal za 5 milijonov evrov."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Domači zasebni lastniki"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[Delo, Slovenske novice in Nedelo](https://www.delo.si/) — Delo mediji d.o.o. ← Delo, medijska hiša d.o.o. ← **FMR d.d.** (lastnik od 2015); tisk in digital sta se septembra 2025 preselila na Delo mediji.",
+    "[Dnevnik](https://www.dnevnik.si/) — DNEVNIK d.d., dejanski lastnik **Bojan Petan**; po objavi za leto 2024: DZS 35,1 %, Styria 25,7 %, DZS Investicije 15,9 %, Delo Prodaja 10,4 %.",
+    "[Večer](https://vecer.com/) — Večer mediji d.o.o., šest domačih delničarjev (Salomon, AM Marketing in Kuster naložbe po 19 %, Curator Nova 17 %, Media Partner 15 %, Eko jeklo 11 %), dejanski lastnik **Miha Klančar**.",
+    "[Primorske novice](https://primorske.si/) — Media Net d.o.o. 63,3 %, Dnevnik 12,1 %; po poročanju [Info360](https://info360.si/) je Media Net od leta 2026 v lasti Elta Invest 51 % in Curator Nova 49 %.",
+    "[Svet24](https://svet24.si/) — Media Partner Agencija d.o.o., v ohlapni mreži Media24 okoli Martina Odlazka; Pod črto je leta 2020 dokumentiral povezave, ne ene lastniške verige.",
+    "[Mladina](https://www.mladina.si/) — Mladina d.d., dejanski lastnik **Boris Peric**, Transmedio d.o.o. z več kot 5 % deležem.",
+    "[Reporter](https://reporter.si/) — Reporter Media d.o.o., dejanski lastnik **Tara Milikić**.",
+    "[Družina](https://www.druzina.si/) in [Radio Ognjišče](https://www.ognjisce.si/) — katoliški ustanovi, brez zasebnega podjetniškega lastnika."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Desni blok — blizu strankam, a v zasebni lasti"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[Nova24TV](https://nova24tv.si/) — NovaTV24.si d.d.; portal založba Nova hiša d.o.o. Pod črto je leta 2016 dokumentiral, da je bila ustanovitev projekta sprožena s strani SDS, ob drugih delničarjih.",
+    "[Demokracija](https://demokracija.si/) — Nova obzorja založništvo d.o.o., najstarejši del bloka.",
+    "[Domovina](https://domovina.je/), [Časnik](https://casnik.si/) in [Info360](https://info360.si/) — skupina Aleša Štrancarja pod okriljem družbe **Mediainvest d.o.o.**, v kateri ima 48 % avstrijski **Panta Rhei** (o [Domovini](https://sl.wikipedia.org/wiki/Domovina_(medij)) in [Štrancarju](https://sl.wikipedia.org/wiki/Ale%C5%A1_%C5%A0trancar))."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Neodvisni"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "[Necenzurirano](https://necenzurirano.si/), [Pod črto](https://podcrto.si/) in [Oštro](https://ostro.si/) ne pripadajo nobenemu polu; preiskujejo vse. Zato jih prva karta ne uvršča na os."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "V tem seznamu je strukturna asimetrija, ki je karte ne morejo skriti: na desnem polu so *lastniki s projektom* — Štrancar je do konca leta 2025 v medije vložil okoli 2,5 milijona evrov in leto 2025 končal s približno 400.000 evri izgube —, v sredini pa tuji kapital, ki hoče občinstvo in oglaševalski prihodek, ne vlade."
+  },
+  {
+   "t": "h2",
+   "text": "Prva karta: ena os"
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/mediji-os-sl.png",
+   "alt": "Karta slovenskih medijev na eni osi od leve do desne, obarvana po vrsti lastništva",
+   "caption": "Slika 1: kje stojijo slovenski mediji in kdo jih ima v lasti. Umestitev izhaja iz objavljenih analiz vsebine in dokumentiranih dejanj lastnikov; barva označuje lastništvo."
+  },
+  {
+   "t": "p",
+   "text": "Karta loči tri pasove: dnevne in poslovne medije, televizijo in javno službo ter tednike in spletne medije. Sivi obroč pomeni sporno uvrstitev — in najbolj sporna pika je RTV, ki jo desnica imenuje leva trdnjava, njeni zagovorniki pa pluralistično hišo, ki je razkrila tako Litijsko kot Black Cube."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Levo od sredine** pristanejo Delo, Dnevnik, Večer, Primorske novice, Mladina, RTV in Siol.net — natanko to je tisto, kar očita desnica in kar je izmerila raziskava o medijski krajini.",
+    "**V sredini** so komercialni mediji brez političnega projekta: 24ur.com s POP TV, Žurnal24, Finance, STA.",
+    "**Desno** so Reporter, Družina, Demokracija, Časnik, Domovina, Info360, Nova24TV in Planet TV; pri Planet TV barva opozarja, da je lastnik tuji, linija pa desna.",
+    "**Levo-liberalni pol je tanek**: Mladina in Portalplus. Prav ta tankost je ugotovitev, ne podrobnost."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Druga karta: dve osi"
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/mediji-dve-osi-sl.png",
+   "alt": "Karta slovenskih medijev na dveh oseh: gospodarska levo-desno in kulturna konservativno-liberalno",
+   "caption": "Slika 2: gospodarstvo in kultura. Vodoravno država proti trgu, navpično konservativno proti liberalnemu. Mali sivi napisi kažejo, kje so stranke."
+  },
+  {
+   "t": "p",
+   "text": "Druga os razkrije tisto, kar ena os zamaže. Kulturna konservativnost še ne pomeni tržne desnice in tržna desnica še ne pomeni kulturne konservativnosti."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Spodnji desni kvadrant ni en sam tabor.** [Družina](https://www.druzina.si/) in [Radio Ognjišče](https://www.ognjisce.si/) stojita *levo od tržne osi* — katoliški socialni nauk, ne svobodni trg. [Domovina](https://sl.wikipedia.org/wiki/Domovina_(medij)) je gospodarsko zmerna, [Nova24TV](https://nova24tv.si/) najdlje v trgu in naciji.",
+    "**Zgornji desni kvadrant ima enega prebivalca.** [Finance](https://www.finance.si/) so tržno usmerjene in družbeno liberalne; po enoosni karti bi jih uvrstili desno, na politični karti pa imajo več skupnega z bralci Dela kot s politiko Nova24TV.",
+    "**Spodaj levo je prazno.** Noben pomembnejši slovenski medij ni gospodarsko levičen in kulturno konservativen. V večini zahodnih sistemov ta kvadrant zaseda delavsko-tradicionalistični ali lokalistični tisk; pri nas ga ni.",
+    "**Dnevniki zasedajo zgornji levi kvadrant**, tabloidi ([Slovenske novice](https://www.delo.si/) in [Svet24](https://svet24.si/)) pa spodnjega sredinskega: gospodarsko nevtralni, kulturno konservativni, brez političnega projekta."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Posledica je, da se tabora razlikujeta na obeh oseh hkrati: mediji desnega pola so trg **in** nacionalni konservativizem, mediji levega pola prerazdeljevanje **in** kulturni liberalizem. Zato so razprave videti, kot da govorijo o različnih stvareh."
+  },
+  {
+   "t": "h2",
+   "text": "Tretja karta: kdo se v aferah pojavlja najpogosteje"
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/korupcija-sl.png",
+   "alt": "Vodoravni stolpci: osebe po številu afer, v katerih so imenovane, z izidom postopka",
+   "caption": "Slika 3: število odmevnih afer (2005–2026) po osebah, z izidom postopka. Pravnomočna obsodba je označena s polno piko."
+  },
+  {
+   "t": "p",
+   "text": "Štetje temelji na dveh objavljenih kanonih — Necenzuriranem [seznamu afer SDS](https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929) (20. 2. 2024) in [seznamu afer Golobove vlade](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/) na Nova24TV (20. 10. 2026) — ter na poročanju RTV, N1 in Dela o posameznih postopkih. V seznam so uvrščena le imena, katerih status je bilo mogoče preveriti v vsaj dveh virih."
+  },
+  {
+   "t": "people",
+   "items": [
+    {
+     "name": "Janez Janša",
+     "url": "https://sl.wikipedia.org/wiki/Janez_Jan%C5%A1a",
+     "role": "predsednik SDS, trikratni predsednik vlade",
+     "affairs": "Mercator 2005, Imos/Trenta 2005, Nova KBM 2005–08, Patria 2008–15, premoženje 2013, Prijedor/Đuđić 2018, Black Cube 2026",
+     "outcome": "brez pravnomočne obsodbe za korupcijo; v Patrii je bila sodba razveljavljena, zadeva je leta 2015 zastarala"
+    },
+    {
+     "name": "Rok Snežič",
+     "url": "https://sl.wikipedia.org/wiki/Rok_Sne%C5%BEi%C4%8D",
+     "role": "podjetnik, povezan s SDS",
+     "affairs": "Prijedor/Đuđić 2018, prodaja Planet TV 2020, terjatve HSE do BiH 2021",
+     "outcome": "brez pravnomočne obsodbe za korupcijo po objavljenih virih"
+    },
+    {
+     "name": "Hilda Tovšak",
+     "url": "https://sl.wikipedia.org/wiki/Hilda_Tov%C5%A1ak",
+     "role": "nekdanja direktorica Vegrada in državna sekretarka",
+     "affairs": "Čista lopata 2008, darila za TEŠ-6 2013",
+     "outcome": "pravnomočno obsojena na 14 mesecev zapora (Čista lopata, pravnomočno 2013)"
+    },
+    {
+     "name": "Igor Bavčar",
+     "url": "https://sl.wikipedia.org/wiki/Igor_Bav%C4%8Dar",
+     "role": "nekdanji prvi mož Istrabenza",
+     "affairs": "Mercator 2005, Istrabenz 2007",
+     "outcome": "obsojen v prvem sojenju, leta 2024 v ponovljenem sojenju pravnomočno oproščen"
+    },
+    {
+     "name": "Borut Petek",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "nekdanji tajnik v kabinetu predsednika vlade",
+     "affairs": "Nova KBM 2005–08, Čista lopata 2008",
+     "outcome": "brez pravnomočne obsodbe po objavljenih virih"
+    },
+    {
+     "name": "Zoran Stevanović",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075",
+     "role": "predsednik državnega zbora",
+     "affairs": "Black Cube 2026, povezave z Dodikovim krogom 2026",
+     "outcome": "postopki in preiskave v teku"
+    },
+    {
+     "name": "Robert Golob",
+     "url": "https://sl.wikipedia.org/wiki/Robert_Golob",
+     "role": "predsednik vlade 2022–2026",
+     "affairs": "prisluhi 2026, romunska podkupovalna afera prek GENA-I in Gregorja Hudohmeta 2026",
+     "outcome": "brez obsodbe; postopki v teku"
+    },
+    {
+     "name": "Dominika Švarc Pipan",
+     "url": "https://sl.wikipedia.org/wiki/Dominika_%C5%A0varc_Pipan",
+     "role": "nekdanja ministrica za pravosodje",
+     "affairs": "Litijska 51: ovadbe NPU 2025, ovadba ministrstva 2026, zasebne tožbe zaradi domnevnih žalitev",
+     "outcome": "ovadbe in postopki v teku"
+    },
+    {
+     "name": "Matevž Frangež",
+     "url": "https://sl.wikipedia.org/wiki/Matev%C5%BE_Frange%C5%BE",
+     "role": "državni sekretar in kandidat za mariborskega župana",
+     "affairs": "razpis agencije Spirit 2025",
+     "outcome": "kazenska ovadba, postopek v teku"
+    },
+    {
+     "name": "Rok Capl",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449",
+     "role": "nekdanji direktor agencije Spirit",
+     "affairs": "razpis agencije Spirit 2025",
+     "outcome": "odstop, razrešitev in ovadba"
+    },
+    {
+     "name": "Emilija Stojmenova Duh",
+     "url": "https://sl.wikipedia.org/wiki/Emilija_Stojmenova_Duh",
+     "role": "nekdanja ministrica za digitalno preobrazbo",
+     "affairs": "prisluhi 2026",
+     "outcome": "brez obsodbe; posnetki niso neodvisno verificirani"
+    },
+    {
+     "name": "Zdravko Počivalšek",
+     "url": "https://sl.wikipedia.org/wiki/Zdravko_Po%C4%8Dival%C5%A1ek",
+     "role": "nekdanji gospodarski minister",
+     "affairs": "Ventilatorji/Geneplanet 2020",
+     "outcome": "prvoosumljeni v preiskavi"
+    },
+    {
+     "name": "Andrej Lovšin",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "nekdanji prvi mož Intereurope",
+     "affairs": "Intereuropa 2007",
+     "outcome": "obtožnica zaradi zlorabe položaja"
+    },
+    {
+     "name": "Boško Šrot",
+     "url": "https://sl.wikipedia.org/wiki/Bo%C5%A1ko_%C5%A0rot",
+     "role": "nekdanji predsednik uprave Pivovarne Laško",
+     "affairs": "Mercator 2005",
+     "outcome": "brez pravnomočne obsodbe za to afero"
+    },
+    {
+     "name": "Marija Zagožen",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "vodja prodajne komisije pri prodaji SIJ",
+     "affairs": "prodaja SIJ 2007",
+     "outcome": "nepravilnosti po reviziji računskega sodišča, brez obsodbe"
+    },
+    {
+     "name": "Gregor Hudohmet",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/",
+     "role": "nekdanji direktor v GEN-I",
+     "affairs": "romunska podkupovalna afera 2026",
+     "outcome": "postopek v Romuniji"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Izidi so pomembnejši od lestvice. **Pravnomočno obsojena je ena oseba od šestnajstih.** V aferi Patria je bil Janša junija 2013 obsojen na dve leti zapora, višje sodišče je sodbo aprila 2014 potrdilo, ustavno sodišče pa jo je aprila 2015 razveljavilo v celoti; 4. septembra 2015 je zadeva [uradno zastarala](https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)). Bavčar je bil obsojen in je zapor prestal, a je bil leta 2024 [pravnomočno oproščen](https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872)."
+  },
+  {
+   "t": "p",
+   "text": "Okno opazovanja ni simetrično in to je treba povedati naglas: afere desnega pola spremlja Necenzurirano od leta 2005, afere vlade Roberta Goloba pa šele od leta 2022. Sedem afer v dvajsetih letih ni primerljivo z dvema v štirih, zato ima karta poseben stolpec »od 2022«."
+  },
+  {
+   "t": "h2",
+   "text": "Kdo afere razkriva"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**[Necenzurirano](https://necenzurirano.si/)** drži dvajsetletni lok od Mercatorja do Black Cube; to je edini medij, ki je afere enega pola spremljal skozi vse vlade.",
+    "**[Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/)** je zgradil zrcalni kanon za Golobovo vlado: Litijska, prisluhi, GEN-I, Spirit in sodne postopke zoper Švarc Pipan.",
+    "**[Pod črto](https://podcrto.si/)** ne dela seznamov po imenih, ampak sistemske analize: kako javna naročila izločajo konkurenco in kako redko sumi pridejo do sodišča.",
+    "**[RTV](https://www.rtvslo.si/), [Delo](https://www.delo.si/) in [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/)** pokrivajo postopke, ko zadeve dobijo uradno pot — od [ovadb NPU v zadevi Litijska](https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141) do [preiskave afere Black Cube](https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Ista afera ima v dveh blokih nasprotno funkcijo. Litijska je pri [Nova24TV](https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/) dokaz korupcije Golobove vlade, pri [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/) in RTV pa zapletena zgodba o notranjih sporih na ministrstvu, pri kateri je KPK ugotovil sum korupcije in je računsko sodišče potrdilo [kršitve zakona o javnih financah](https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/). Oboje je delno res in nobeno ni cela slika."
+  },
+  {
+   "t": "note",
+   "title": "Prisluhi 2026",
+   "text": "Posnetki, objavljeni na portalu anti-corruption2026.com, imajo neznanega izdajatelja in niso bili neodvisno verificirani. V tem članku so navedeni kot trditev vira, ne kot dejstvo."
+  },
+  {
+   "t": "h2",
+   "text": "Mediji sami v aferah"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Telekom Slovenije → Nova24TV (2020–2022).** Državni telekom je po dokumentih, ki jih je objavil Necenzurirano, financiral propagandni aparat SDS. Pomembno zato, ker je [Siol.net](https://siol.net/) v isti skupini: državni telekom je hkrati lastnik medija in vir denarja za strankarski medij.",
+    "**Prodaja Planet TV (2020).** Telekom je televizijo prodal družbi TV2 Adria za 5 milijonov evrov; v aferi so bili objavljeni Snežičeva sporočila in izginuli dokumenti.",
+    "**Madžarsko financiranje propagandnega aparata SDS (2017–2022)** — isti lok: Nova24TV, Nova hiša, madžarski kapital.",
+    "**Štrancarjev krog.** Plakati ACOQ19 in ACOQ10, povezani s [Štrancarjem](https://sl.wikipedia.org/wiki/Ale%C5%A1_%C5%A0trancar), so vsebovali proti-Golobove in kampanjske slogane; računsko sodišče, notranja inšpekcija in mestni inšpektorji so se izrekli za nepristojne. To ni obsodba, je pa dokumentiran vzorec: plačana kampanja zunaj evidence.",
+    "**STA.** Janša je bil leta 2024 pravnomočno obsojen zaradi obrekovanja nekdanjega direktorja STA Bojana Veselinoviča. Ni korupcija, je pa del slike o odnosu do javnega medija.",
+    "**RTV.** Čistke vodstev v obe smeri; hkrati institucija, ki je razkrila Litijsko in Black Cube.",
+    "**Brez dokumentiranih afer po objavljenih virih:** Pro Plus, Delo, Dnevnik, Večer, Primorske novice, Finance, Mladina, Družina, Radio Ognjišče, Žurnal24, Reporter in Demokracija. Tudi to je treba zapisati, sicer seznam deluje kot obtožnica."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kaj od tega ostane"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Lastništvo ni uredniška politika.** Češki, avstrijski in švedski lastniki hočejo občinstvo; zasebni lastnik s političnim projektom hoče rezultat. To sta dve različni vrsti pritiska in ju velja ločevati.",
+    "**Merjenje naklonjenosti je mogoče, a je sporno.** Edina objavljena meritev po medijih je naročena raziskava z metodološkimi pomanjkljivostmi. Članek, ki tega ne pove, trdi več, kot ve.",
+    "**Dve osi povesta več kot ena.** Na eni osi so Finance »desno«; na dveh oseh so tržno desno in kulturno liberalno, kar je povsem drugačen medij.",
+    "**Afere so medijsko orodje.** Vsak pol ima svoj kanon in svojo rabo iste afere. Bralcu to ne pomaga ugotoviti, kaj se je zgodilo — pomaga mu le, če ve, kdo mu pripoveduje.",
+    "**Pravnomočnih obsodb je manj, kot je afer.** Zato je treba pri vsakem imenu ločiti med ugotovitvijo institucije, pravnomočno sodbo, ovadbo in nepotrjenim posnetkom."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Metodologija in omejitve"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Umestitev na prvi dve karti je sinteza objavljenih analiz vsebine, lastniških podatkov in dokumentiranih dejanj lastnikov. Ni meritev in ni ocena kakovosti.",
+    "Raziskava *Raziskava medijske krajine* (Matevž Tomšič, Borut Rončevič, Nuša Erman, Tamara Besednjak) je bila naročena na ministrstvu za kulturo in je zajela deset najbolj obiskanih spletnih mest.",
+    "Tretja karta šteje imenovanja v aferah, ne krivde. Osebe, katerih statusa ni bilo mogoče preveriti v dveh virih, v seznam niso uvrščene.",
+    "Lastniški podatki so iz impresumov, sodnega registra in pregleda lastništva; kjer vir navaja povezave in ne lastniške verige, je to v besedilu zapisano.",
+    "Strukturna opozorila (koncentracija, nepregledne verige, državno oglaševanje) so povzeta po projektu EurOMo in CMPF-jevem Media Pluralism Monitor; register lastništva po ZMed-1 od maja 2026 je poskus, da se prvo od tega popravi."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Viri"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "Necenzurirano: Vodič po korupcijskih in drugih aferah SDS (20. 2. 2024)",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929"
+    },
+    {
+     "label": "Nova24TV: [Afere] Golob, Švarc Pipan, Stojmenova Duh (20. 10. 2026)",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/"
+    },
+    {
+     "label": "Necenzurirano: Stevanović v mreži Dodikovih tajkunov (30. 10. 2026)",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075"
+    },
+    {
+     "label": "RTV: Čista lopata — Tovšakova, Črnigoj in Zidar obsojeni (30. 3. 2012)",
+     "url": "https://www.rtvslo.si/crna-kronika/cista-lopata-tovsakova-crnigoj-in-zidar-obsojeni-na-zaporno-kazen/280038"
+    },
+    {
+     "label": "RTV: Bavčar in Golubić pravnomočno oproščena (28. 2. 2024)",
+     "url": "https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872"
+    },
+    {
+     "label": "Wikipedia: Afera Patria (Slovenija)",
+     "url": "https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)"
+    },
+    {
+     "label": "RTV: NPU v zadevi Litijska podal več kazenskih ovadb (31. 3. 2025)",
+     "url": "https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141"
+    },
+    {
+     "label": "N1: Švarc Pipan ovadeni namenili novo funkcijo (18. 11. 2026)",
+     "url": "https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/"
+    },
+    {
+     "label": "Nova24TV: Ovadba Švarc Pipanove (15. 11. 2026)",
+     "url": "https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/"
+    },
+    {
+     "label": "Demokracija: Navzkrižja interesov na ministrstvu za pravosodje (13. 10. 2024)",
+     "url": "https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/"
+    },
+    {
+     "label": "RTV: Kakšne dokaze o aferi Black Cube imajo preiskovalci (16. 4. 2026)",
+     "url": "https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553"
+    },
+    {
+     "label": "N1: Kaj je znanega o podjetju Black Cube (16. 3. 2026)",
+     "url": "https://n1info.si/novice/slovenija/kaj-je-znanega-o-izraelski-zasebni-obvescevalni-agenciji-black-cube/"
+    },
+    {
+     "label": "RTV: Zadeva Spirit — mreža podjetij vodi do Banjaluke in Roka Snežiča",
+     "url": "https://www.rtvslo.si/slovenija/zadeva-spirit-mreza-podjetij-vodi-do-banjaluke-in-roka-snezica/735083"
+    },
+    {
+     "label": "RTV: Rok Capl razrešen (2025)",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449"
+    },
+    {
+     "label": "KPK: Letno poročilo 2025",
+     "url": "https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf"
+    },
+    {
+     "label": "KPK: Letno poročilo 2024",
+     "url": "https://www.kpk-rs.si/storage/uploads/5a0a2713-69c1-4d8b-b251-c2acb2eee4d9/Letno-poro%C4%8Dilo-2024_WEB.pdf"
+    },
+    {
+     "label": "nakratko.online: Kdo ima slovenske medije (pregled lastništva, 2. 11. 2026)",
+     "url": "https://nakratko.online/mediji"
+    }
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Prenos in različici"
+  },
+  {
+   "t": "p",
+   "text": "Članek je na voljo v slovenščini in angleščini ter kot PDF za branje brez povezav. Angleška različica je neposredni prevod istega besedila z istimi viri."
+  },
+  {
+   "t": "download",
+   "label": "Prenesi PDF (slovensko)",
+   "href": "downloads/mediji-in-lastnistvo-sl.pdf"
+  }
+ ]
+}

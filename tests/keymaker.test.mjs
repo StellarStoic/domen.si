@@ -59,7 +59,12 @@ test('the info panel says what the three words mean', () => {
 test('pressing the cube opens the view, and BACK leaves the newest overlays first', () => {
     assert.match(SCRIPT, /interest\.stats === 'keymaker'[\s\S]{0,80}keymakerView\?\.open/);
     assert.ok(SCRIPT.indexOf('keymakerView?.close') < SCRIPT.indexOf('container.innerHTML'));
-    const helper = SCRIPT.match(/function leaveNewestOverlays\(\) \{[\s\S]{0,1200}/);
+    // Measured by index, not by a character window: every new view lengthens this function and a fixed
+    // window then fails in a file nobody touched. It did, when PEN & PAPER was added.
+    const helperStart = SCRIPT.indexOf('function leaveNewestOverlays() {');
+    const helperEnd = SCRIPT.indexOf('function goBack() {', helperStart);
+    assert.ok(helperStart > -1 && helperEnd > helperStart, 'the overlay helper has to exist');
+    const helper = [SCRIPT.slice(helperStart, helperEnd)];
     assert.ok(helper, 'the overlay helper has to exist');
     assert.match(helper[0], /'keymakerView'/);
     assert.match(SCRIPT, /function goBack\(\) \{[\s\S]{0,200}?if \(leaveNewestOverlays\(\)\) \{/);

@@ -38,7 +38,12 @@ test('pressing the cube opens the view, BACK leaves it, and a rebuild closes it'
     assert.ok(SCRIPT.indexOf('keytoolView?.close') < SCRIPT.indexOf('container.innerHTML'),
         'the close has to precede the container clear');
     // the newest overlays are left by one helper that BACK calls before anything else
-    const helper = SCRIPT.match(/function leaveNewestOverlays\(\) \{[\s\S]{0,1200}/);
+    // Measured by index, not by a character window: every new view lengthens this function and a fixed
+    // window then fails in a file nobody touched. It did, when PEN & PAPER was added.
+    const helperStart = SCRIPT.indexOf('function leaveNewestOverlays() {');
+    const helperEnd = SCRIPT.indexOf('function goBack() {', helperStart);
+    assert.ok(helperStart > -1 && helperEnd > helperStart, 'the overlay helper has to exist');
+    const helper = [SCRIPT.slice(helperStart, helperEnd)];
     assert.ok(helper, 'the overlay helper has to exist');
     // a comment sits between the opening brace and the call, so allow it rather than pinning the prose
     assert.match(SCRIPT, /function goBack\(\) \{[\s\S]{0,200}?if \(leaveNewestOverlays\(\)\) \{/,
