@@ -19,6 +19,7 @@ import {INDEX_PATH, articlePath, otherLang, langLabel, inline, plain, toc, headi
         lang: 'sl',
         screen: 'shelf',        // 'shelf' | 'reader'
         articles: [],
+        note: null,             // the shelf's own sentence, from the index, when it carries one
         article: null,
         error: '',
         loading: false,
@@ -78,9 +79,9 @@ import {INDEX_PATH, articlePath, otherLang, langLabel, inline, plain, toc, headi
         body.textContent = '';
 
         const intro = el('div', 'pen-paper-shelf__intro');
-        intro.innerHTML = state.lang === 'sl'
-            ? 'Zapiski z viri. Vsaka trditev ima povezavo do vira, vsaka oseba povezavo do svojega profila. Članki so na voljo tudi kot PDF.'
-            : 'Written pieces with sources. Every claim carries a link to its source, every person a link to their profile. Each article is also available as a PDF.';
+        intro.textContent = (state.note && state.note[state.lang]) || (state.lang === 'sl'
+            ? 'Zapiski z viri: vsaka trditev ima povezavo do vira, vsak članek pa tudi PDF.'
+            : 'Written pieces with sources: every claim carries a link and every article a PDF.');
         body.append(intro);
 
         if (state.error) {
@@ -205,6 +206,22 @@ import {INDEX_PATH, articlePath, otherLang, langLabel, inline, plain, toc, headi
                 case 'figure': text.append(figureOf(block)); break;
                 case 'people': text.append(peopleOf(block)); break;
                 case 'sources': text.append(sourcesOf(block)); break;
+                case 'read': {
+                    // the other half of the pair: a card that opens it in place, in the language already chosen
+                    const wrap = el('aside', 'pen-paper-read');
+                    if (block.note) {
+                        const note = el('p', 'pen-paper-read__note');
+                        note.innerHTML = inline(block.note);
+                        wrap.append(note);
+                    }
+                    const button = el('button', 'pen-paper-read__button');
+                    button.type = 'button';
+                    button.textContent = block.label || (state.lang === 'sl' ? 'Preberi naprej' : 'Read on');
+                    button.addEventListener('click', () => openArticle(block.article, state.lang));
+                    wrap.append(button);
+                    text.append(wrap);
+                    break;
+                }
                 case 'download': {
                     const wrap = el('div', 'pen-paper-download-wrap');
                     const link = el('a', 'pen-paper-download');
@@ -297,6 +314,7 @@ import {INDEX_PATH, articlePath, otherLang, langLabel, inline, plain, toc, headi
             if (!response.ok) throw new Error(String(response.status));
             const data = await response.json();
             state.articles = Array.isArray(data?.articles) ? data.articles : [];
+            state.note = data?.note && typeof data.note === 'object' ? data.note : null;
         } catch (error) {
             state.articles = [];
             state.error = state.lang === 'sl'

@@ -114,7 +114,7 @@ export function minutesLabel(minutes, lang = 'sl') {
     return lang === 'sl' ? `${minutes} min branja` : `${minutes} min read`;
 }
 
-const BLOCK_TYPES = new Set(['h2', 'h3', 'p', 'lead', 'ul', 'ol', 'figure', 'note', 'people', 'sources', 'download']);
+const BLOCK_TYPES = new Set(['h2', 'h3', 'p', 'lead', 'ul', 'ol', 'figure', 'note', 'people', 'sources', 'download', 'read']);
 
 export function validate(article) {
     const problems = [];
@@ -127,9 +127,10 @@ export function validate(article) {
 
     article.blocks.forEach((block, index) => {
         if (!BLOCK_TYPES.has(block?.t)) { problems.push(`block ${index}: unknown type ${block?.t}`); return; }
-        if (['h2', 'h3', 'p', 'lead', 'note', 'download'].includes(block.t) && !block.text && !block.label) {
+        if (['h2', 'h3', 'p', 'lead', 'note', 'download', 'read'].includes(block.t) && !block.text && !block.label) {
             problems.push(`block ${index} (${block.t}): no text`);
         }
+        if (block.t === 'read' && !block.article) problems.push(`block ${index} (read): no article id`);
         if (['ul', 'ol', 'people', 'sources'].includes(block.t) && !(block.items || []).length) {
             problems.push(`block ${index} (${block.t}): no items`);
         }

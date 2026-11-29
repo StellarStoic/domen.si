@@ -472,6 +472,44 @@
     text-decoration: underline;
 }
 
+.pen-paper-read {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid var(--surface-edge);
+    border-left: 3px solid var(--active);
+    background: var(--surface);
+    padding: 14px 16px;
+    margin: 26px 0 6px;
+    max-width: 72ch;
+}
+
+.pen-paper-read__note {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--soft);
+    margin: 0;
+    flex: 1 1 260px;
+}
+
+.pen-paper-read__button {
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 1px solid var(--active);
+    background: transparent;
+    color: var(--active-text);
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.pen-paper-read__button:hover { background: var(--active); color: var(--page); }
+
 .pen-paper-panel p {
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 14px;

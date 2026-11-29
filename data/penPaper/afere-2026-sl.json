@@ -1,0 +1,323 @@
+{
+ "id": "afere-2026",
+ "lang": "sl",
+ "title": "Odmevne korupcijske afere: kdo se pojavlja in kdo jih razkriva",
+ "standfirst": "Šestnajst imen, sedemindvajset imenovanj v dvajsetih letih in ena pravnomočna obsodba. Drugi od dveh člankov: kdo se v aferah pojavlja najpogosteje, s kakšnim izidom postopka in kateri medij jih je razkril.",
+ "author": "Domen",
+ "dateISO": "2026-11-29",
+ "date": "29. november 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "Kako brati ta članek",
+   "text": "To je drugi od dveh člankov. Prvi, *Kdo ima slovenske medije*, se ukvarja z lastništvom in umestitvijo; ta se ukvarja z odmevnimi korupcijskimi aferami: kdo se v njih pojavlja najpogosteje, s kakšnim izidom postopka in kateri medij jih je razkril. Pojavljanje v aferi ni dokaz krivde, zato je pri vsakem imenu zapisan izid."
+  },
+  {
+   "t": "h2",
+   "text": "Na kratko"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Štetje temelji na dveh objavljenih kanonih.** [Necenzurirano](https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929) sestavlja seznam afer SDS od leta 2005, [Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/) seznam afer vlade Roberta Goloba od leta 2022; dodani so postopki, o katerih poročajo RTV, N1 in Delo.",
+    "**Najpogosteje se pojavi Janez Janša — v sedmih aferah**, a le ena od njih je po letu 2022. Sledi Rok Snežič s tremi, po dve pa imajo Bavčar, Petek, Tovšak, Stevanović in Golob.",
+    "**Pravnomočno obsojena je ena oseba od šestnajstih.** Hilda Tovšak je edina s pravnomočno obsodbo; v Patrii je bila sodba razveljavljena in zadeva je leta 2015 zastarala, Bavčar je bil leta 2024 pravnomočno oproščen.",
+    "**Okno opazovanja ni simetrično.** Sedem afer v dvajsetih letih ni primerljivo z dvema v štirih, zato ima karta poseben stolpec »od 2022«.",
+    "**Afere so medijsko orodje obeh polov.** Ista afera ima v enem bloku vlogo dokaza, v drugem vlogo političnega lova."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kdo se v aferah pojavlja najpogosteje"
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/korupcija-sl.png",
+   "alt": "Vodoravni stolpci: osebe po številu afer, v katerih so imenovane, z izidom postopka",
+   "caption": "Slika 1: število odmevnih afer (2005–2026) po osebah, z izidom postopka. Pravnomočna obsodba je označena s polno piko."
+  },
+  {
+   "t": "p",
+   "text": "V seznam so uvrščena le imena, katerih status je bilo mogoče preveriti v vsaj dveh virih; dva kandidata sta zato odpadla — eden je bil v vzporednem postopku oproščen, za drugega ni bilo uporabnega vira. Pri vsakem imenu je zapisano, v katerih aferah se pojavi in kako se je postopek končal."
+  },
+  {
+   "t": "people",
+   "items": [
+    {
+     "name": "Janez Janša",
+     "url": "https://sl.wikipedia.org/wiki/Janez_Jan%C5%A1a",
+     "role": "predsednik SDS, trikratni predsednik vlade",
+     "affairs": "Mercator 2005, Imos/Trenta 2005, Nova KBM 2005–08, Patria 2008–15, premoženje 2013, Prijedor/Đuđić 2018, Black Cube 2026",
+     "outcome": "brez pravnomočne obsodbe za korupcijo; v Patrii je bila sodba razveljavljena, zadeva je leta 2015 zastarala"
+    },
+    {
+     "name": "Rok Snežič",
+     "url": "https://sl.wikipedia.org/wiki/Rok_Sne%C5%BEi%C4%8D",
+     "role": "podjetnik, povezan s SDS",
+     "affairs": "Prijedor/Đuđić 2018, prodaja Planet TV 2020, terjatve HSE do BiH 2021",
+     "outcome": "brez pravnomočne obsodbe za korupcijo po objavljenih virih"
+    },
+    {
+     "name": "Hilda Tovšak",
+     "url": "https://sl.wikipedia.org/wiki/Hilda_Tov%C5%A1ak",
+     "role": "nekdanja direktorica Vegrada in državna sekretarka",
+     "affairs": "Čista lopata 2008, darila za TEŠ-6 2013",
+     "outcome": "pravnomočno obsojena na 14 mesecev zapora (Čista lopata, pravnomočno 2013)"
+    },
+    {
+     "name": "Igor Bavčar",
+     "url": "https://sl.wikipedia.org/wiki/Igor_Bav%C4%8Dar",
+     "role": "nekdanji prvi mož Istrabenza",
+     "affairs": "Mercator 2005, Istrabenz 2007",
+     "outcome": "obsojen v prvem sojenju, leta 2024 v ponovljenem sojenju pravnomočno oproščen"
+    },
+    {
+     "name": "Borut Petek",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "nekdanji tajnik v kabinetu predsednika vlade",
+     "affairs": "Nova KBM 2005–08, Čista lopata 2008",
+     "outcome": "brez pravnomočne obsodbe po objavljenih virih"
+    },
+    {
+     "name": "Zoran Stevanović",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075",
+     "role": "predsednik državnega zbora",
+     "affairs": "Black Cube 2026, povezave z Dodikovim krogom 2026",
+     "outcome": "postopki in preiskave v teku"
+    },
+    {
+     "name": "Robert Golob",
+     "url": "https://sl.wikipedia.org/wiki/Robert_Golob",
+     "role": "predsednik vlade 2022–2026",
+     "affairs": "prisluhi 2026, romunska podkupovalna afera prek GENA-I in Gregorja Hudohmeta 2026",
+     "outcome": "brez obsodbe; postopki v teku"
+    },
+    {
+     "name": "Dominika Švarc Pipan",
+     "url": "https://sl.wikipedia.org/wiki/Dominika_%C5%A0varc_Pipan",
+     "role": "nekdanja ministrica za pravosodje",
+     "affairs": "Litijska 51: ovadbe NPU 2025, ovadba ministrstva 2026, zasebne tožbe zaradi domnevnih žalitev",
+     "outcome": "ovadbe in postopki v teku"
+    },
+    {
+     "name": "Matevž Frangež",
+     "url": "https://sl.wikipedia.org/wiki/Matev%C5%BE_Frange%C5%BE",
+     "role": "državni sekretar in kandidat za mariborskega župana",
+     "affairs": "razpis agencije Spirit 2025",
+     "outcome": "kazenska ovadba, postopek v teku"
+    },
+    {
+     "name": "Rok Capl",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449",
+     "role": "nekdanji direktor agencije Spirit",
+     "affairs": "razpis agencije Spirit 2025",
+     "outcome": "odstop, razrešitev in ovadba"
+    },
+    {
+     "name": "Emilija Stojmenova Duh",
+     "url": "https://sl.wikipedia.org/wiki/Emilija_Stojmenova_Duh",
+     "role": "nekdanja ministrica za digitalno preobrazbo",
+     "affairs": "prisluhi 2026",
+     "outcome": "brez obsodbe; posnetki niso neodvisno verificirani"
+    },
+    {
+     "name": "Zdravko Počivalšek",
+     "url": "https://sl.wikipedia.org/wiki/Zdravko_Po%C4%8Dival%C5%A1ek",
+     "role": "nekdanji gospodarski minister",
+     "affairs": "Ventilatorji/Geneplanet 2020",
+     "outcome": "prvoosumljeni v preiskavi"
+    },
+    {
+     "name": "Andrej Lovšin",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "nekdanji prvi mož Intereurope",
+     "affairs": "Intereuropa 2007",
+     "outcome": "obtožnica zaradi zlorabe položaja"
+    },
+    {
+     "name": "Boško Šrot",
+     "url": "https://sl.wikipedia.org/wiki/Bo%C5%A1ko_%C5%A0rot",
+     "role": "nekdanji predsednik uprave Pivovarne Laško",
+     "affairs": "Mercator 2005",
+     "outcome": "brez pravnomočne obsodbe za to afero"
+    },
+    {
+     "name": "Marija Zagožen",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "vodja prodajne komisije pri prodaji SIJ",
+     "affairs": "prodaja SIJ 2007",
+     "outcome": "nepravilnosti po reviziji računskega sodišča, brez obsodbe"
+    },
+    {
+     "name": "Gregor Hudohmet",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/",
+     "role": "nekdanji direktor v GEN-I",
+     "affairs": "romunska podkupovalna afera 2026",
+     "outcome": "postopek v Romuniji"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Izidi so pomembnejši od lestvice. **Pravnomočno obsojena je ena oseba od šestnajstih.** V aferi Patria je bil Janša junija 2013 obsojen na dve leti zapora, višje sodišče je sodbo aprila 2014 potrdilo, ustavno sodišče pa jo je aprila 2015 razveljavilo v celoti; 4. septembra 2015 je zadeva [uradno zastarala](https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)). Bavčar je bil obsojen in je zapor prestal, a je bil leta 2024 [pravnomočno oproščen](https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872)."
+  },
+  {
+   "t": "p",
+   "text": "Okno opazovanja ni simetrično in to je treba povedati naglas: afere desnega pola spremlja Necenzurirano od leta 2005, afere vlade Roberta Goloba pa šele od leta 2022. Sedem afer v dvajsetih letih ni primerljivo z dvema v štirih. Zato karta meri pozornost medijev in število postopkov, ne krivde — kar potrjuje tudi statistika: KPK je leta 2024 prejela 844 prijav ([letno poročilo](https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf)), pravnomočnih obsodb za korupcijo iz tega skoraj ni."
+  },
+  {
+   "t": "h2",
+   "text": "Kdo afere razkriva"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**[Necenzurirano](https://necenzurirano.si/)** drži dvajsetletni lok od Mercatorja do Black Cube; to je edini medij, ki je afere enega pola spremljal skozi vse vlade.",
+    "**[Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/)** je zgradil zrcalni kanon za Golobovo vlado: Litijska, prisluhi, GEN-I, Spirit in sodne postopke zoper Švarc Pipan.",
+    "**[Pod črto](https://podcrto.si/)** ne dela seznamov po imenih, ampak sistemske analize: kako javna naročila izločajo konkurenco in kako redko sumi pridejo do sodišča.",
+    "**[RTV](https://www.rtvslo.si/), [Delo](https://www.delo.si/) in [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/)** pokrivajo postopke, ko zadeve dobijo uradno pot — od [ovadb NPU v zadevi Litijska](https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141) do [preiskave afere Black Cube](https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Ista afera ima v dveh blokih nasprotno funkcijo. Litijska je pri [Nova24TV](https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/) dokaz korupcije Golobove vlade, pri [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/) in RTV pa zapletena zgodba o notranjih sporih na ministrstvu, pri kateri je KPK ugotovil sum korupcije in je računsko sodišče potrdilo [kršitve zakona o javnih financah](https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/). Oboje je delno res in nobeno ni cela slika."
+  },
+  {
+   "t": "note",
+   "title": "Prisluhi 2026",
+   "text": "Posnetki, objavljeni na portalu anti-corruption2026.com, imajo neznanega izdajatelja in niso bili neodvisno verificirani. V tem članku so navedeni kot trditev vira, ne kot dejstvo."
+  },
+  {
+   "t": "h2",
+   "text": "Mediji sami v aferah"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Telekom Slovenije → Nova24TV (2020–2022).** Državni telekom je po dokumentih, ki jih je objavil Necenzurirano, financiral propagandni aparat SDS. Pomembno zato, ker je [Siol.net](https://siol.net/) v isti skupini: državni telekom je hkrati lastnik medija in vir denarja za strankarski medij.",
+    "**Prodaja Planet TV (2020).** Telekom je televizijo prodal družbi TV2 Adria za 5 milijonov evrov; v aferi so bili objavljeni Snežičeva sporočila in izginuli dokumenti.",
+    "**Madžarsko financiranje propagandnega aparata SDS (2017–2022)** — isti lok: Nova24TV, Nova hiša, madžarski kapital.",
+    "**Štrancarjev krog.** Plakati ACOQ19 in ACOQ10, povezani s [Štrancarjem](https://sl.wikipedia.org/wiki/Ale%C5%A1_%C5%A0trancar), so vsebovali proti-Golobove in kampanjske slogane; računsko sodišče, notranja inšpekcija in mestni inšpektorji so se izrekli za nepristojne. To ni obsodba, je pa dokumentiran vzorec: plačana kampanja zunaj evidence.",
+    "**STA.** Janša je bil leta 2024 pravnomočno obsojen zaradi obrekovanja nekdanjega direktorja STA Bojana Veselinoviča. Ni korupcija, je pa del slike o odnosu do javnega medija.",
+    "**RTV.** Čistke vodstev v obe smeri; hkrati institucija, ki je razkrila Litijsko in Black Cube.",
+    "**Brez dokumentiranih afer po objavljenih virih:** Pro Plus, Delo, Dnevnik, Večer, Primorske novice, Finance, Mladina, Družina, Radio Ognjišče, Žurnal24, Reporter in Demokracija. Tudi to je treba zapisati, sicer seznam deluje kot obtožnica."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Kaj od tega ostane"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Afere so medijsko orodje.** Vsak pol ima svoj kanon in svojo rabo iste afere. Bralcu to ne pomaga ugotoviti, kaj se je zgodilo — pomaga mu le, če ve, kdo mu pripoveduje.",
+    "**Pravnomočnih obsodb je manj, kot je afer.** Zato je treba pri vsakem imenu ločiti med ugotovitvijo institucije, pravnomočno sodbo, ovadbo in nepotrjenim posnetkom.",
+    "**Najpogostejše ime ni najbolj krivo ime.** Janša se pojavi v sedmih aferah, a je v eni sami pravnomočno obsojen — in to zaradi obrekovanja, ne korupcije.",
+    "**Okno opazovanja določa lestvico.** Kdor šteje dvajset let, dobi drugačen vrstni red kot tisti, ki šteje štiri.",
+    "**Mediji niso opazovalci, so udeleženci.** Državni telekom je financiral strankarski medij; plakati so bili plačani zunaj evidence. To je del iste slike kot afere same."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Metodologija in omejitve"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Štejejo se objavljene afere, v katerih je oseba imenovana, po dveh objavljenih kanonih ter po arhivih RTV, N1 in Dela; ne šteje se krivda.",
+    "V seznam so uvrščena le imena, katerih status je bilo mogoče preveriti v vsaj dveh virih. Kjer vir navaja sum, je zapisan sum; kjer navaja obsodbo, je zapisan izid postopka.",
+    "Okno opazovanja je 2005–2026 in ni simetrično: kanon desnice je star dvajset let, kanon Golobove vlade štiri. Zato je v karti stolpec »od 2022«.",
+    "Prisluhi, objavljeni na anti-corruption2026.com, niso neodvisno verificirani in so navedeni kot trditev vira.",
+    "Lastniški kontekst medijev, ki se v aferah pojavijo, je opisan v prvem članku, *Kdo ima slovenske medije*."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Viri"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "Necenzurirano: Vodič po korupcijskih in drugih aferah SDS (20. 2. 2024)",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929"
+    },
+    {
+     "label": "Nova24TV: [Afere] Golob, Švarc Pipan, Stojmenova Duh (20. 10. 2026)",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/"
+    },
+    {
+     "label": "Necenzurirano: Stevanović v mreži Dodikovih tajkunov (30. 10. 2026)",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075"
+    },
+    {
+     "label": "RTV: Čista lopata — Tovšakova, Črnigoj in Zidar obsojeni (30. 3. 2012)",
+     "url": "https://www.rtvslo.si/crna-kronika/cista-lopata-tovsakova-crnigoj-in-zidar-obsojeni-na-zaporno-kazen/280038"
+    },
+    {
+     "label": "RTV: Bavčar in Golubić pravnomočno oproščena (28. 2. 2024)",
+     "url": "https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872"
+    },
+    {
+     "label": "Wikipedia: Afera Patria (Slovenija)",
+     "url": "https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)"
+    },
+    {
+     "label": "RTV: NPU v zadevi Litijska podal več kazenskih ovadb (31. 3. 2025)",
+     "url": "https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141"
+    },
+    {
+     "label": "N1: Švarc Pipan ovadeni namenili novo funkcijo (18. 11. 2026)",
+     "url": "https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/"
+    },
+    {
+     "label": "Nova24TV: Ovadba Švarc Pipanove (15. 11. 2026)",
+     "url": "https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/"
+    },
+    {
+     "label": "Demokracija: Navzkrižja interesov na ministrstvu za pravosodje (13. 10. 2024)",
+     "url": "https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/"
+    },
+    {
+     "label": "RTV: Kakšne dokaze o aferi Black Cube imajo preiskovalci (16. 4. 2026)",
+     "url": "https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553"
+    },
+    {
+     "label": "N1: Kaj je znanega o podjetju Black Cube (16. 3. 2026)",
+     "url": "https://n1info.si/novice/slovenija/kaj-je-znanega-o-izraelski-zasebni-obvescevalni-agenciji-black-cube/"
+    },
+    {
+     "label": "RTV: Zadeva Spirit — mreža podjetij vodi do Banjaluke in Roka Snežiča",
+     "url": "https://www.rtvslo.si/slovenija/zadeva-spirit-mreza-podjetij-vodi-do-banjaluke-in-roka-snezica/735083"
+    },
+    {
+     "label": "RTV: Rok Capl razrešen (2025)",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449"
+    },
+    {
+     "label": "KPK: Letno poročilo 2025",
+     "url": "https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf"
+    },
+    {
+     "label": "KPK: Letno poročilo 2024",
+     "url": "https://www.kpk-rs.si/storage/uploads/5a0a2713-69c1-4d8b-b251-c2acb2eee4d9/Letno-poro%C4%8Dilo-2024_WEB.pdf"
+    },
+    {
+     "label": "nakratko.online: Kdo ima slovenske medije (pregled lastništva, 2. 11. 2026)",
+     "url": "https://nakratko.online/mediji"
+    }
+   ]
+  },
+  {
+   "t": "read",
+   "article": "mediji-2026",
+   "label": "← Nazaj: kdo ima slovenske medije",
+   "note": "Lastniške verige, ena os in dve osi — prvi od dveh člankov."
+  },
+  {
+   "t": "download",
+   "label": "Prenesi drugi del kot PDF",
+   "href": "downloads/korupcijske-afere-sl.pdf"
+  }
+ ]
+}

@@ -11,8 +11,8 @@
     "en": "Who owns Slovenian media — and where they stand"
    },
    "standfirst": {
-    "sl": "Tri karte, ki na enem mestu pokažejo, kdo je čigav medij, kam se posamezen medij uvršča in kdo se v odmevnih aferah pojavlja najpogosteje. Vsaka trditev ima povezavo do vira, vsaka oseba povezavo do svojega profila.",
-    "en": "Three charts that put in one place who owns which outlet, where each outlet sits, and who appears most often in the high-profile corruption affairs. Every claim carries a link to its source and every person a link to their own profile."
+    "sl": "Dve karti, ki na enem mestu pokažeta, kdo je čigav medij in kam se posamezen medij uvršča. Prvi od dveh člankov: z lastniškimi verigami, z metodo in s povezavo do vsake trditve.",
+    "en": "Two charts that put in one place who owns which outlet and where each outlet sits. The first of two pieces: with the ownership chains, the method, and a link behind every claim."
    },
    "date": {
     "sl": "29. november 2026",
@@ -31,6 +31,42 @@
     "sl": "assets/pen-paper/mediji-os-sl.png",
     "en": "assets/pen-paper/media-axis-en.png"
    }
+  },
+  {
+   "id": "afere-2026",
+   "languages": [
+    "sl",
+    "en"
+   ],
+   "title": {
+    "sl": "Odmevne korupcijske afere: kdo se pojavlja in kdo jih razkriva",
+    "en": "The high-profile corruption affairs: who appears, and who breaks them"
+   },
+   "standfirst": {
+    "sl": "Šestnajst imen, sedemindvajset imenovanj v dvajsetih letih in ena pravnomočna obsodba. Drugi od dveh člankov: kdo se v aferah pojavlja najpogosteje, s kakšnim izidom postopka in kateri medij jih je razkril.",
+    "en": "Sixteen names, twenty-seven appearances across twenty years and one final conviction. The second of two pieces: who appears most often in the affairs, with what outcome, and which outlet broke them."
+   },
+   "date": {
+    "sl": "29. november 2026",
+    "en": "29 November 2026"
+   },
+   "dateISO": "2026-11-29",
+   "files": {
+    "sl": "data/penPaper/afere-2026-sl.json",
+    "en": "data/penPaper/afere-2026-en.json"
+   },
+   "pdf": {
+    "sl": "downloads/korupcijske-afere-sl.pdf",
+    "en": "downloads/corruption-affairs-en.pdf"
+   },
+   "figures": {
+    "sl": "assets/pen-paper/korupcija-sl.png",
+    "en": "assets/pen-paper/korupcija-en.png"
+   }
   }
- ]
+ ],
+ "note": {
+  "sl": "Dva članka, ki se dopolnjujeta: lastništvo pojasni, kdo lahko pritisne; afere pokažejo, kdo je pritisnil. Oba sta na voljo v slovenščini in angleščini ter kot PDF.",
+  "en": "Two pieces that complete each other: ownership explains who could apply pressure; the affairs show who did. Both exist in Slovene and English and as a PDF."
+ }
 }

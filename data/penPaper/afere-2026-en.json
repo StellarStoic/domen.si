@@ -1,0 +1,323 @@
+{
+ "id": "afere-2026",
+ "lang": "en",
+ "title": "The high-profile corruption affairs: who appears, and who breaks them",
+ "standfirst": "Sixteen names, twenty-seven appearances across twenty years and one final conviction. The second of two pieces: who appears most often in the affairs, with what outcome, and which outlet broke them.",
+ "author": "Domen",
+ "dateISO": "2026-11-29",
+ "date": "29 November 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "How to read this article",
+   "text": "This is the second of two pieces. The first, *Who owns Slovenian media*, is about ownership and placement; this one is about the high-profile corruption affairs: who appears in them most often, with what outcome, and which outlet broke them. Appearing in an affair is not proof of guilt, so each name carries the outcome of the proceedings."
+  },
+  {
+   "t": "h2",
+   "text": "In short"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**The count rests on two published canons.** [Necenzurirano](https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929) has listed the affairs of SDS since 2005, [Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/) the affairs of Robert Golob's government since 2022; proceedings reported by RTV, N1 and Delo are added.",
+    "**Janez Janša appears most often — in seven affairs**, though only one of them is after 2022. Rok Snežič follows with three; Bavčar, Petek, Tovšak, Stevanović and Golob have two each.",
+    "**One person of sixteen has a final conviction.** Hilda Tovšak is the only one; in Patria the judgment was annulled and the case expired in 2015, and Bavčar was finally acquitted in 2024.",
+    "**The observation window is not symmetric.** Seven affairs in twenty years is not comparable to two in four, which is why the chart carries a separate \"since 2022\" column.",
+    "**The affairs are a media tool of both poles.** The same affair is proof in one bloc and a political hunt in the other."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Who appears most often in the affairs"
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/korupcija-en.png",
+   "alt": "Horizontal bars: people by the number of affairs they are named in, with the outcome of proceedings",
+   "caption": "Figure 1: the number of high-profile affairs (2005–2026) per person, with the outcome. A filled dot marks a final conviction."
+  },
+  {
+   "t": "p",
+   "text": "Only names whose status could be checked in at least two sources are listed; two candidates were dropped for that reason — one acquitted in a parallel proceeding, the other without a usable source. Each entry states which affairs the person appears in and how the proceedings ended."
+  },
+  {
+   "t": "people",
+   "items": [
+    {
+     "name": "Janez Janša",
+     "url": "https://sl.wikipedia.org/wiki/Janez_Jan%C5%A1a",
+     "role": "SDS leader, three-time prime minister",
+     "affairs": "Mercator 2005, Imos/Trenta 2005, Nova KBM 2005–08, Patria 2008–15, assets 2013, Prijedor/Đuđić 2018, Black Cube 2026",
+     "outcome": "no final corruption conviction; in Patria the judgment was annulled and the case expired in 2015"
+    },
+    {
+     "name": "Rok Snežič",
+     "url": "https://sl.wikipedia.org/wiki/Rok_Sne%C5%BEi%C4%8D",
+     "role": "businessman connected to SDS",
+     "affairs": "Prijedor/Đuđić 2018, the Planet TV sale 2020, HSE claims on Bosnia 2021",
+     "outcome": "no final corruption conviction in published sources"
+    },
+    {
+     "name": "Hilda Tovšak",
+     "url": "https://sl.wikipedia.org/wiki/Hilda_Tov%C5%A1ak",
+     "role": "former Vegrad director and state secretary",
+     "affairs": "Čista lopata 2008, gifts for TEŠ-6 2013",
+     "outcome": "finally convicted and sentenced to 14 months (Čista lopata, final in 2013)"
+    },
+    {
+     "name": "Igor Bavčar",
+     "url": "https://sl.wikipedia.org/wiki/Igor_Bav%C4%8Dar",
+     "role": "former Istrabenz chief",
+     "affairs": "Mercator 2005, Istrabenz 2007",
+     "outcome": "convicted at first instance, finally acquitted in the 2024 retrial"
+    },
+    {
+     "name": "Borut Petek",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "former secretary in the prime minister's office",
+     "affairs": "Nova KBM 2005–08, Čista lopata 2008",
+     "outcome": "no final conviction in published sources"
+    },
+    {
+     "name": "Zoran Stevanović",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075",
+     "role": "speaker of the national assembly",
+     "affairs": "Black Cube 2026, ties to Dodik's circle 2026",
+     "outcome": "proceedings and investigations ongoing"
+    },
+    {
+     "name": "Robert Golob",
+     "url": "https://sl.wikipedia.org/wiki/Robert_Golob",
+     "role": "prime minister 2022–2026",
+     "affairs": "the 2026 recordings, the Romanian bribery affair via GEN-I and Gregor Hudohmet in 2026",
+     "outcome": "no conviction; proceedings ongoing"
+    },
+    {
+     "name": "Dominika Švarc Pipan",
+     "url": "https://sl.wikipedia.org/wiki/Dominika_%C5%A0varc_Pipan",
+     "role": "former minister of justice",
+     "affairs": "Litijska 51: police complaints 2025, a ministry complaint 2026, private suits over alleged defamation",
+     "outcome": "complaints and proceedings ongoing"
+    },
+    {
+     "name": "Matevž Frangež",
+     "url": "https://sl.wikipedia.org/wiki/Matev%C5%BE_Frange%C5%BE",
+     "role": "state secretary and candidate for mayor of Maribor",
+     "affairs": "the Spirit agency tender 2025",
+     "outcome": "criminal complaint, proceedings ongoing"
+    },
+    {
+     "name": "Rok Capl",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449",
+     "role": "former director of the Spirit agency",
+     "affairs": "the Spirit agency tender 2025",
+     "outcome": "resigned, dismissed and reported"
+    },
+    {
+     "name": "Emilija Stojmenova Duh",
+     "url": "https://sl.wikipedia.org/wiki/Emilija_Stojmenova_Duh",
+     "role": "former minister for digital transformation",
+     "affairs": "the 2026 recordings",
+     "outcome": "no conviction; the recordings are not independently verified"
+    },
+    {
+     "name": "Zdravko Počivalšek",
+     "url": "https://sl.wikipedia.org/wiki/Zdravko_Po%C4%8Dival%C5%A1ek",
+     "role": "former economy minister",
+     "affairs": "Ventilators/Geneplanet 2020",
+     "outcome": "first suspect in the investigation"
+    },
+    {
+     "name": "Andrej Lovšin",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "former Intereuropa chief",
+     "affairs": "Intereuropa 2007",
+     "outcome": "indicted for abuse of office"
+    },
+    {
+     "name": "Boško Šrot",
+     "url": "https://sl.wikipedia.org/wiki/Bo%C5%A1ko_%C5%A0rot",
+     "role": "former chairman of Pivovarna Laško",
+     "affairs": "Mercator 2005",
+     "outcome": "no final conviction for this affair"
+    },
+    {
+     "name": "Marija Zagožen",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929",
+     "role": "head of the sale commission in the SIJ privatisation",
+     "affairs": "the SIJ sale 2007",
+     "outcome": "irregularities found by the Court of Audit; no conviction"
+    },
+    {
+     "name": "Gregor Hudohmet",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/",
+     "role": "former director at GEN-I",
+     "affairs": "the Romanian bribery affair 2026",
+     "outcome": "proceedings in Romania"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The outcomes matter more than the ranking. **One person of sixteen has a final conviction.** In the Patria case Janša was sentenced in June 2013 to two years, the higher court confirmed the judgment in April 2014, and the constitutional court annulled it in full in April 2015; on 4 September 2015 the case [expired](https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)). Bavčar was convicted and served his sentence, then was [finally acquitted](https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872) in 2024."
+  },
+  {
+   "t": "p",
+   "text": "The observation window is not symmetric and this deserves saying out loud: Necenzurirano has followed the affairs of the right pole since 2005, while the affairs of Robert Golob's government are only four years old. Seven affairs in twenty years is not comparable to two in four. The chart therefore measures media attention and the number of proceedings, not guilt — which the statistics bear out: the anti-corruption commission received 844 reports in 2024 ([annual report](https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf)), and final corruption convictions from that are almost nil."
+  },
+  {
+   "t": "h2",
+   "text": "Who breaks the affairs"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**[Necenzurirano](https://necenzurirano.si/)** holds the twenty-year arc from Mercator to Black Cube; it is the only outlet that followed one pole's affairs through every government.",
+    "**[Nova24TV](https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/)** built the mirror canon for Golob's government: Litijska, the recordings, GEN-I, Spirit and the court proceedings against Švarc Pipan.",
+    "**[Pod črto](https://podcrto.si/)** does not publish lists of names but systemic analyses: how public tenders exclude competition and how rarely suspicions reach a court.",
+    "**[RTV](https://www.rtvslo.si/), [Delo](https://www.delo.si/) and [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/)** cover the proceedings once a case becomes official — from the [police complaints in Litijska](https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141) to the [Black Cube investigation](https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553)."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The same affair plays a different role in each bloc. For [Nova24TV](https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/) Litijska is proof of corruption in Golob's government; for [N1](https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/) and RTV it is a complicated story of internal conflict at the ministry, in which the anti-corruption commission found a suspicion of corruption and the Court of Audit confirmed [breaches of the public finances act](https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/). Both are partly true and neither is the whole picture."
+  },
+  {
+   "t": "note",
+   "title": "The 2026 recordings",
+   "text": "The recordings published on anti-corruption2026.com have an undisclosed publisher and were not independently verified. In this article they are cited as a source's claim, not as fact."
+  },
+  {
+   "t": "h2",
+   "text": "The media themselves in the affairs"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Telekom Slovenije → Nova24TV (2020–2022).** According to documents published by Necenzurirano, the state telecom financed the SDS propaganda apparatus. It matters because [Siol.net](https://siol.net/) sits in the same group: the state telecom is both the owner of an outlet and a source of money for a party outlet.",
+    "**The Planet TV sale (2020).** Telekom sold the broadcaster to TV2 Adria for 5 million euros; the affair produced Snežič's messages and documents that went missing.",
+    "**Hungarian financing of the SDS propaganda apparatus (2017–2022)** — the same arc: Nova24TV, Nova hiša, Hungarian capital.",
+    "**Štrancar's circle.** The ACOQ19 and ACOQ10 billboards linked to [Štrancar](https://sl.wikipedia.org/wiki/Ale%C5%A1_%C5%A0trancar) carried anti-Golob and campaign slogans; the Court of Audit, the internal inspectorate and municipal inspectors all declared themselves not competent. That is not a conviction, but it is a documented pattern: a paid campaign outside the books.",
+    "**STA.** In 2024 Janša was finally convicted of defaming the former STA director Bojan Veselinovič. Not corruption, but part of the picture of how a public broadcaster is treated.",
+    "**RTV.** Purges of management in both directions; at the same time the institution that broke Litijska and Black Cube.",
+    "**No documented affairs in published sources:** Pro Plus, Delo, Dnevnik, Večer, Primorske novice, Finance, Mladina, Družina, Radio Ognjišče, Žurnal24, Reporter and Demokracija. This has to be written down, or the list reads as an indictment."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What stays with you"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**The affairs are a media tool.** Each pole keeps its own canon and its own use of the same affair. That does not help a reader learn what happened — it only helps if they know who is telling them.",
+    "**There are fewer final convictions than affairs.** So each name needs the line drawn between an institution's finding, a final judgment, a criminal complaint and an unverified recording.",
+    "**The most frequent name is not the most guilty name.** Janša appears in seven affairs and has a final conviction in one — for defamation, not corruption.",
+    "**The window sets the ranking.** Count twenty years and you get one order; count four and you get another.",
+    "**The media are participants, not observers.** The state telecom financed a party outlet; billboards were paid for outside the books. That belongs to the same picture as the affairs themselves."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Method and limits"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The count is of published affairs in which a person is named, taken from two published canons and the archives of RTV, N1 and Delo; it is not a count of guilt.",
+    "Only names whose status could be checked in at least two sources are listed. Where a source describes a suspicion, a suspicion is written; where it reports a conviction, the outcome is written.",
+    "The window is 2005–2026 and is not symmetric: the canon of the right is twenty years old, the canon of Golob's government four. Hence the \"since 2022\" column in the chart.",
+    "The recordings published on anti-corruption2026.com are not independently verified and are cited as a source's claim.",
+    "The ownership context of the outlets that appear in the affairs is in the first piece, *Who owns Slovenian media*."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Sources"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "Necenzurirano: a guide to the corruption and other affairs of SDS (20 Feb 2024)",
+     "url": "https://necenzurirano.si/clanek/novice/vodic-po-korupcijskih-in-drugih-aferah-sds-1263929"
+    },
+    {
+     "label": "Nova24TV: [Affairs] Golob, Švarc Pipan, Stojmenova Duh (20 Oct 2026)",
+     "url": "https://nova24tv.si/afere-golob-svarc-pipanova-stojmenova-duh-klopcic-preiskav-kriminala-se-je-zacel-odvijati/"
+    },
+    {
+     "label": "Necenzurirano: Stevanović in the web of Dodik's tycoons (30 Oct 2026)",
+     "url": "https://necenzurirano.si/clanek/preiskave/zoran-stevanovic-mladen-milanovic-donacija-srbska-pravoslavna-cerkev-kranj-1937075"
+    },
+    {
+     "label": "RTV: Čista lopata — Tovšak, Črnigoj and Zidar convicted (30 Mar 2012)",
+     "url": "https://www.rtvslo.si/crna-kronika/cista-lopata-tovsakova-crnigoj-in-zidar-obsojeni-na-zaporno-kazen/280038"
+    },
+    {
+     "label": "RTV: Bavčar and Golubić finally acquitted (28 Feb 2024)",
+     "url": "https://www.rtvslo.si/crna-kronika/bavcar-in-golubic-pravnomocno-oproscena-v-zadevi-istrabenz/699872"
+    },
+    {
+     "label": "Wikipedia: the Patria affair",
+     "url": "https://sl.wikipedia.org/wiki/Afera_Patria_(Slovenija)"
+    },
+    {
+     "label": "RTV: police file several criminal complaints in Litijska (31 Mar 2025)",
+     "url": "https://www.rtvslo.si/slovenija/npu-v-zadevi-litijska-podal-vec-kazenskih-ovadb-svarc-pipan-resnica-slej-ko-prej-pride-na-dan/741141"
+    },
+    {
+     "label": "N1: Švarc Pipan, under complaint, given a new post (18 Nov 2026)",
+     "url": "https://n1info.si/novice/slovenija/na-ministrstvu-tik-pred-naznanilom-svarc-pipan-ovadenemu-v-aferi-litijska-namenili-novo-funkcijo/"
+    },
+    {
+     "label": "Nova24TV: the complaint against Švarc Pipan (15 Nov 2026)",
+     "url": "https://nova24tv.si/afera-litijska-ministrstvo-za-pravosodje-vlozilo-kazensko-ovadbo-zoper-nekdanjo-ministrico-dominiko-svarc-pipan/"
+    },
+    {
+     "label": "Demokracija: conflicts of interest at the ministry of justice (13 Oct 2024)",
+     "url": "https://demokracija.si/fokus/navzkrizja-interesov-in-sumi-kaznivih-dejanj-na-ministrstvu-za-pravosodje/"
+    },
+    {
+     "label": "RTV: what evidence do investigators have in Black Cube (16 Apr 2026)",
+     "url": "https://www.rtvslo.si/slovenija/kaksne-dokaze-o-aferi-black-cube-imajo-trenutno-preiskovalci-zadeve/779553"
+    },
+    {
+     "label": "N1: what is known about Black Cube (16 Mar 2026)",
+     "url": "https://n1info.si/novice/slovenija/kaj-je-znanega-o-izraelski-zasebni-obvescevalni-agenciji-black-cube/"
+    },
+    {
+     "label": "RTV: the Spirit case — a web of companies leads to Banja Luka and Rok Snežič",
+     "url": "https://www.rtvslo.si/slovenija/zadeva-spirit-mreza-podjetij-vodi-do-banjaluke-in-roka-snezica/735083"
+    },
+    {
+     "label": "RTV: Rok Capl dismissed (2025)",
+     "url": "https://www.rtvslo.si/gospodarstvo/rok-capl-razresen-tri-tedne-po-ponujenem-odstopu-vodenje-spirita-prevzema-tamara-zajec-balazic/736449"
+    },
+    {
+     "label": "KPK: annual report 2025",
+     "url": "https://www.kpk-rs.si/storage/uploads/66adb178-c231-4df3-bbfa-6ca6ec7be0a4/Letno-poro%C4%8Dilo-2025_za-objavo.pdf"
+    },
+    {
+     "label": "KPK: annual report 2024",
+     "url": "https://www.kpk-rs.si/storage/uploads/5a0a2713-69c1-4d8b-b251-c2acb2eee4d9/Letno-poro%C4%8Dilo-2024_WEB.pdf"
+    },
+    {
+     "label": "nakratko.online: who owns Slovenian media (ownership overview, 2 Nov 2026)",
+     "url": "https://nakratko.online/mediji"
+    }
+   ]
+  },
+  {
+   "t": "read",
+   "article": "mediji-2026",
+   "label": "← Back: who owns Slovenian media",
+   "note": "Ownership chains, one axis and two axes — the first of the two pieces."
+  },
+  {
+   "t": "download",
+   "label": "Download part two as a PDF",
+   "href": "downloads/corruption-affairs-en.pdf"
+  }
+ ]
+}

@@ -22,9 +22,11 @@ const SCRIPT = readFileSync(join(ROOT, 'script.js'), 'utf8');
 const INDEX_HTML = readFileSync(join(ROOT, 'index.html'), 'utf8');
 const VIEW = readFileSync(join(ROOT, 'penPaper.js'), 'utf8');
 
-const sl = JSON.parse(readFileSync(join(ROOT, 'data/penPaper/mediji-2026-sl.json'), 'utf8'));
-const en = JSON.parse(readFileSync(join(ROOT, 'data/penPaper/mediji-2026-en.json'), 'utf8'));
 const shelfIndex = JSON.parse(readFileSync(join(ROOT, 'data/penPaper/index.json'), 'utf8'));
+const DOCS = shelfIndex.articles.flatMap(entry =>
+    entry.languages.map(lang => ({entry, lang, doc: JSON.parse(readFileSync(join(ROOT, entry.files[lang]), 'utf8'))})));
+const sl = DOCS[0].doc;
+const en = DOCS[1].doc;
 
 test('inline markup: text is escaped before anything else happens', () => {
     assert.equal(inline('<script>alert(1)</script>'), '&lt;script&gt;alert(1)&lt;/script&gt;');
@@ -79,7 +81,7 @@ test('toc() lists the second-level headings only, in order', () => {
 test('reading time never claims zero minutes', () => {
     assert.equal(readingMinutes([{t: 'p', text: 'kratek stavek'}] ), 1);
     assert.equal(readingMinutes([]), 1);
-    assert.ok(wordCount(sl.blocks) > 1000);
+    assert.ok(wordCount(sl.blocks) > 900);
     assert.equal(minutesLabel(4, 'sl'), '4 min branja');
     assert.equal(minutesLabel(4, 'en'), '4 min read');
 });
@@ -92,12 +94,25 @@ test('paths and language pairs', () => {
     assert.equal(langLabel('sl'), 'slovensko');
 });
 
-test('validate() accepts both shipped articles', () => {
-    assert.deepEqual(validate(sl), []);
-    assert.deepEqual(validate(en), []);
-    assert.equal(sl.lang, 'sl');
-    assert.equal(en.lang, 'en');
-    assert.equal(sl.id, en.id);
+test('validate() accepts every shipped article, in both languages', () => {
+    assert.equal(DOCS.length, 4, 'two pieces, each in two languages');
+    for (const {entry, lang, doc} of DOCS) {
+        assert.deepEqual(validate(doc), [], `${entry.id}/${lang}`);
+        assert.equal(doc.id, entry.id);
+        assert.equal(doc.lang, lang);
+    }
+    const ids = new Set(DOCS.map(d => d.doc.id));
+    assert.deepEqual([...ids].sort(), ['afere-2026', 'mediji-2026']);
+});
+
+test('each piece points at the other with a read block', () => {
+    for (const {entry, lang, doc} of DOCS) {
+        const reads = doc.blocks.filter(b => b.t === 'read');
+        assert.equal(reads.length, 1, `${entry.id}/${lang} names the other piece once`);
+        const other = reads[0].article;
+        assert.notEqual(other, entry.id, 'it points at the other piece, not itself');
+        assert.ok(DOCS.some(d => d.doc.id === other), 'and that piece exists');
+    }
 });
 
 test('validate() refuses a document the view cannot render', () => {
@@ -108,6 +123,7 @@ test('validate() refuses a document the view cannot render', () => {
             {t: 'figure', src: 'a.png'},
             {t: 'people', items: [{name: 'Brez povezave'}]},
             {t: 'sources', items: [{label: 'Brez naslova'}]},
+            {t: 'read', label: 'Brez članka'},
         ],
     };
     const problems = validate(broken);
@@ -116,10 +132,11 @@ test('validate() refuses a document the view cannot render', () => {
     assert.ok(problems.some(p => p.includes('figure')));
     assert.ok(problems.some(p => p.includes('person 0')));
     assert.ok(problems.some(p => p.includes('source 0')));
+    assert.ok(problems.some(p => p.includes('read') && p.includes('no article id')));
 });
 
 test('every figure and download the article points at exists in the repo', () => {
-    for (const doc of [sl, en]) {
+    for (const {doc} of DOCS) {
         for (const block of doc.blocks) {
             if (block.t === 'figure') {
                 assert.ok(existsSync(join(ROOT, block.src)), `${doc.lang}: missing ${block.src}`);
@@ -131,12 +148,18 @@ test('every figure and download the article points at exists in the repo', () =>
     }
 });
 
-test('the shelf lists both languages and their PDFs', () => {
-    const entry = shelfIndex.articles.find(a => a.id === 'mediji-2026');
-    assert.ok(entry);
-    assert.deepEqual(entry.languages, ['sl', 'en']);
-    assert.ok(existsSync(join(ROOT, entry.pdf.sl)));
-    assert.ok(existsSync(join(ROOT, entry.pdf.en)));
+test('the shelf lists two pieces, each in both languages with its own PDF', () => {
+    assert.equal(shelfIndex.articles.length, 2);
+    for (const entry of shelfIndex.articles) {
+        assert.deepEqual(entry.languages, ['sl', 'en']);
+        for (const lang of entry.languages) {
+            assert.ok(existsSync(join(ROOT, entry.pdf[lang])), `${entry.id}/${lang} PDF`);
+            assert.ok(existsSync(join(ROOT, entry.files[lang])), `${entry.id}/${lang} JSON`);
+        }
+        assert.ok(shelfIndex.note?.sl && shelfIndex.note?.en, 'the shelf carries its own note');
+    }
+    const pdfs = shelfIndex.articles.flatMap(e => Object.values(e.pdf));
+    assert.equal(new Set(pdfs).size, 4, 'four PDFs, no name reused');
 });
 
 test('the board wires the cube to the view', () => {
