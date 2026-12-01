@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-11-30T16:20:43.283911+00:00",
+ "builtAt": "2026-12-01T06:20:43.985162+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-11-29T16:20:43.283911+00:00",
-  "to": "2026-11-30T16:20:43.283911+00:00"
+  "from": "2026-11-30T06:20:43.985162+00:00",
+  "to": "2026-12-01T06:20:43.985162+00:00"
  },
  "counts": {
   "total": 12,
@@ -122,6 +122,15 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2021 klicev. Med 573 interventnimi dogodki smo policisti med drugim obravnavali 155 prometnih nesreč, 32 kršitev javnega reda in miru ter 53 kaznivih dejanj. V 150 prometnih nesrečah je nastala premoženjska škoda, v 5 nesrečah pa so bili udeleženci lažje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozila. Zaradi kršitve javnega reda in miru smo opravili 22 intervencij na javnem kraju, 10 pa v zasebnih prostorih. 1 kršitelja, ki je kljub opozorilu nadaljeval s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 3 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 15 tatvin, 14 vlomov, 8 poškodovanj tuje stvari, 4 rope, 3 drzne tatvine, 3 kazniva dejanja nasilja v družini, 3 grožnje, 2 povzročitvi telesne poškodbe in 1 ponarejanje denarja. V zadnjih 24 urah je bilo obravnavanih 24 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško, in sicer 14 na območju PU Novo mesto, 4 na območju PU Kranj, 3 na območju PU Ljubljana, 2 na območju PU Murska Sobota in 1 na območju PU Koper. Med njimi smo obravnavali največ državljanov Egipta (7), Afganistana (5) in Irana (3).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129659-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1947",
+   "published": "2026-12-01T04:46:43+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "Generalna policijska uprava",
    "title": "Slovenska policijska delegacija na 94. generalni skupščini Interpola v Hongkongu",
@@ -137,15 +146,6 @@
    "text": "V preteklem tednu na slovenskih cestah ni bilo smrtnih prometnih nesreč. V letošnjem letu so slovenske ceste terjale 81 smrtnih žrtev, v enakem obdobju lanskega leta pa 87 smrtnih žrtev.",
    "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129650-stanje-prometne-varnosti-2026-od-23-do-29-novembra",
    "published": "2026-11-30T08:31:52+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1565 klicev. Med 393 interventnimi dogodki smo policisti med drugim obravnavali 69 prometnih nesreč, 41 kršitev javnega reda in miru ter 49 kaznivih dejanj. V 62 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lažje, v 3 nesrečah pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 3 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznike. Zaradi kršitve javnega reda in miru smo opravili 28 intervencij na javnem kraju, 13 pa v zasebnih prostorih. 3 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 15 poškodovanj tuje stvari, 14 vlomov, 10 tatvin, 3 povzročitve telesne poškodbe, 3 grožnje, 1 drzno tatvino, 1 kaznivo dejanje v zvezi s prepovedanimi drogami, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo in 1 kaznivo dejanje nasilja v družini. V zadnjih 24 urah je bilo obravnavanih 45 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 44 na območju PU Novo mesto ter 1 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (13), Egipta (12), Afganistana (3).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129647-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1946",
-   "published": "2026-11-30T04:31:02+00:00"
   }
  ]
 }
