@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-01T16:20:43.514902+00:00",
+ "builtAt": "2026-12-02T06:20:44.372600+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-11-30T16:20:43.514902+00:00",
-  "to": "2026-12-01T16:20:43.514902+00:00"
+  "from": "2026-12-01T06:20:44.372600+00:00",
+  "to": "2026-12-02T06:20:44.372600+00:00"
  },
  "counts": {
   "total": 12,
@@ -30,7 +30,6 @@
   "Močan veter",
   "Najdbe neeksplodiranih ubojnih sredstev",
   "Nesreče v cestnem prometu",
-  "PU Kranj",
   "Policija",
   "Požari na prometnih sredstvih",
   "Požari v komunalnih in drugih zabojnikih",
@@ -123,30 +122,30 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2142 klicev. Med 561 interventnimi dogodki smo policisti med drugim obravnavali 180 prometnih nesreč, 33 kršitev javnega reda in miru ter 53 kaznivih dejanj. V 174 prometnih nesrečah je nastala premoženjska škoda, v 5 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 3 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 1 voznika. Zaradi kršitve javnega reda in miru smo opravili 20 intervencij na javnem kraju, 13 pa v zasebnih prostorih. 4 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 3 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 21 tatvin, 11 vlomov, 5 povzročitev telesne poškodbe, 4 poškodovanja tuje stvari, 3 kazniva dejanja v zvezi s prepovedanimi drogami, 3 grožnje, 2 drzni tatvini, 2 kaznivi dejanji nasilja v družini, 1 ponarejanje listin, 1 ponarejanje denarja. V zadnjih 24 urah je bilo obravnavanih 18 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 16 na območju PU Novo mesto, 1 na območju PU Celje, 1 na območju PU Maribor. Med njimi smo obravnavali največ državljanov Afganistana (4), Sierra Leonea (3), Alžirije (2).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129674-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1948",
+   "published": "2026-12-02T04:43:41+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V Mariboru ukraden VW Golf 7",
+   "text": "1. 12. 2026 je bil v Mariboru ukraden osebni avtomobil znamke VW Golf 7, črne barve, letnik 2017, registrskih oznak MB 02-DKP.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129671-v-mariboru-ukraden-vw-golf-7",
+   "published": "2026-12-01T21:54:48+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "Generalna policijska uprava",
    "title": "Slovenska vojska in Policija tudi letos skupaj za družine v stiski, za Anino zvezdico zbrali več ton hrane – vabilo medijem",
    "text": "Slovenska vojska in Policija sta tudi tokrat združili moči in se pridružili humanitarni akciji Anina zvezdica. Za posameznike in družine v stiski so zaposleni v obeh institucijah zbrali več ton hrane in higienskih izdelkov. V sredo, 2. decembra 2026, jih bomo simbolično predali ustanoviteljici fundacije Anina zvezdica Ani Lukner Roljić.",
    "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129668-slovenska-vojska-in-policija-tudi-letos-skupaj-za-druzine-v-stiski-za-anino-zvezdico-zbrali-vec-ton-hrane-vabilo-medijem",
    "published": "2026-12-01T12:57:53+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2021 klicev. Med 573 interventnimi dogodki smo policisti med drugim obravnavali 155 prometnih nesreč, 32 kršitev javnega reda in miru ter 53 kaznivih dejanj. V 150 prometnih nesrečah je nastala premoženjska škoda, v 5 nesrečah pa so bili udeleženci lažje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozila. Zaradi kršitve javnega reda in miru smo opravili 22 intervencij na javnem kraju, 10 pa v zasebnih prostorih. 1 kršitelja, ki je kljub opozorilu nadaljeval s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 3 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 15 tatvin, 14 vlomov, 8 poškodovanj tuje stvari, 4 rope, 3 drzne tatvine, 3 kazniva dejanja nasilja v družini, 3 grožnje, 2 povzročitvi telesne poškodbe in 1 ponarejanje denarja. V zadnjih 24 urah je bilo obravnavanih 24 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško, in sicer 14 na območju PU Novo mesto, 4 na območju PU Kranj, 3 na območju PU Ljubljana, 2 na območju PU Murska Sobota in 1 na območju PU Koper. Med njimi smo obravnavali največ državljanov Egipta (7), Afganistana (5) in Irana (3).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129659-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1947",
-   "published": "2026-12-01T04:46:43+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "PU Kranj",
-   "title": "Gorenjski policisti uspešno preiskali več ropov na območju Kranja",
-   "text": "Policisti in kriminalisti Policijske postaje Kranj so uspešno zaključili intenzivno kriminalistično preiskavo štirih ropov, ki so bili izvršeni septembra in oktobra 2026 na območju Kranja. Izvršitve vseh štirih ropov sta bili utemeljeno osumljeni dve polnoletni in ena mladoletna oseba, vsi z območja Kranja. Moškima, starima 20 in 18 let, je preiskovalni sodnik Okrožnega sodišča v Kranju odredil pripor.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-pu-kranj/129665-gorenjski-policisti-uspesno-preiskali-vec-ropov-na-obmocju-kranja",
-   "published": "2026-11-30T20:13:22+00:00"
   }
  ]
 }
