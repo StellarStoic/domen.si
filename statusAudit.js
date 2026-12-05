@@ -346,8 +346,9 @@ import { decodeEntity } from './keytoolModel.mjs';
         if (!container) return false;
         // The board clears this container whenever it re-renders, which takes the shell with it. A kept
         // reference then points at a detached node, `open()` unhides something nobody can see, and the
-        // cube looks dead. Rebuild unless the shell is still a child of the container it belongs to.
-        if (root && root.isConnected && root.parentElement === container) return true;
+        // cube looks dead. Same guard as every other view here: the shell counts only while the container
+        // still contains it.
+        if (root && container.contains(root)) return true;
         if (root) {
             root = null;
             pubkeyEl = relaysEl = askEl = summaryEl = listEl = actEl = signerEl = pasteEl = null;
