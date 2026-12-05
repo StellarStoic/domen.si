@@ -310,8 +310,8 @@
                 },
                 {
                     "id": "nostr-status",
-                    "name": "STATUS",
-                    "description": "Ask each relay what status it still serves for a public key. A status is kind 30315: one address, newest version wins. A relay that keeps an older version, keeps a deleted event or keeps one past its expiration tag is the relay to stop trusting.<br><br>Two ways out are offered here: a deletion (kind 5 naming the event ids and the address) and a clear — a fresh empty status at the same address, which works even where deletions are ignored. Both are signed by your own signer; this page never asks for a private key.",
+                    "name": "MANAGE",
+                    "description": "Read what the relays hold for your own key, see which relay kept something you replaced, deleted or let expire, and change it. Statuses (kind 30315), your relay list (NIP-65, kind 10002), your mute list (NIP-51, kind 10000), a new status with an optional expiry (NIP-40), and a deletion of any event or address (NIP-09).<br><br>A relay that keeps an older version, keeps a deleted event or keeps one past its expiration tag is named, relay by relay. Every write is signed by your own signer — a browser extension is asked directly, Amber otherwise — and nothing here ever asks for a private key.",
                     "stats": "nostrStatus",
                     "visible": true
                 }
