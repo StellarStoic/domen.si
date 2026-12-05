@@ -1,0 +1,283 @@
+/* RELAY HONESTY — the status audit panel.
+
+   Palette roles only: a literal colour here cannot follow the white theme, and tests/statusAudit.test.mjs
+   fails on a hex literal or an rgba(). --active is paired with --page, never with --active-text. */
+
+.brain-container.has-statusaudit {
+    position: relative;
+}
+
+.statusaudit-view {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 2rem;
+    background: var(--page);
+    border: 2px solid var(--rule);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: 'Courier New', monospace;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.statusaudit-view[hidden] {
+    display: none !important;
+}
+
+.statusaudit-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.statusaudit-title {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+}
+
+.statusaudit-lead,
+.statusaudit-hint,
+.statusaudit-note,
+.statusaudit-foot {
+    color: var(--soft);
+    font-size: 0.78rem;
+}
+
+.statusaudit-foot {
+    border-top: 1px solid var(--surface-edge);
+    padding-top: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.statusaudit-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.statusaudit-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+}
+
+.statusaudit-input {
+    background: var(--surface);
+    border: 1px solid var(--surface-edge);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.82rem;
+    padding: 0.45rem 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+.statusaudit-input:focus {
+    outline: 2px solid var(--active);
+    outline-offset: 1px;
+}
+
+.statusaudit-relays,
+.statusaudit-paste {
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.statusaudit-go {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+}
+
+.statusaudit-go:hover:not(:disabled) {
+    border-color: var(--active);
+    color: var(--active-text);
+}
+
+.statusaudit-go:disabled {
+    color: var(--muted);
+    border-color: var(--surface-edge);
+    cursor: default;
+}
+
+.statusaudit-delete {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.statusaudit-small {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--surface-edge);
+    color: var(--soft);
+    font-family: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.28rem 0.6rem;
+    cursor: pointer;
+    margin-top: 0.35rem;
+}
+
+.statusaudit-small:hover {
+    border-color: var(--active);
+    color: var(--active-text);
+}
+
+.statusaudit-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.statusaudit-count {
+    color: var(--ink);
+    font-size: 0.8rem;
+}
+
+.statusaudit-report {
+    color: var(--active-text);
+    font-size: 0.8rem;
+}
+
+.statusaudit-error {
+    color: var(--accent-text);
+    font-size: 0.8rem;
+}
+
+.statusaudit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.statusaudit-empty {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.statusaudit-card {
+    border: 1px solid var(--surface-edge);
+    background: var(--surface);
+    padding: 0.55rem 0.6rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.statusaudit-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.statusaudit-d {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.statusaudit-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.statusaudit-flag {
+    border: 1px solid var(--surface-edge);
+    color: var(--soft);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.35rem;
+}
+
+.statusaudit-flag--bad {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.statusaudit-flag--warn {
+    border-color: var(--accent);
+    color: var(--accent-on-surface);
+}
+
+.statusaudit-flag--good {
+    border-color: var(--active);
+    color: var(--active-text);
+}
+
+.statusaudit-flag--calm {
+    color: var(--muted);
+}
+
+.statusaudit-content {
+    color: var(--ink);
+    font-size: 0.84rem;
+    word-break: break-word;
+}
+
+.statusaudit-variant {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    border-top: 1px solid var(--surface-edge);
+    padding-top: 0.35rem;
+    cursor: pointer;
+}
+
+.statusaudit-tick {
+    margin-top: 0.15rem;
+    accent-color: var(--active);
+}
+
+.statusaudit-variant-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.statusaudit-variant-id {
+    color: var(--ink);
+    font-size: 0.76rem;
+}
+
+.statusaudit-variant-when,
+.statusaudit-variant-note,
+.statusaudit-variant-on {
+    color: var(--muted);
+    font-size: 0.72rem;
+    word-break: break-all;
+}
+
+.statusaudit-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border-top: 1px solid var(--surface-edge);
+    padding-top: 0.5rem;
+}
+
+.statusaudit-signer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border-top: 1px solid var(--surface-edge);
+    padding-top: 0.5rem;
+}

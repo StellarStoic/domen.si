@@ -307,6 +307,13 @@
                     "description": "Every NIP in the repository, mirrored, with every event kind and the NIP that defines it. Search a number or a word and the text opens beside it.",
                     "stats": "nips",
                     "visible": true
+                },
+                {
+                    "id": "nostr-status",
+                    "name": "STATUS",
+                    "description": "Ask each relay what status it still serves for a public key. A status is kind 30315: one address, newest version wins. A relay that keeps an older version, keeps a deleted event or keeps one past its expiration tag is the relay to stop trusting.<br><br>Two ways out are offered here: a deletion (kind 5 naming the event ids and the address) and a clear — a fresh empty status at the same address, which works even where deletions are ignored. Both are signed by your own signer; this page never asks for a private key.",
+                    "stats": "nostrStatus",
+                    "visible": true
                 }
             ]
         },
