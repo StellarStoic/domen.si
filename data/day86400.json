@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-05T16:20:43.489404+00:00",
+ "builtAt": "2026-12-06T06:20:44.302117+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-04T16:20:43.489404+00:00",
-  "to": "2026-12-05T16:20:43.489404+00:00"
+  "from": "2026-12-05T06:20:44.302117+00:00",
+  "to": "2026-12-06T06:20:44.302117+00:00"
  },
  "counts": {
-  "total": 8,
+  "total": 9,
   "cz": 7,
-  "policija": 1
+  "policija": 2
  },
  "bulletin": {
   "day": "5. 12. 2026",
@@ -104,9 +104,18 @@
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2757 klicev. Med 752 interventnimi dogodki smo policisti med drugim obravnavali 236 prometnih nesreč, 77 kršitev javnega reda in miru, ter 63 kaznivih dejanj. V 211 prometnih nesrečah je nastala premoženjska škoda, v 21 nesrečah so bili udeleženci lažje in v 4 nesrečah huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 3 voznike. Zaradi kršitve javnega reda in miru smo opravili 59 intervencij na javnem kraju, 18 pa v zasebnih prostorih. 6 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 16 tatvin, 12 vlomov, 10 povzročitev telesne poškodbe, 8 poškodovanj tuje stvari, 7 kaznivih dejanj nasilja v družini, 3 ponarejanja denarja, 2 ropa, 2 drzni tatvini, 2 grožnji in 1 kaznivo dejanje v zvezi s prepovedanimi drogami. V zadnjih 24 urah je bilo obravnavanih 29 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 24 na območju PU Novo mesto, 3 na območju PU Ljubljana, 1 na območju PU Kranj in 1 na območju PU Maribor. Med njimi smo obravnavali največ državljanov Bangladeša (13), Pakistana (8) in Maroka (4).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129725-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1951",
-   "published": "2026-12-05T05:53:00+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2228 klicev. Med 625 interventnimi dogodki smo policisti med drugim obravnavali 139 prometnih nesreč, 65 kršitev javnega reda in miru ter 55 kaznivih dejanj. V 126 prometnih nesrečah je nastala premoženjska škoda, v 12 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 8 voznikom zasegli vozila, zaradi vožnje pod vplivom alkohola pa smo pridržali 6 voznikov. Zaradi kršitve javnega reda in miru smo opravili 49 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 6 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 20 tatvin, 14 vlomov, 7 povzročitev telesne poškodbe in 7 poškodovanj tuje stvari, 3 kazniva dejanja nasilja v družini ter po 1 ponarejanje listin, drzno tatvino, kaznivo dejanje v zvezi s prepovedanimi drogami in ponarejanje denarja. V zadnjih 24 urah je bilo obravnavanih 51 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško, in sicer 51 na območju PU Novo mesto. Med njimi smo obravnavali največ državljanov Palestine (15), Pakistana (13) in Afganistana (6).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129731-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1952",
+   "published": "2026-12-06T05:27:17+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V Ljubljani ukradeno motorno kolo BMW M1000R",
+   "text": "Med 22. 11. 2026 in 5. 12. 2026 je bilo v Ljubljani ukradeno motorno kolo znamke BMW M1000R, letnik 2025, črne barve, reg. št. HPML209 (D), št. šasije WB10P5101T6M10991.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129728-v-ljubljani-ukradeno-motorno-kolo-bmw-m1000r",
+   "published": "2026-12-06T05:18:53+00:00"
   }
  ]
 }
