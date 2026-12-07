@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-26T19:05:44Z",
+  "generatedAt": "2026-12-07T05:10:43Z",
   "upstream": {
     "repo": "https://github.com/nostr-protocol/nips",
-    "commit": "bec0fc89e75645e77a06d145598246efca844457",
-    "committedAt": "2026-11-16T11:18:41-03:00",
-    "mirror": "already at bec0fc8"
+    "commit": "7b2b4633a305db26e8356bb5454a6c190ad6083e",
+    "committedAt": "2026-12-02T12:21:23-03:00",
+    "mirror": "already at 7b2b463"
   },
   "counts": {
     "nips": 100,
-    "kinds": 166
+    "kinds": 168
   },
   "nips": [
     {
@@ -667,6 +667,7 @@
         "10015",
         "10020",
         "10021",
+        "10026",
         "10030",
         "10050",
         "10054",
@@ -681,6 +682,7 @@
         "30007",
         "30008",
         "30015",
+        "30029",
         "30030",
         "30063",
         "30267",
@@ -1775,6 +1777,11 @@
       "nip": "51"
     },
     {
+      "kind": "10026",
+      "title": "Subscribed mute sets",
+      "nip": "51"
+    },
+    {
       "kind": "10030",
       "title": "User emoji list",
       "nip": "51"
@@ -1983,6 +1990,11 @@
       "kind": "30024",
       "title": "Draft Long-form Content",
       "nip": "23"
+    },
+    {
+      "kind": "30029",
+      "title": "Mute sets",
+      "nip": "51"
     },
     {
       "kind": "30030",
