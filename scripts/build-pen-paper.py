@@ -956,6 +956,340 @@ def essay_sections(lang):
     }
 
 
+def fuel_sections(lang):
+    """The recipe: what the price is made of, when the inputs exist, where they are published, and the
+    arithmetic that turns them into the number on the pump. Every figure in the worked example is one
+    that reproduces a published maximum — the petrol one to the cent."""
+    if lang == "sl":
+        return {
+            "intro": [
+                {"t": "note", "title": "Kaj je to", "text":
+                    "To ni napoved in ne komentar. To je recept: kateri podatki vstopijo v ceno, kdaj so na voljo, "
+                    "kje so objavljeni in kako iz njih nastane številka na črpalki. Postopek je preverjen na uradno "
+                    "objavljenih cenah za teden od 8. decembra 2026 — bencin se iz njih izračuna do centa natančno, "
+                    "dizel in kurilno olje na cent. Viri so na koncu."},
+                {"t": "h2", "text": "Cena je predpis, ne ponudba"},
+                {"t": "p", "text":
+                    "Na bencinskem servisu zunaj avtoceste cene ne določi trgovec. Vlada z uredbo predpiše najvišjo "
+                    "dovoljeno drobnoprodajno ceno za **95-oktanski neosvinčeni bencin (NMB-95)**, **dizelsko gorivo** in "
+                    "**ekstra lahko kurilno olje (KOEL)**, trgovec pa lahko prodaja po njej ali ceneje. Vse ostalo — 98- in "
+                    "100-oktanski bencin, premium dizel, avtoplin — je tržno in v tem izračunu ne nastopa."},
+                {"t": "p", "text":
+                    "Zato se cena ob torkih ne »odpre« kot delnica: izračuna se vnaprej, po formuli, iz podatkov, ki so "
+                    "takrat že vsi na mizi. Kdor ima iste vhodne podatke, dobi isto številko. To je celotna skrivnost."},
+            ],
+            "body": [
+                {"t": "h2", "text": "Iz česa je sestavljen en liter"},
+                {"t": "p", "text":
+                    "Ministrstvo za infrastrukturo in energetiko na svoji strani našteje sestavine drobnoprodajne cene: "
+                    "prodajna cena brez dajatev, okoljska dajatev za CO₂, prispevek za energetsko učinkovitost (URE), "
+                    "prispevek OVE+SPTE, trošarina in DDV, ki se obračuna na vse prejšnje postavke. Temu se pridružita "
+                    "še nadomestilo za obvezne zaloge nafte in marža, ki jo uredba omeji."},
+                {"t": "ul", "items": [
+                    "**Prodajna cena brez dajatev** — borzna cena goriva, dostavljenega v sredozemska pristanišča "
+                    "(CIF Med), preračunana v evre na liter. Ta del se vsak teden spremeni in je edini, ki ga trg resnično premika.",
+                    "**Trošarina** — od 16. junija 2026: 0,41759 €/l za neosvinčeni bencin in 0,33000 €/l za dizel; "
+                    "od 22. septembra 2026 še 0,02100 €/l za kurilno olje.",
+                    "**Okoljska dajatev za CO₂** — od 10. septembra 2024 vrednotena po 30,85 € na tono emisij. Za goriva je "
+                    "bila začasno ukinjena in se **15. decembra 2026 vrača** v polni višini.",
+                    "**Prispevek URE** — začasno ukinjen do 14. decembra 2026, enako kot dajatev CO₂.",
+                    "**Prispevek OVE+SPTE** — 0,91 c/l, določa ga vlada.",
+                    "**Nadomestilo za obvezne zaloge nafte** — 1,22 c/l; iz njega se plačujejo državne zaloge za najmanj 90 dni.",
+                    "**Marža trgovca** — uredba jo omeji: od 16. junija 2026 največ 0,115 €/l pri vseh treh gorivih.",
+                    "**DDV 22 %** — obračuna se na vsoto vsega naštetega, ne le na gorivo.",
+                ]},
+                {"t": "h2", "text": "Kdaj in kje pogledaš podatke"},
+                {"t": "p", "text":
+                    "Vrstni red je vedno isti, in če ga poznaš, te nobena številka ne preseneti. Teden razdelimo na dva dela: "
+                    "prvi je teden, v katerem se nabirajo kotacije, drugi je teden, v katerem velja cena, ki iz njih sledi."},
+                {"t": "ol", "items": [
+                    "**Ponedeljek–petek prejšnjega tedna: kotacije.** V formulo vstopi pet borznih kotacij, ena na delovni dan, "
+                    "iz PLATT'S European Marketscan (CIF Med). Iz njih nastane sedemdnevno povprečje. Kotacije so plačljive, "
+                    "zato jih posameznik redko vidi v izvirniku; javni modeli (med njimi napovedgoriv.si) objavljajo svoje "
+                    "povprečje, ki se od uradnega lahko razlikuje za desetinko centa.",
+                    "**Isti dnevi: tečaj.** Tečaj dolarja se upošteva kot povprečje obdobja; dnevne referenčne tečaje ECB "
+                    "objavi vsak delovni dan okoli 16. ure po srednjeevropskem času.",
+                    "**Ponedeljek popoldne: objava.** Ministrstvo objavi nove najvišje dovoljene cene na "
+                    "[gov.si, stran o cenah naftnih derivatov](https://www.gov.si/teme/cene-naftnih-derivatov/): v prvi tabeli "
+                    "sta NMB-95 in dizel, v drugi kurilno olje. Vsaka vrstica je obdobje veljavnosti (»od 8. 12. do 14. 12. 2026«) "
+                    "in cena ob njej.",
+                    "**Torek do ponedeljka: veljavnost.** Nova cena velja od torka do vključno naslednjega ponedeljka. "
+                    "Na avtocestah in hitrih cestah cene niso regulirane.",
+                    "**Kadarkoli: dajatve.** Višino trošarin in marže ministrstvo navaja na isti strani, sklep o okoljski dajatvi "
+                    "za CO₂ pa je objavljen posebej — z datumom začetka in konca veljavnosti vsake spremembe.",
+                ]},
+                {"t": "h2", "text": "Recept v šestih korakih"},
+                {"t": "p", "text":
+                    "Za en liter velja ta račun. Velike črke so zneski v evrih na liter, razen povprečja, ki je v dolarjih na tono:"},
+                {"t": "ol", "items": [
+                    "**Povpreči pet kotacij** za izbrano gorivo: P (USD/t).",
+                    "**Preračunaj v evre na liter:** P × gostota ÷ 1000 ÷ tečaj USD/EUR. Gostota je 0,755 kg/l za bencin in "
+                    "0,845 kg/l za dizel in kurilno olje; deljenje s 1000 spremeni kilograme v tone.",
+                    "**Prištej trošarino** (T).",
+                    "**Prištej okoljski dajatvi in prispevka:** CO₂, URE, OVE+SPTE.",
+                    "**Prištej nadomestilo za obvezne zaloge in maržo** (največ 0,115 €/l).",
+                    "**Pomnoži z 1,22** (DDV) in zaokroži na tri decimalke. Dobljeno število je najvišja dovoljena cena.",
+                ]},
+                {"t": "p", "text":
+                    "Zapisano v eni vrstici: **C = (P × ρ ÷ 1000 ÷ FX + T + CO₂ + URE + OVE + REZ + M) × 1,22**."},
+                {"t": "h2", "text": "Izračun za teden od 8. decembra 2026"},
+                {"t": "p", "text":
+                    "Kotacije od ponedeljka 30. novembra do petka 4. decembra 2026 so bile v povprečju 886,15 USD/t za bencin "
+                    "in 1.157,00 USD/t za dizel; povprečni tečaj 1,0857 USD za evro. Tedaj je za bencin račun tak:"},
+                {"t": "ul", "items": [
+                    "borza: 886,15 × 0,755 ÷ 1000 ÷ 1,0857 = **0,6163 €/l**",
+                    "+ trošarina **0,41759** + CO₂ **0,00** (ukinjena) + URE **0,00** (ukinjen) + OVE+SPTE **0,00911** + obvezne zaloge **0,01222** + marža **0,11500** = **1,17017 €/l**",
+                    "× 1,22 = **1,4276 → 1,428 €/l**, kar je natanko cena, ki jo je ministrstvo objavilo za obdobje od 8. do 14. decembra 2026.",
+                ]},
+                {"t": "p", "text":
+                    "Pri dizlu je borzni del večji in trošarina nižja: 1.157,00 × 0,845 ÷ 1000 ÷ 1,0857 = 0,9004 €/l, s "
+                    "primaknjenimi 0,33000 trošarine in enakimi dodatki 1,36674 €/l, kar z DDV znese 1,6674 → **1,667 €/l** "
+                    "proti uradno objavljenih **1,668 €/l**. Pri kurilnem olju je trošarina le 0,02100 €/l, zato je rezultat "
+                    "1,2904 → **1,290 €/l** proti objavljenih **1,291 €/l**."},
+                {"t": "p", "text":
+                    "Bencin se torej ujame do centa, dizel in kurilno olje zadeneta en cent prenizko. Razlika ni skrivnost: "
+                    "javno povprečje kotacij ni isto kot plačljive kotacije, ki jih uporablja ministrstvo, in tudi tečaj se "
+                    "povpreči nekoliko drugače. Za branje cene je to dovolj natančno; kdor hoče uradno številko, pogleda "
+                    "tabelo, ne izračuna."},
+                {"t": "figure", "src": "assets/pen-paper/gorivo-sl.png",
+                 "alt": "Sestava cene litra bencina in dizla za teden od 8. decembra 2026",
+                 "caption": "Iz česa je sestavljen liter: borzna cena, trošarina, prispevka, obvezne zaloge, marža in DDV. "
+                            "Zneski so iz izračuna zgoraj in se seštejejo v objavljeno ceno. Klikni za polno velikost."},
+                {"t": "h2", "text": "Kaj lahko premakne ceno brez borze"},
+                {"t": "p", "text":
+                    "Borza je le en del. Drugi del je politika, in ta se premika z odloki — zato so v tabeli datum veljavnosti "
+                    "in ne le cene:"},
+                {"t": "ul", "items": [
+                    "**Vračanje dajatve CO₂, 15. december 2026.** Po sklepu vlade se polna obremenitev 30,85 € na tono emisij "
+                    "vrača; takrat znaša dajatev 0,07096 €/l za bencin ter 0,08330 €/l za dizel in kurilno olje. To je edini "
+                    "znani dogodek, ki bo ceno dvignil bolj kot borza.",
+                    "**Trošarine.** Vlada jih prilagaja z uredbo; od 16. junija 2026 veljajo navedene vrednosti, Svet EU pa je "
+                    "9. novembra 2026 odobril znižanje trošarine na bencin do 13,95 c/l za šest mesecev, kar je meja, pod katero "
+                    "vlada ne more iti.",
+                    "**Marža.** Do 16. junija 2026 je bila najvišja dovoljena marža 0,0994 €/l, zdaj 0,115 €/l; vsaka sprememba "
+                    "se pozna v celoti, ker se obračuna tudi DDV na maržo.",
+                    "**Dodatek za biokomponente** je bil iz formule črtan 22. septembra 2026 — redek primer, ko se cena zniža "
+                    "brez padca borze.",
+                ]},
+                {"t": "h2", "text": "Zakaj je na avtocesti drugače"},
+                {"t": "p", "text":
+                    "Regulirana cena velja za servise zunaj avtocest in hitrih cest. Na avtocestah trgovec oblikuje ceno sam, "
+                    "zato so razlike med črpalkami tam normalne in jih ta izračun ne pojasni. Če primerjaš dve ceni, najprej "
+                    "preveri, ali sta z iste strani te meje."},
+            ],
+            "take": [
+                {"t": "h2", "text": "Če si zapomniš samo troje"},
+                {"t": "ul", "items": [
+                    "**Cena se izračuna iz prejšnjega tedna, objavi v ponedeljek popoldne in velja od torka do ponedeljka.** "
+                    "Kdor ve to, ve tudi, kdaj gledati in kdaj ne.",
+                    "**Borzni del je edini tržni del; vse drugo so dajatve in omejena marža.** Zato lahko cena zraste tudi, ko "
+                    "nafta pade — in obratno.",
+                    "**Vsak lahko preveri izračun na papirju** do centa pri bencinu in na cent pri dizlu. Če se ne ujame, "
+                    "običajno manjka sprememba dajatve ali marže, ne pa napaka v formuli.",
+                ]},
+            ],
+            "method": [
+                {"t": "h2", "text": "Opomba o metodi"},
+                {"t": "ul", "items": [
+                    "Sestavine cene in višine dajatev so prepisane s strani ministrstva o cenah naftnih derivatov; cene in obdobja "
+                    "veljavnosti iz obeh tabel na isti strani.",
+                    "Povprečja kotacij in tečaj so javno objavljena povprečja javnega modela napovedgoriv.si; uradna povprečja "
+                    "temeljijo na plačljivih kotacijah PLATT'S European Marketscan in niso javna.",
+                    "Izračun je narejen s tema dvema povprečjema in z gostotama 0,755 kg/l (bencin) ter 0,845 kg/l (dizel in "
+                    "kurilno olje). Bencin se ujame na cent, dizel in kurilno olje zadeneta en cent prenizko.",
+                    "Nadomestilo za obvezne zaloge nafte (1,22 c/l) je v izračunu ločena postavka; brez nje se objavljena cena "
+                    "ne reproducira, z njo pa se. Ministrstvo ga v seznamu sestavin ne navaja po imenu.",
+                    "Vse številke so zaokrožene šele na koncu, pri ceni; vmesni zneski so zapisani na štiri decimalke, da se "
+                    "vidijo centi.",
+                ]},
+            ],
+            "sources": [
+                {"t": "h2", "text": "Viri"},
+                {"t": "sources", "items": [
+                    {"label": "gov.si: Cene naftnih derivatov — sestava cene, trošarine in marže, tabeli najvišjih dovoljenih cen",
+                     "url": "https://www.gov.si/teme/cene-naftnih-derivatov/"},
+                    {"label": "gov.si: Vlada znižala trošarino na bencin (15. 6. 2026)",
+                     "url": "https://www.gov.si/novice/2026-06-15-vlada-znizala-trosarino-na-bencin/"},
+                    {"label": "Uredba o oblikovanju cen določenih naftnih derivatov (PISRS, URED7386)",
+                     "url": "https://pisrs.si/pregledPredpisa?id=URED7386"},
+                    {"label": "ECB: referenčni tečaj evra za dolar (dnevna objava)",
+                     "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"},
+                    {"label": "napovedgoriv.si: javni model — tedenska povprečja kotacij, tečaj, prikaz dajatev",
+                     "url": "https://napovedgoriv.si/"},
+                    {"label": "EUR-Lex: postopek 2026/317 — odobritev znižanja trošarine na bencin do 13,95 c/l",
+                     "url": "https://eur-lex.europa.eu/procedure/EN/2026_317"},
+                ]},
+            ],
+            "next": [],
+            "download": [{"t": "download", "label": "Prenesi članek kot PDF", "href": "downloads/gorivo-2026-sl.pdf"}],
+        }
+
+    return {
+        "intro": [
+            {"t": "note", "title": "What this is", "text":
+                "This is neither a forecast nor a commentary. It is a recipe: which data enter the price, when they exist, "
+                "where they are published, and how they turn into the number on the pump. The procedure is checked against the "
+                "officially published prices for the week from 8 December 2026 — petrol reproduces to the cent, diesel and "
+                "heating oil to within a cent. Sources at the end."},
+            {"t": "h2", "text": "The price is a regulation, not an offer"},
+            {"t": "p", "text":
+                "At a filling station outside the motorway network the dealer does not set the price. By decree the government "
+                "sets a **maximum retail price** for **95-octane unleaded petrol (NMB-95)**, **diesel** and **extra light "
+                "heating oil (KOEL)**; the dealer may sell at it or below it. Everything else — 98 and 100-octane petrol, "
+                "premium diesel, LPG — is market priced and does not appear in this calculation."},
+            {"t": "p", "text":
+                "That is why the price does not \"open\" on Tuesdays like a share: it is computed in advance, from data that is "
+                "already complete by then. Anyone with the same inputs gets the same number. That is the whole secret."},
+        ],
+        "body": [
+            {"t": "h2", "text": "What one litre is made of"},
+            {"t": "p", "text":
+                "The Ministry of Infrastructure and Energy lists the components of the retail price: the sale price without "
+                "duties, the environmental levy for CO₂, the energy-efficiency contribution (URE), the RES+CHP contribution, "
+                "excise, and VAT charged on all of the preceding. Two more items join them: the compulsory oil-stocks "
+                "contribution and the dealer margin, which the decree caps."},
+            {"t": "ul", "items": [
+                "**Sale price without duties** — the exchange price of fuel delivered to Mediterranean ports (CIF Med), "
+                "converted to euro per litre. This is the only part the market genuinely moves, and it changes weekly.",
+                "**Excise** — since 16 June 2026: 0,41759 €/l for unleaded petrol and 0,33000 €/l for diesel; since "
+                "22 September 2026 also 0,02100 €/l for heating oil.",
+                "**CO₂ environmental levy** — valued at 30,85 € per tonne of emissions since 10 September 2024. It was "
+                "temporarily suspended for fuels and **returns in full on 15 December 2026**.",
+                "**URE contribution** — temporarily suspended until 14 December 2026, like the CO₂ levy.",
+                "**RES+CHP contribution** — 0,91 c/l, set by the government.",
+                "**Compulsory oil-stocks contribution** — 1,22 c/l; it pays for the state reserves of at least 90 days.",
+                "**Dealer margin** — capped by decree: at most 0,115 €/l for all three fuels since 16 June 2026.",
+                "**VAT at 22 %** — charged on the sum of everything above, not only on the fuel.",
+            ]},
+            {"t": "h2", "text": "When and where to look up the data"},
+            {"t": "p", "text":
+                "The order never changes, and once you know it no number surprises you. The week splits in two: the week in "
+                "which the quotations accumulate, and the week in which the price that follows from them applies."},
+            {"t": "ol", "items": [
+                "**Monday to Friday of the previous week: the quotations.** Five exchange quotations enter the formula, one per "
+                "working day, from PLATT'S European Marketscan (CIF Med). They produce a seven-day average. The quotations are "
+                "paid, so an individual rarely sees the originals; public models (napovedgoriv.si among them) publish their own "
+                "average, which can differ from the official one by a tenth of a cent.",
+                "**The same days: the exchange rate.** The dollar rate is taken as an average over the period; the ECB publishes "
+                "its daily reference rates every working day at about 16:00 CET.",
+                "**Monday afternoon: publication.** The ministry publishes the new maximum prices on "
+                "[gov.si, the fuel prices page](https://www.gov.si/teme/cene-naftnih-derivatov/): the first table carries NMB-95 "
+                "and diesel, the second heating oil. Each row is a validity window (\"od 8. 12. do 14. 12. 2026\") with its "
+                "price beside it.",
+                "**Tuesday to Monday: validity.** The new price applies from Tuesday through the following Monday. On motorways "
+                "and expressways prices are not regulated.",
+                "**Any time: the duties.** Excise and margin values sit on the same ministry page, while the CO₂ decision is "
+                "published separately — with the start and end date of every change.",
+            ]},
+            {"t": "h2", "text": "The recipe in six steps"},
+            {"t": "p", "text":
+                "For one litre the arithmetic is this. Capital letters are euro per litre, except the average, which is dollars "
+                "per tonne:"},
+            {"t": "ol", "items": [
+                "**Average the five quotations** for the fuel: P (USD/t).",
+                "**Convert to euro per litre:** P × density ÷ 1000 ÷ USD/EUR rate. Density is 0,755 kg/l for petrol and "
+                "0,845 kg/l for diesel and heating oil; dividing by 1000 turns kilograms into tonnes.",
+                "**Add the excise** (T).",
+                "**Add the two environmental charges and the contribution:** CO₂, URE, RES+CHP.",
+                "**Add the compulsory-stocks contribution and the margin** (at most 0,115 €/l).",
+                "**Multiply by 1,22** (VAT) and round to three decimals. That is the maximum allowed price.",
+            ]},
+            {"t": "p", "text":
+                "On one line: **C = (P × ρ ÷ 1000 ÷ FX + T + CO₂ + URE + OVE + RES + M) × 1,22**."},
+            {"t": "h2", "text": "The calculation for the week from 8 December 2026"},
+            {"t": "p", "text":
+                "The quotations from Monday 30 November to Friday 4 December 2026 averaged 886,15 USD/t for petrol and "
+                "1.157,00 USD/t for diesel; the average rate was 1,0857 USD per euro. For petrol the account then reads:"},
+            {"t": "ul", "items": [
+                "exchange: 886,15 × 0,755 ÷ 1000 ÷ 1,0857 = **0,6163 €/l**",
+                "+ excise **0,41759** + CO₂ **0,00** (suspended) + URE **0,00** (suspended) + RES+CHP **0,00911** + "
+                "compulsory stocks **0,01222** + margin **0,11500** = **1,17017 €/l**",
+                "× 1,22 = **1,4276 → 1,428 €/l**, exactly the price the ministry published for 8–14 December 2026.",
+            ]},
+            {"t": "p", "text":
+                "For diesel the exchange part is larger and the excise lower: 1.157,00 × 0,845 ÷ 1000 ÷ 1,0857 = 0,9004 €/l, "
+                "plus 0,33000 of excise and the same additions gives 1,36674 €/l, which with VAT comes to 1,6674 → **1,667 €/l** "
+                "against the published **1,668 €/l**. Heating oil carries only 0,02100 €/l of excise, so the result is "
+                "1,2904 → **1,290 €/l** against the published **1,291 €/l**."},
+            {"t": "p", "text":
+                "Petrol therefore lands on the cent, diesel and heating oil one cent low. The difference is no mystery: the "
+                "public average of quotations is not the paid quotation the ministry uses, and the rate is averaged slightly "
+                "differently too. For reading a price that is precise enough; anyone who wants the official figure reads the "
+                "table, not the calculation."},
+            {"t": "figure", "src": "assets/pen-paper/gorivo-en.png",
+             "alt": "The composition of a litre of petrol and diesel for the week from 8 December 2026",
+             "caption": "What a litre is made of: exchange price, excise, two contributions, compulsory stocks, margin and "
+                        "VAT. The amounts come from the calculation above and add up to the published price. Click for full size."},
+            {"t": "h2", "text": "What can move the price without the exchange"},
+            {"t": "p", "text":
+                "The exchange is only one half. The other half is policy, and it moves by decree — which is why the table "
+                "carries validity dates and not just prices:"},
+            {"t": "ul", "items": [
+                "**The CO₂ levy returns on 15 December 2026.** By government decision the full charge of 30,85 € per tonne of "
+                "emissions comes back; from that day the levy is 0,07096 €/l for petrol and 0,08330 €/l for diesel and heating "
+                "oil. This is the one known event that will lift the price more than the exchange will.",
+                "**Excise.** The government adjusts it by decree; the values above have applied since 16 June 2026, and on "
+                "9 November 2026 the EU Council approved cutting petrol excise by up to 13,95 c/l for six months — the floor "
+                "the government cannot go below.",
+                "**The margin.** Until 16 June 2026 the cap was 0,0994 €/l, now 0,115 €/l; any change lands in full, because VAT "
+                "is charged on the margin as well.",
+                "**The biocomponent addition** was removed from the formula on 22 September 2026 — one of the rare cases where "
+                "the price falls without the exchange falling.",
+            ]},
+            {"t": "h2", "text": "Why the motorway is different"},
+            {"t": "p", "text":
+                "The regulated price covers stations outside motorways and expressways. On motorways the dealer sets the price, "
+                "so differences between pumps there are normal and this calculation does not explain them. When comparing two "
+                "prices, first check they are on the same side of that line."},
+        ],
+        "take": [
+            {"t": "h2", "text": "If you remember only three things"},
+            {"t": "ul", "items": [
+                "**The price is computed from the previous week, published on Monday afternoon and valid from Tuesday to "
+                "Monday.** Knowing that tells you when to look and when not to bother.",
+                "**The exchange part is the only market part; everything else is duties and a capped margin.** That is why the "
+                "price can rise while oil falls, and the other way round.",
+                "**Anyone can check the arithmetic on paper** — to the cent for petrol, to within a cent for diesel. If it does "
+                "not match, a duty or the margin usually changed, not the formula.",
+            ]},
+        ],
+        "method": [
+            {"t": "h2", "text": "A note on method"},
+            {"t": "ul", "items": [
+                "The components of the price and the duty amounts are copied from the ministry's fuel prices page; the prices "
+                "and validity windows from the two tables on that same page.",
+                "The quotation averages and the exchange rate are the publicly published averages of the public model "
+                "napovedgoriv.si; the official averages rest on the paid PLATT'S European Marketscan quotations and are not public.",
+                "The calculation uses those two averages and the densities 0,755 kg/l (petrol) and 0,845 kg/l (diesel and "
+                "heating oil). Petrol reproduces the published price exactly; diesel and heating oil land one cent low.",
+                "The compulsory oil-stocks contribution (1,22 c/l) is a separate line here; without it the published price "
+                "cannot be reproduced, with it the petrol one can. The ministry does not name it in its list of components.",
+                "Every number is rounded only at the end, in the price itself; the intermediate amounts are carried to four "
+                "decimals so the cents stay visible.",
+            ]},
+        ],
+        "sources": [
+            {"t": "h2", "text": "Sources"},
+            {"t": "sources", "items": [
+                {"label": "gov.si: Fuel prices — price structure, excise and margins, both tables of maximum prices",
+                 "url": "https://www.gov.si/teme/cene-naftnih-derivatov/"},
+                {"label": "gov.si: the government cut petrol excise (15 June 2026)",
+                 "url": "https://www.gov.si/novice/2026-06-15-vlada-znizala-trosarino-na-bencin/"},
+                {"label": "Decree on the pricing of certain oil derivatives (PISRS, URED7386)",
+                 "url": "https://pisrs.si/pregledPredpisa?id=URED7386"},
+                {"label": "ECB: euro reference rate against the dollar (daily publication)",
+                 "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"},
+                {"label": "napovedgoriv.si: the public model — weekly quotation averages, exchange rate, duty display",
+                 "url": "https://napovedgoriv.si/"},
+                {"label": "EUR-Lex: procedure 2026/317 — approval of the petrol excise cut to 13,95 c/l",
+                 "url": "https://eur-lex.europa.eu/procedure/EN/2026_317"},
+            ]},
+        ],
+        "next": [],
+        "download": [{"t": "download", "label": "Download the article as a PDF", "href": "downloads/gorivo-2026-en.pdf"}],
+    }
+
+
 ARTICLES = [
     {"id": "mediji-2026", "sections": media_sections,
      "title": {"sl": "Kdo ima slovenske medije — in kje stojijo",
@@ -989,13 +1323,29 @@ ARTICLES = [
                "Official Journal reached me, I assumed it was forged. It is not. That is exactly the problem."},
      "pdf": {"sl": "downloads/uredba-2025-1707-sl.pdf", "en": "downloads/regulation-2025-1707-en.pdf"},
      "figures": {"sl": "assets/pen-paper/obm-2025-1707.jpg", "en": "assets/pen-paper/obm-2025-1707.jpg"}},
+    {"id": "gorivo-2026", "sections": fuel_sections,
+     "title": {"sl": "Kako se izračuna cena bencina, dizla in kurilnega olja — recept v šestih korakih",
+               "en": "How the price of petrol, diesel and heating oil is calculated — a recipe in six steps"},
+     "standfirst": {
+         "sl": "Cena na črpalki zunaj avtoceste ni ponudba, ampak izračun: pet borznih kotacij, en tečaj, tri trošarine, "
+               "dva prispevka, omejena marža in 22 odstotkov DDV. Postopek, po katerem jo lahko preveri vsak — z izračunom "
+               "za teden od 8. decembra 2026.",
+         "en": "The price at a filling station outside the motorway is not an offer but a calculation: five exchange "
+               "quotations, one exchange rate, three excises, two contributions, a capped margin and 22 percent VAT. The "
+               "procedure anyone can check — with the worked example for the week from 8 December 2026."},
+     "pdf": {"sl": "downloads/gorivo-2026-sl.pdf", "en": "downloads/gorivo-2026-en.pdf"},
+     "figures": {"sl": "assets/pen-paper/gorivo-sl.png", "en": "assets/pen-paper/gorivo-en.png"},
+     "dateISO": "2026-12-07",
+     "date": {"sl": "7. december 2026", "en": "7 December 2026"}},
 ]
 
 SHELF_NOTE = {
     "sl": "Dva članka o medijih, ki se dopolnjujeta — lastništvo pojasni, kdo lahko pritisne, afere pokažejo, kdo je pritisnil — "
-          "in esej o uredbi, ki mi v avto vgradi izvršitelja. Vse v slovenščini in angleščini ter kot PDF.",
+          "esej o uredbi, ki mi v avto vgradi izvršitelja, in recept, po katerem se izračuna cena goriva. Vse v slovenščini in "
+          "angleščini ter kot PDF.",
     "en": "Two pieces on the media that complete each other — ownership explains who could apply pressure, the affairs show who "
-          "did — plus an essay on the regulation that installs an enforcer in my car. All in Slovene and English, and as PDFs.",
+          "did — an essay on the regulation that installs an enforcer in my car, and the recipe by which the price of fuel is "
+          "calculated. All in Slovene and English, and as PDFs.",
 }
 
 
@@ -1010,8 +1360,8 @@ def compose(spec, lang):
         "title": spec["title"][lang],
         "standfirst": spec["standfirst"][lang],
         "author": "AI",
-        "dateISO": "2026-11-29",
-        "date": {"sl": "29. november 2026", "en": "29 November 2026"}[lang],
+        "dateISO": spec.get("dateISO", "2026-11-29"),
+        "date": spec.get("date", {"sl": "29. november 2026", "en": "29 November 2026"})[lang],
         "blocks": blocks,
     }
 
@@ -1030,8 +1380,8 @@ def main():
             "languages": ["sl", "en"],
             "title": spec["title"],
             "standfirst": spec["standfirst"],
-            "date": {"sl": "29. november 2026", "en": "29 November 2026"},
-            "dateISO": "2026-11-29",
+            "date": spec.get("date", {"sl": "29. november 2026", "en": "29 November 2026"}),
+            "dateISO": spec.get("dateISO", "2026-11-29"),
             "files": {lang: f"data/penPaper/{spec['id']}-{lang}.json" for lang in ("sl", "en")},
             "pdf": spec["pdf"],
             "figures": spec["figures"],

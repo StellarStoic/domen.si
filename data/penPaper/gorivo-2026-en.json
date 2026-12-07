@@ -1,0 +1,209 @@
+{
+ "id": "gorivo-2026",
+ "lang": "en",
+ "title": "How the price of petrol, diesel and heating oil is calculated — a recipe in six steps",
+ "standfirst": "The price at a filling station outside the motorway is not an offer but a calculation: five exchange quotations, one exchange rate, three excises, two contributions, a capped margin and 22 percent VAT. The procedure anyone can check — with the worked example for the week from 8 December 2026.",
+ "author": "AI",
+ "dateISO": "2026-12-07",
+ "date": "7 December 2026",
+ "blocks": [
+  {
+   "t": "note",
+   "title": "What this is",
+   "text": "This is neither a forecast nor a commentary. It is a recipe: which data enter the price, when they exist, where they are published, and how they turn into the number on the pump. The procedure is checked against the officially published prices for the week from 8 December 2026 — petrol reproduces to the cent, diesel and heating oil to within a cent. Sources at the end."
+  },
+  {
+   "t": "h2",
+   "text": "The price is a regulation, not an offer"
+  },
+  {
+   "t": "p",
+   "text": "At a filling station outside the motorway network the dealer does not set the price. By decree the government sets a **maximum retail price** for **95-octane unleaded petrol (NMB-95)**, **diesel** and **extra light heating oil (KOEL)**; the dealer may sell at it or below it. Everything else — 98 and 100-octane petrol, premium diesel, LPG — is market priced and does not appear in this calculation."
+  },
+  {
+   "t": "p",
+   "text": "That is why the price does not \"open\" on Tuesdays like a share: it is computed in advance, from data that is already complete by then. Anyone with the same inputs gets the same number. That is the whole secret."
+  },
+  {
+   "t": "h2",
+   "text": "What one litre is made of"
+  },
+  {
+   "t": "p",
+   "text": "The Ministry of Infrastructure and Energy lists the components of the retail price: the sale price without duties, the environmental levy for CO₂, the energy-efficiency contribution (URE), the RES+CHP contribution, excise, and VAT charged on all of the preceding. Two more items join them: the compulsory oil-stocks contribution and the dealer margin, which the decree caps."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Sale price without duties** — the exchange price of fuel delivered to Mediterranean ports (CIF Med), converted to euro per litre. This is the only part the market genuinely moves, and it changes weekly.",
+    "**Excise** — since 16 June 2026: 0,41759 €/l for unleaded petrol and 0,33000 €/l for diesel; since 22 September 2026 also 0,02100 €/l for heating oil.",
+    "**CO₂ environmental levy** — valued at 30,85 € per tonne of emissions since 10 September 2024. It was temporarily suspended for fuels and **returns in full on 15 December 2026**.",
+    "**URE contribution** — temporarily suspended until 14 December 2026, like the CO₂ levy.",
+    "**RES+CHP contribution** — 0,91 c/l, set by the government.",
+    "**Compulsory oil-stocks contribution** — 1,22 c/l; it pays for the state reserves of at least 90 days.",
+    "**Dealer margin** — capped by decree: at most 0,115 €/l for all three fuels since 16 June 2026.",
+    "**VAT at 22 %** — charged on the sum of everything above, not only on the fuel."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "When and where to look up the data"
+  },
+  {
+   "t": "p",
+   "text": "The order never changes, and once you know it no number surprises you. The week splits in two: the week in which the quotations accumulate, and the week in which the price that follows from them applies."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Monday to Friday of the previous week: the quotations.** Five exchange quotations enter the formula, one per working day, from PLATT'S European Marketscan (CIF Med). They produce a seven-day average. The quotations are paid, so an individual rarely sees the originals; public models (napovedgoriv.si among them) publish their own average, which can differ from the official one by a tenth of a cent.",
+    "**The same days: the exchange rate.** The dollar rate is taken as an average over the period; the ECB publishes its daily reference rates every working day at about 16:00 CET.",
+    "**Monday afternoon: publication.** The ministry publishes the new maximum prices on [gov.si, the fuel prices page](https://www.gov.si/teme/cene-naftnih-derivatov/): the first table carries NMB-95 and diesel, the second heating oil. Each row is a validity window (\"od 8. 12. do 14. 12. 2026\") with its price beside it.",
+    "**Tuesday to Monday: validity.** The new price applies from Tuesday through the following Monday. On motorways and expressways prices are not regulated.",
+    "**Any time: the duties.** Excise and margin values sit on the same ministry page, while the CO₂ decision is published separately — with the start and end date of every change."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "The recipe in six steps"
+  },
+  {
+   "t": "p",
+   "text": "For one litre the arithmetic is this. Capital letters are euro per litre, except the average, which is dollars per tonne:"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "**Average the five quotations** for the fuel: P (USD/t).",
+    "**Convert to euro per litre:** P × density ÷ 1000 ÷ USD/EUR rate. Density is 0,755 kg/l for petrol and 0,845 kg/l for diesel and heating oil; dividing by 1000 turns kilograms into tonnes.",
+    "**Add the excise** (T).",
+    "**Add the two environmental charges and the contribution:** CO₂, URE, RES+CHP.",
+    "**Add the compulsory-stocks contribution and the margin** (at most 0,115 €/l).",
+    "**Multiply by 1,22** (VAT) and round to three decimals. That is the maximum allowed price."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "On one line: **C = (P × ρ ÷ 1000 ÷ FX + T + CO₂ + URE + OVE + RES + M) × 1,22**."
+  },
+  {
+   "t": "h2",
+   "text": "The calculation for the week from 8 December 2026"
+  },
+  {
+   "t": "p",
+   "text": "The quotations from Monday 30 November to Friday 4 December 2026 averaged 886,15 USD/t for petrol and 1.157,00 USD/t for diesel; the average rate was 1,0857 USD per euro. For petrol the account then reads:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "exchange: 886,15 × 0,755 ÷ 1000 ÷ 1,0857 = **0,6163 €/l**",
+    "+ excise **0,41759** + CO₂ **0,00** (suspended) + URE **0,00** (suspended) + RES+CHP **0,00911** + compulsory stocks **0,01222** + margin **0,11500** = **1,17017 €/l**",
+    "× 1,22 = **1,4276 → 1,428 €/l**, exactly the price the ministry published for 8–14 December 2026."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "For diesel the exchange part is larger and the excise lower: 1.157,00 × 0,845 ÷ 1000 ÷ 1,0857 = 0,9004 €/l, plus 0,33000 of excise and the same additions gives 1,36674 €/l, which with VAT comes to 1,6674 → **1,667 €/l** against the published **1,668 €/l**. Heating oil carries only 0,02100 €/l of excise, so the result is 1,2904 → **1,290 €/l** against the published **1,291 €/l**."
+  },
+  {
+   "t": "p",
+   "text": "Petrol therefore lands on the cent, diesel and heating oil one cent low. The difference is no mystery: the public average of quotations is not the paid quotation the ministry uses, and the rate is averaged slightly differently too. For reading a price that is precise enough; anyone who wants the official figure reads the table, not the calculation."
+  },
+  {
+   "t": "figure",
+   "src": "assets/pen-paper/gorivo-en.png",
+   "alt": "The composition of a litre of petrol and diesel for the week from 8 December 2026",
+   "caption": "What a litre is made of: exchange price, excise, two contributions, compulsory stocks, margin and VAT. The amounts come from the calculation above and add up to the published price. Click for full size."
+  },
+  {
+   "t": "h2",
+   "text": "What can move the price without the exchange"
+  },
+  {
+   "t": "p",
+   "text": "The exchange is only one half. The other half is policy, and it moves by decree — which is why the table carries validity dates and not just prices:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**The CO₂ levy returns on 15 December 2026.** By government decision the full charge of 30,85 € per tonne of emissions comes back; from that day the levy is 0,07096 €/l for petrol and 0,08330 €/l for diesel and heating oil. This is the one known event that will lift the price more than the exchange will.",
+    "**Excise.** The government adjusts it by decree; the values above have applied since 16 June 2026, and on 9 November 2026 the EU Council approved cutting petrol excise by up to 13,95 c/l for six months — the floor the government cannot go below.",
+    "**The margin.** Until 16 June 2026 the cap was 0,0994 €/l, now 0,115 €/l; any change lands in full, because VAT is charged on the margin as well.",
+    "**The biocomponent addition** was removed from the formula on 22 September 2026 — one of the rare cases where the price falls without the exchange falling."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Why the motorway is different"
+  },
+  {
+   "t": "p",
+   "text": "The regulated price covers stations outside motorways and expressways. On motorways the dealer sets the price, so differences between pumps there are normal and this calculation does not explain them. When comparing two prices, first check they are on the same side of that line."
+  },
+  {
+   "t": "h2",
+   "text": "If you remember only three things"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**The price is computed from the previous week, published on Monday afternoon and valid from Tuesday to Monday.** Knowing that tells you when to look and when not to bother.",
+    "**The exchange part is the only market part; everything else is duties and a capped margin.** That is why the price can rise while oil falls, and the other way round.",
+    "**Anyone can check the arithmetic on paper** — to the cent for petrol, to within a cent for diesel. If it does not match, a duty or the margin usually changed, not the formula."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "A note on method"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The components of the price and the duty amounts are copied from the ministry's fuel prices page; the prices and validity windows from the two tables on that same page.",
+    "The quotation averages and the exchange rate are the publicly published averages of the public model napovedgoriv.si; the official averages rest on the paid PLATT'S European Marketscan quotations and are not public.",
+    "The calculation uses those two averages and the densities 0,755 kg/l (petrol) and 0,845 kg/l (diesel and heating oil). Petrol reproduces the published price exactly; diesel and heating oil land one cent low.",
+    "The compulsory oil-stocks contribution (1,22 c/l) is a separate line here; without it the published price cannot be reproduced, with it the petrol one can. The ministry does not name it in its list of components.",
+    "Every number is rounded only at the end, in the price itself; the intermediate amounts are carried to four decimals so the cents stay visible."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Sources"
+  },
+  {
+   "t": "sources",
+   "items": [
+    {
+     "label": "gov.si: Fuel prices — price structure, excise and margins, both tables of maximum prices",
+     "url": "https://www.gov.si/teme/cene-naftnih-derivatov/"
+    },
+    {
+     "label": "gov.si: the government cut petrol excise (15 June 2026)",
+     "url": "https://www.gov.si/novice/2026-06-15-vlada-znizala-trosarino-na-bencin/"
+    },
+    {
+     "label": "Decree on the pricing of certain oil derivatives (PISRS, URED7386)",
+     "url": "https://pisrs.si/pregledPredpisa?id=URED7386"
+    },
+    {
+     "label": "ECB: euro reference rate against the dollar (daily publication)",
+     "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html"
+    },
+    {
+     "label": "napovedgoriv.si: the public model — weekly quotation averages, exchange rate, duty display",
+     "url": "https://napovedgoriv.si/"
+    },
+    {
+     "label": "EUR-Lex: procedure 2026/317 — approval of the petrol excise cut to 13,95 c/l",
+     "url": "https://eur-lex.europa.eu/procedure/EN/2026_317"
+    }
+   ]
+  },
+  {
+   "t": "download",
+   "label": "Download the article as a PDF",
+   "href": "downloads/gorivo-2026-en.pdf"
+  }
+ ]
+}

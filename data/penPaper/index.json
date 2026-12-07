@@ -98,10 +98,43 @@
     "en": "assets/pen-paper/obm-2025-1707.jpg"
    },
    "pair": false
+  },
+  {
+   "id": "gorivo-2026",
+   "languages": [
+    "sl",
+    "en"
+   ],
+   "title": {
+    "sl": "Kako se izračuna cena bencina, dizla in kurilnega olja — recept v šestih korakih",
+    "en": "How the price of petrol, diesel and heating oil is calculated — a recipe in six steps"
+   },
+   "standfirst": {
+    "sl": "Cena na črpalki zunaj avtoceste ni ponudba, ampak izračun: pet borznih kotacij, en tečaj, tri trošarine, dva prispevka, omejena marža in 22 odstotkov DDV. Postopek, po katerem jo lahko preveri vsak — z izračunom za teden od 8. decembra 2026.",
+    "en": "The price at a filling station outside the motorway is not an offer but a calculation: five exchange quotations, one exchange rate, three excises, two contributions, a capped margin and 22 percent VAT. The procedure anyone can check — with the worked example for the week from 8 December 2026."
+   },
+   "date": {
+    "sl": "7. december 2026",
+    "en": "7 December 2026"
+   },
+   "dateISO": "2026-12-07",
+   "files": {
+    "sl": "data/penPaper/gorivo-2026-sl.json",
+    "en": "data/penPaper/gorivo-2026-en.json"
+   },
+   "pdf": {
+    "sl": "downloads/gorivo-2026-sl.pdf",
+    "en": "downloads/gorivo-2026-en.pdf"
+   },
+   "figures": {
+    "sl": "assets/pen-paper/gorivo-sl.png",
+    "en": "assets/pen-paper/gorivo-en.png"
+   },
+   "pair": false
   }
  ],
  "note": {
-  "sl": "Dva članka o medijih, ki se dopolnjujeta — lastništvo pojasni, kdo lahko pritisne, afere pokažejo, kdo je pritisnil — in esej o uredbi, ki mi v avto vgradi izvršitelja. Vse v slovenščini in angleščini ter kot PDF.",
-  "en": "Two pieces on the media that complete each other — ownership explains who could apply pressure, the affairs show who did — plus an essay on the regulation that installs an enforcer in my car. All in Slovene and English, and as PDFs."
+  "sl": "Dva članka o medijih, ki se dopolnjujeta — lastništvo pojasni, kdo lahko pritisne, afere pokažejo, kdo je pritisnil — esej o uredbi, ki mi v avto vgradi izvršitelja, in recept, po katerem se izračuna cena goriva. Vse v slovenščini in angleščini ter kot PDF.",
+  "en": "Two pieces on the media that complete each other — ownership explains who could apply pressure, the affairs show who did — an essay on the regulation that installs an enforcer in my car, and the recipe by which the price of fuel is calculated. All in Slovene and English, and as PDFs."
  }
 }
