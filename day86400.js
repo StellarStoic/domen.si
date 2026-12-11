@@ -12,7 +12,6 @@ import {filterItems, highlightSegments, parseTerms, plural} from './day86400Mode
 
 (function initDay86400(global) {
     const DATA_URL = 'data/day86400.json';
-    const CLAMP_CHARS = 420;
 
     let container = null;
     let root = null;
@@ -60,6 +59,7 @@ import {filterItems, highlightSegments, parseTerms, plural} from './day86400Mode
         container.classList.add('has-day86400');
         container.appendChild(root);
 
+        watchResize();
         root.querySelector('.day86400-view__close').addEventListener('click', () => close());
 
         const query = root.querySelector('.day86400-query');
@@ -129,11 +129,29 @@ import {filterItems, highlightSegments, parseTerms, plural} from './day86400Mode
         const text = element('p', 'day86400-item__text');
         paintText(text, item.text || '', terms);
         card.appendChild(text);
+        card.dataset.key = item.url || item.title || String(item.text || '').slice(0, 40);
 
-        const long = (item.text || '').length > CLAMP_CHARS;
-        if (long) {
-            // A search should show the sentence it matched, not a clamped summary of the item.
-            const key = item.url || item.title || String(item.text || '').slice(0, 40);
+        if (item.url) {
+            const link = element('a', 'day86400-item__source', 'vir ↗');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            card.appendChild(link);
+        }
+        return card;
+    }
+
+    // The clamp is a CSS decision: four lines on a desktop, three on a phone. So "does this item need a
+    // way to be opened" is a question about pixels, not about character count. Asking the character count
+    // was wrong in both directions: a 300-character report is cut on a phone and was left with no honest
+    // "celotno besedilo" button at all, and a search that matched its last sentence could not reveal it.
+    // Measuring has to happen after the card is in the document, because a detached node has no layout.
+    function decorateClamped(cards, terms) {
+        for (const card of cards) {
+            const text = card.querySelector('.day86400-item__text');
+            if (!text) continue;
+            if (text.scrollHeight - text.clientHeight <= 2) continue;
+            const key = card.dataset.key || '';
             if (terms.length || state.expanded.has(key)) text.classList.add('is-open');
             const toggle = element('button', 'day86400-more',
                 text.classList.contains('is-open') ? 'manj' : 'celotno besedilo');
@@ -144,17 +162,37 @@ import {filterItems, highlightSegments, parseTerms, plural} from './day86400Mode
                 if (open) state.expanded.add(key);
                 else state.expanded.delete(key);
             });
-            card.appendChild(toggle);
+            const link = card.querySelector('.day86400-item__source');
+            if (link) card.insertBefore(toggle, link);
+            else card.appendChild(toggle);
         }
+    }
 
-        if (item.url) {
-            const link = element('a', 'day86400-item__source', 'vir ↗');
-            link.href = item.url;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            card.appendChild(link);
-        }
-        return card;
+    // A hit deep in a long report is still off-screen even after its card is opened, so the view scrolls
+    // to it once per render. Without this, "the search found it" is true in the data and false on screen.
+    function revealFirstHit() {
+        const hit = root.querySelector('.day86400-hit');
+        if (!hit) return;
+        const box = root.getBoundingClientRect();
+        const rect = hit.getBoundingClientRect();
+        // On a phone the overlay itself can sit below the fold, so "inside the scroll box" is not the
+        // same as "on screen": the header strip is skipped and the page is allowed to move too.
+        const visibleTop = Math.max(box.top, 0) + 56;
+        const visibleBottom = Math.min(box.bottom, window.innerHeight);
+        if (rect.top >= visibleTop && rect.bottom <= visibleBottom) return;
+        hit.scrollIntoView({block: 'center', inline: 'nearest'});
+    }
+
+    let resizeTimer = 0;
+
+    function watchResize() {
+        if (watchResize.bound) return;
+        watchResize.bound = true;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            // a rotation changes how many lines the clamp allows, so the buttons must be re-decided
+            resizeTimer = setTimeout(() => { if (state.open) render(); }, 200);
+        });
     }
 
     function render() {
@@ -228,7 +266,10 @@ import {filterItems, highlightSegments, parseTerms, plural} from './day86400Mode
             list.appendChild(element('p', 'day86400-empty',
                 terms.length ? 'Za to iskanje ni zadetkov.' : 'V tem oknu ni objav.'));
         }
-        for (const item of result.items) list.appendChild(itemNode(item, terms));
+        const cards = result.items.map(item => itemNode(item, terms));
+        for (const card of cards) list.appendChild(card);
+        decorateClamped(cards, terms);
+        if (terms.length) revealFirstHit();
 
         const note = root.querySelector('.day86400-view__note');
         note.replaceChildren();

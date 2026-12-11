@@ -217,7 +217,7 @@
 
 .day86400-item__text.is-open {
     display: block;
-    -webkit-line-clamp: unset;
+    -webkit-line-clamp: none;
     overflow: visible;
 }
 
@@ -298,8 +298,13 @@
         font-size: 0.82rem;
     }
 
-    .day86400-item__text {
+    /* Scoped away from .is-open: a phone must clamp three lines, not an opened item. */
+    .day86400-item__text:not(.is-open) {
         font-size: 0.74rem;
         -webkit-line-clamp: 3;
+    }
+
+    .day86400-item__text.is-open {
+        font-size: 0.74rem;
     }
 }
