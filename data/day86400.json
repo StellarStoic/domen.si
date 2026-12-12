@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-11T16:20:56.268912+00:00",
+ "builtAt": "2026-12-12T06:20:56.516230+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-10T16:20:56.268912+00:00",
-  "to": "2026-12-11T16:20:56.268912+00:00"
+  "from": "2026-12-11T06:20:56.516230+00:00",
+  "to": "2026-12-12T06:20:56.516230+00:00"
  },
  "counts": {
-  "total": 11,
+  "total": 10,
   "cz": 9,
-  "policija": 2
+  "policija": 1
  },
  "bulletin": {
   "day": "11. 12. 2026",
@@ -27,7 +27,6 @@
  "failures": [],
  "categories": [
   "Delovne in rudniške nesreče",
-  "Generalna policijska uprava",
   "Nesreče v cestnem prometu",
   "Pogrešane osebe, živali in stvari",
   "Policija",
@@ -125,18 +124,9 @@
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2496 klicev. Med 598 interventnimi dogodki smo policisti med drugim obravnavali 146 prometnih nesreč, 30 kršitev javnega reda in miru ter 64 kaznivih dejanj. V 138 prometnih nesrečah je nastala premoženjska škoda, v 7 nesrečah so bili udeleženci lažje in v 1 nesreči huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 4 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 14 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 4 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 24 tatvin, 14 vlomov, 5 ponarejanj denarja, 5 groženj, 3 povzročitve telesne poškodbe, 3 poškodovanja tuje stvari, 2 drzni tatvini, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 preprečitvi uradnega dejanja oz. napada na pooblaščeno osebo, 2 kaznivi dejanji nasilja v družini, 1 ponarejanje listin in 1 rop. V zadnjih 24 urah je bilo obravnavanih 38 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 36 na območju PU Novo mesto in 2 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (23), Egipta (4) in Turčije (4).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129782-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1957",
-   "published": "2026-12-11T04:23:28+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Na strokovnem posvetu \"Ko najdeš moč\" svojo osebno zgodbo pogumno delila tudi ena od žrtev nasilja v družini",
-   "text": "Ob zaključku mednarodnih dni boja proti nasilju nad ženskami in nasilju v družini smo danes, 10. decembra 2026, pripravili strokovni posvet z naslovom \"Ko najdeš moč\". Posvet, ki ga je v Ljubljani organizirala Uprava kriminalistične policije na Generalni policijski upravi, je združil predstavnike policije, centrov za socialno delo, tožilstva in sodstva z namenom osvetliti izkušnjo žrtve nasilja, predstaviti vlogo posameznih institucij in spodbuditi razmislek o tem, kako lahko s svojim delovanjem zagotovimo učinkovito, usklajeno in predvsem žrtvi prijazno obravnavo.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129773-na-strokovnem-posvetu-ko-najdes-moc-je-svojo-osebno-zgodbo-pogumno-delila-tudi-ena-od-zrtev-nasilja-v-druzini",
-   "published": "2026-12-10T19:28:47+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2623 klicev. Med 716 interventnimi dogodki smo policisti med drugim obravnavali 153 prometnih nesreč, 56 kršitev javnega reda in miru ter 52 kaznivih dejanj. V 133 prometnih nesrečah je nastala premoženjska škoda, v 17 nesrečah so bili udeleženci lažje, v 3 nesrečah huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 9 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznik. Zaradi kršitve javnega reda in miru smo opravili 49 intervencij na javnem kraju, 7 pa v zasebnih prostorih. 1 kršitelja, ki je kljub opozorilu nadaljeval s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 22 tatvin, 12 vlomov, 5 poškodovanj tuje stvari, 4 grožnje, 3 ponarejanja denarja, 2 povzročitvi telesne poškodbe, 1 drzno tatvino, 1 kaznivo dejanje v zvezi s prepovedanimi drogami, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo, 1 kaznivo dejanje nasilja v družini. V zadnjih 24 urah je bilo obravnavanih 37 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 32 na območju PU Novo mesto, 5 na območju PU Koper. Med njimi smo obravnavali največ državljanov Afganistana (15), Bangladeša (8), Egipta (4).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129800-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1958",
+   "published": "2026-12-12T05:14:34+00:00"
   }
  ]
 }
