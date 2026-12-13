@@ -1,0 +1,155 @@
+/* PSWD SAFE — the breach-check view. Same shell rules as the other board views: it covers the
+   container, owns one scrolling column, and a phone gets one column. */
+
+.pswdsafe-view {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    background: var(--panel, #10131a);
+    color: var(--text, #e8e8ea);
+}
+
+.pswdsafe-view[hidden] { display: none !important; }
+
+.pswdsafe__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.pswdsafe__title { margin: 0; font-size: 15px; letter-spacing: .14em; font-weight: 600; }
+
+.pswdsafe__back {
+    margin-left: auto;
+    order: 2;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.pswdsafe__back:hover { border-color: rgba(255, 255, 255, .34); }
+
+.pswdsafe__body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pswdsafe__lede { margin: 0; max-width: 64ch; font-size: 13px; line-height: 1.55; color: rgba(232, 232, 234, .82); }
+
+.pswdsafe__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.pswdsafe__field { display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; min-width: 0; }
+
+.pswdsafe__label { font-size: 11px; letter-spacing: .12em; color: rgba(232, 232, 234, .6); }
+
+.pswdsafe__field input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .04);
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+}
+
+.pswdsafe__field input:focus { outline: 2px solid rgba(120, 200, 140, .45); outline-offset: 1px; }
+
+.pswdsafe__reveal,
+.pswdsafe__check {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .05);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: .1em;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.pswdsafe__check { border-color: rgba(120, 200, 140, .45); }
+.pswdsafe__check:disabled { opacity: .55; cursor: default; }
+.pswdsafe__reveal:hover, .pswdsafe__check:hover:not(:disabled) { border-color: rgba(255, 255, 255, .38); }
+
+.pswdsafe__status { margin: 0; min-height: 20px; font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+
+.pswdsafe__status[data-level="fresh"] { color: #7fd18b; }
+.pswdsafe__status[data-level="seen"] { color: #e3c46a; }
+.pswdsafe__status[data-level="common"] { color: #e08a7a; }
+.pswdsafe__status[data-level="warn"] { color: #e3c46a; }
+
+.pswdsafe__result { display: flex; flex-direction: column; gap: 10px; }
+
+.pswdsafe__report {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pswdsafe__report[data-level="seen"] { border-color: rgba(227, 196, 106, .4); background: rgba(227, 196, 106, .07); }
+.pswdsafe__report[data-level="common"] { border-color: rgba(224, 138, 122, .45); background: rgba(224, 138, 122, .08); }
+.pswdsafe__report[data-level="fresh"] { border-color: rgba(127, 209, 139, .35); background: rgba(127, 209, 139, .06); }
+
+.pswdsafe__count { margin: 0; font-size: 14px; line-height: 1.5; }
+.pswdsafe__advice { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(232, 232, 234, .8); }
+
+.pswdsafe__facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.pswdsafe__facts dt { color: rgba(232, 232, 234, .6); }
+.pswdsafe__facts dd { margin: 0; }
+
+.pswdsafe__leaves { margin: 0; font-size: 12px; line-height: 1.5; color: rgba(232, 232, 234, .6); }
+
+.pswdsafe__hint { margin: 0; font-size: 12px; color: rgba(232, 232, 234, .55); }
+
+.pswdsafe-panel__lede { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+
+.pswdsafe-panel__heading {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(232, 232, 234, .66);
+}
+
+.pswdsafe-panel__list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
+.pswdsafe-panel__hint { margin: 12px 0 0; font-size: 12px; color: rgba(232, 232, 234, .55); }
+
+@media (max-width: 620px) {
+    .pswdsafe__body { padding: 12px; }
+    .pswdsafe__field { flex: 1 1 100%; }
+    .pswdsafe__reveal, .pswdsafe__check { flex: 1 1 auto; }
+}

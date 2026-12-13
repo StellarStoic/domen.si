@@ -1,0 +1,87 @@
+// PSWD SAFE — has this string ever appeared in a breach?
+//
+// The check is Have I Been Pwned's Pwned Passwords range API (k-anonymity): the string is hashed in
+// this tab, and only the FIRST FIVE characters of the SHA-1 leave the page. The service answers with
+// every suffix under that prefix — around two thousand of them — and the match is decided locally.
+// HIBP keeps the corpus, so nothing here can tell you a password is safe, only that it has not been
+// seen in the breaches HIBP holds.
+
+export const RANGE_BASE = 'https://api.pwnedpasswords.com/range/';
+export const PREFIX_LENGTH = 5;
+
+/** Bytes to upper-case hex, which is the shape the range API speaks. */
+export function toHex(buffer) {
+    return Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+/**
+ * SHA-1 of the text, hex and upper-case.
+ *
+ * SHA-1 is not a security choice here — it is the protocol HIBP publishes — and the digest never
+ * leaves the browser in full: only its five-character prefix is ever requested.
+ */
+export async function sha1Hex(text, subtle = globalThis.crypto?.subtle) {
+    if (!subtle) throw new Error('This browser cannot hash locally, so nothing was sent.');
+    const bytes = new TextEncoder().encode(String(text));
+    return toHex(await subtle.digest('SHA-1', bytes));
+}
+
+/** "5BAA61E4…" → { prefix: "5BAA6", suffix: "1E4C9B93…" }. */
+export function splitHash(hash) {
+    const value = String(hash || '').toUpperCase();
+    if (!/^[0-9A-F]{40}$/.test(value)) throw new Error('That is not a SHA-1 hash.');
+    return { prefix: value.slice(0, PREFIX_LENGTH), suffix: value.slice(PREFIX_LENGTH) };
+}
+
+/**
+ * The range response: one `SUFFIX:COUNT` per line.
+ *
+ * With `Add-Padding` the service also returns entries with a count of zero purely to make responses a
+ * similar size; those are not breaches and must never be reported as one.
+ */
+export function parseRange(body) {
+    const hits = new Map();
+    for (const line of String(body || '').split(/\r?\n/)) {
+        const match = /^([0-9A-F]{35}):(\d+)$/.exec(line.trim().toUpperCase());
+        if (!match) continue;
+        const count = Number(match[2]);
+        if (count > 0) hits.set(match[1], count);
+    }
+    return hits;
+}
+
+/** The local half of the k-anonymity exchange: is our suffix in the answer? */
+export function lookup(hits, suffix) {
+    const wanted = String(suffix || '').toUpperCase();
+    const count = hits instanceof Map ? hits.get(wanted) : undefined;
+    return { found: Number.isFinite(count), count: Number.isFinite(count) ? count : 0 };
+}
+
+export function formatCount(count) {
+    return Number(count || 0).toLocaleString('en-US');
+}
+
+/**
+ * Three answers, and the words matter: "not found" is not "safe".
+ *
+ * `fresh`    — not in the corpus; the honest claim is "not seen in a known breach".
+ * `seen`     — appeared a few times: treat it as burned.
+ * `common`   — thousands of appearances: it is in every cracking list.
+ */
+export function verdict(result) {
+    if (!result || typeof result.found !== 'boolean') return { level: 'unknown', label: 'Not checked yet' };
+    if (!result.found) return { level: 'fresh', label: 'Not found in a known breach' };
+    const count = Number(result.count) || 0;
+    if (count >= 1000) return { level: 'common', label: 'Common — in every cracking list' };
+    return { level: 'seen', label: 'Found in a breach' };
+}
+
+/** What the request actually reveals, in the words the panel shows the reader. */
+export function whatLeaves(prefix) {
+    return `Only the first five characters of the SHA-1 leave this page: ${prefix || '—'}. The service answers with every hash under it, and the comparison happens here.`;
+}
+
+/** The headers the request carries. Padding makes two different lookups look alike on the wire. */
+export function requestHeaders() {
+    return { 'Add-Padding': 'true' };
+}

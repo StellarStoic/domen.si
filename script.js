@@ -131,7 +131,7 @@ function setupBoardPanZoom() {
     const onTouchStart = event => {
         if (!event.touches.length) return;
         // A touch that starts on a view or the panel is not the board's business.
-        if (event.target.closest('.polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view')) return;
+        if (event.target.closest('.polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .pswdsafe-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view')) return;
         if (event.touches.length === 1) {
             touchMode = 'pan';
             start = { point: point(event.touches[0]), x: boardView.x, y: boardView.y };
@@ -189,7 +189,7 @@ function setupBoardPanZoom() {
 
     const onMouseDown = event => {
         if (event.button !== 0) return;
-        if (event.target.closest('.polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view, .podcast-board')) return;
+        if (event.target.closest('.polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .pswdsafe-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view, .podcast-board')) return;
         start = { point: { x: event.clientX, y: event.clientY }, x: boardView.x, y: boardView.y };
         boardView.dragging = false;
         const onMove = moveEvent => {
@@ -293,7 +293,7 @@ function setupBoardPanZoom() {
     container.addEventListener('wheel', onWheel, { passive: false });
     // a double click on empty board space is the quick way back out
     container.addEventListener('dblclick', event => {
-        if (event.target.closest('.cube, .back-button, .polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view, .day86400-view')) return;
+        if (event.target.closest('.cube, .back-button, .polistat-view, .feed-view, .day86400-view, .pod-inspector-view, .xdeleter-view, .keytool-view, .keymaker-view, .open-eyes-view, .knjige-view, .nips-view, .verify-view, .lncheck-view, .stringmatch-view, .pswdsafe-view, .radio-view, .keyminer-view, .pen-paper-view, .statusaudit-view, .day86400-view')) return;
         resetBoardView();
     });
     window.addEventListener('resize', applyBoardView);
@@ -725,6 +725,8 @@ function renderBrain() {
     window.lnCheckView?.close?.();
     // STRING-M: compares a returned string with the one that was sent.
     window.stringMatchView?.close?.();
+    // PSWD SAFE: the breach check, which wipes its field on close.
+    window.pswdSafeView?.close?.();
     // RADIO EXPLORER: reads and curates radio-browser.info.
     window.radioView?.close?.();
     // KEY MINER: a vanity Nostr key searched for in this tab.
@@ -1160,6 +1162,7 @@ function createCube(interest, index, isSubCube = false, parentPosition = null, d
             || interest.stats === 'keyMiner'
             || interest.stats === 'penPaper'
             || interest.stats === 'stringMatch'
+            || interest.stats === 'pswdSafe'
             || interest.stats === 'nostrStatus';
 
         if (opensBoardView || getVisibleInterests(interest.subInterests).length > 0) {
@@ -1478,12 +1481,18 @@ function handleCubeClick(interest, position, depth) {
         return;
     }
 
-    // LN CHECK: read an invoice, an lnurl or a Lightning address.
+    // PSWD SAFE: does this string appear in a known breach?
+    if (interest.stats === 'pswdSafe') {
+        window.pswdSafeView?.open?.(interest);
+        return;
+    }
+
     if (interest.stats === 'stringMatch') {
         window.stringMatchView?.open?.(interest);
         return;
     }
 
+    // LN CHECK: read an invoice, an lnurl or a Lightning address.
     if (interest.stats === 'lnCheck') {
         window.lnCheckView?.open?.(interest);
         return;
@@ -1633,6 +1642,7 @@ function leaveNewestOverlays() {
         ['verifyDownloadView', '#brain-container .verify-view'],
         ['lnCheckView', '#brain-container .lncheck-view'],
         ['stringMatchView', '#brain-container .stringmatch-view'],
+        ['pswdSafeView', '#brain-container .pswdsafe-view'],
         ['radioView', '#brain-container .radio-view'],
         ['keyMinerView', '#brain-container .keyminer-view'],
         ['keymakerView', '#brain-container .keymaker-view'],

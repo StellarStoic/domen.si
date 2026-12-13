@@ -236,6 +236,13 @@
                     "description": "Did the string come back the same? Compare what you sent with what a model returned: the first difference, invisible characters, code points, bytes and how close they really are.",
                     "stats": "stringMatch",
                     "visible": true
+                },
+                {
+                    "id": "pswd-safe",
+                    "name": "PSWD SAFE",
+                    "description": "Has this string appeared in a breach? It is hashed in your tab and only five characters of the hash are sent to Have I Been Pwned.",
+                    "stats": "pswdSafe",
+                    "visible": true
                 }
             ]
         }
