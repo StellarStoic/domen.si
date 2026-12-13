@@ -4,19 +4,22 @@
 // a URL. The digest happens in the tab with WebCrypto; only the five-character prefix is sent.
 
 import {
-    RANGE_BASE, failureAdvice, formatCount, lookup, parseRange, rangeUrl, requestHeaders, sha1Hex, splitHash,
-    verdict, whatLeaves,
-} from './pswdSafeModel.mjs?v=2';
+    RANGE_BASE, attributionNote, describeHash, failureAdvice, formatCount, lookup, normaliseHash, parseRange,
+    rangeUrl, requestHeaders, sha1Hex, splitHash, verdict, whatLeaves,
+} from './pswdSafeModel.mjs?v=3';
 
 (function initPswdSafe(global) {
     const container = () => document.getElementById('brain-container');
-    const state = { open: false, busy: false, revealed: false };
+    const state = { open: false, busy: false, revealed: false, hashMode: false };
     let root = null;
     let field = null;
     let statusLine = null;
     let resultBox = null;
     let checkButton = null;
     let revealButton = null;
+    let hashModeButton = null;
+    let noteLine = null;
+    let fieldLabel = null;
 
     const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -46,6 +49,16 @@ import {
                 </div>
                 <p class="pswdsafe__status" id="pswdsafe-status" role="status"></p>
                 <div class="pswdsafe__result" id="pswdsafe-result"></div>
+                <details class="pswdsafe__deeper">
+                    <summary>DIG DEEPER — see the whole hash, or check one you already have</summary>
+                    <div class="pswdsafe__deeper-body">
+                        <p>The hash below is computed in this tab and never sent whole. Turn on hash mode to
+                            paste a forty-character SHA-1 instead of a string: it is checked the same way, by
+                            sending five of its characters.</p>
+                        <button type="button" class="pswdsafe__hashmode" aria-pressed="false">CHECK A HASH INSTEAD</button>
+                        <p class="pswdsafe__note" id="pswdsafe-note"></p>
+                    </div>
+                </details>
                 <p class="pswdsafe__hint">The string is wiped when you leave this view. Nothing is stored, and
                     nothing is logged.</p>
             </div>`;
@@ -106,6 +119,10 @@ import {
         if (statusLine) { statusLine.textContent = ''; delete statusLine.dataset.level; }
         state.revealed = false;
         if (revealButton) { revealButton.textContent = 'SHOW'; revealButton.setAttribute('aria-pressed', 'false'); }
+        if (hashModeButton) { hashModeButton.textContent = 'CHECK A HASH INSTEAD'; hashModeButton.setAttribute('aria-pressed', 'false'); }
+        if (fieldLabel) fieldLabel.textContent = 'PASSWORD OR STRING';
+        if (field) field.placeholder = 'Never leaves this page';
+        state.hashMode = false;
     }
 
     async function check() {
@@ -116,7 +133,17 @@ import {
         checkButton.disabled = true;
         setStatus('Hashing in this tab…');
         try {
-            const hash = await sha1Hex(value);
+            let hash;
+            if (state.hashMode) {
+                hash = normaliseHash(value);
+                if (!hash) {
+                    setStatus('That is not a forty-character SHA-1 hash.', 'warn');
+                    resultBox.innerHTML = '';
+                    return;
+                }
+            } else {
+                hash = await sha1Hex(value);
+            }
             const { prefix, suffix } = splitHash(hash);
             setStatus(`Asking the range API about ${prefix}…`);
             let response;
@@ -152,6 +179,7 @@ import {
                         <dt>sent</dt><dd><code>${escape(prefix)}</code> — five characters, nothing else</dd>
                         <dt>answered</dt><dd>${hits.size} hashes under that prefix (${Math.round(body.length / 1024)} kB)</dd>
                         <dt>compared</dt><dd>in this tab</dd>
+                        <dt>full hash</dt><dd><code class="pswdsafe__hash">${escape(hash)}</code></dd>
                     </dl>
                     <p class="pswdsafe__leaves">${escape(whatLeaves(prefix))}</p>
                 </div>`;
@@ -193,6 +221,22 @@ import {
             resultBox = root.querySelector('#pswdsafe-result');
             checkButton = root.querySelector('.pswdsafe__check');
             revealButton = root.querySelector('.pswdsafe__reveal');
+            hashModeButton = root.querySelector('.pswdsafe__hashmode');
+            noteLine = root.querySelector('#pswdsafe-note');
+            fieldLabel = root.querySelector('.pswdsafe__label');
+            noteLine.textContent = attributionNote();
+            hashModeButton.addEventListener('click', () => {
+                state.hashMode = !state.hashMode;
+                hashModeButton.setAttribute('aria-pressed', String(state.hashMode));
+                hashModeButton.textContent = state.hashMode ? 'CHECK A STRING INSTEAD' : 'CHECK A HASH INSTEAD';
+                fieldLabel.textContent = state.hashMode ? 'FORTY-CHARACTER SHA-1' : 'PASSWORD OR STRING';
+                field.placeholder = state.hashMode ? 'Paste the hash' : 'Never leaves this page';
+                field.value = '';
+                field.type = state.hashMode ? 'text' : 'password';
+                resultBox.innerHTML = '';
+                setStatus('');
+                field.focus();
+            });
             root.querySelector('.pswdsafe__back').addEventListener('click', () => (global.goBack ? global.goBack() : close()));
             checkButton.addEventListener('click', check);
             field.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); check(); } });

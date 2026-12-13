@@ -140,6 +140,36 @@
 
 .pswdsafe__hint { margin: 0; font-size: 12px; color: rgba(232, 232, 234, .55); }
 
+.pswdsafe__hash { word-break: break-all; user-select: all; }
+
+.pswdsafe__deeper {
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.pswdsafe__deeper summary { cursor: pointer; letter-spacing: .06em; font-size: 12px; color: rgba(232, 232, 234, .74); }
+.pswdsafe__deeper-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.pswdsafe__deeper-body p { margin: 0; line-height: 1.5; }
+
+.pswdsafe__hashmode {
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(120, 200, 140, .45);
+    background: rgba(255, 255, 255, .04);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.pswdsafe__hashmode[aria-pressed="true"] { background: rgba(120, 200, 140, .16); border-color: rgba(120, 200, 140, .7); }
+
+.pswdsafe__note { font-size: 12px; line-height: 1.6; color: rgba(232, 232, 234, .62); }
+
 .pswdsafe-panel__lede { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
 
 .pswdsafe-panel__heading {

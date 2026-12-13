@@ -86,6 +86,36 @@ export function requestHeaders() {
     return { 'Add-Padding': 'true' };
 }
 
+/**
+ * Accept a hash the reader already has instead of a string.
+ *
+ * There is no endpoint that takes a whole hash: `/pwnedpassword/<40 hex>` answers 400 ("the hash prefix was
+ * not in a valid format"), which leaves the range API as the only way in — so a full hash is checked the
+ * same way a string is, by sending five of its characters and comparing the rest here.
+ */
+export function normaliseHash(value) {
+    const trimmed = String(value || '').trim().toUpperCase();
+    return /^[0-9A-F]{40}$/.test(trimmed) ? trimmed : null;
+}
+
+/** The three facts about a hash that the reader is entitled to see. */
+export function describeHash(hash) {
+    const upper = normaliseHash(hash);
+    if (!upper) throw new Error('A SHA-1 hash is forty hex characters.');
+    return { hash: upper, prefix: upper.slice(0, PREFIX_LENGTH), suffix: upper.slice(PREFIX_LENGTH) };
+}
+
+/**
+ * Why a count is all this can ever report.
+ *
+ * Attribution for a password does not exist in the free dataset: the range response is `suffix:count` and
+ * nothing else. Per-breach naming exists for email addresses through the breached-account API, which needs a
+ * paid key — a key cannot sit in a page that anyone can read.
+ */
+export function attributionNote() {
+    return 'Have I Been Pwned reports how many times a password appears in its corpus, never which breach it came from — the range response carries a count and nothing else, and the dataset holds no per-breach attribution for passwords at all. Naming the breach exists only for email addresses, through the breach API, which needs a paid key that cannot live in a public page. Any tool that names a breach for a password is either guessing or using a paid private dataset.';
+}
+
 /** The exact address the page asks for, so a reader can open it themselves when something blocks it. */
 export function rangeUrl(prefix) {
     const value = String(prefix || '').toUpperCase();

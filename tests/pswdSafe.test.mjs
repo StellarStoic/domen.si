@@ -5,8 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-    PREFIX_LENGTH, failureAdvice, formatCount, lookup, parseRange, rangeUrl, sha1Hex, splitHash, verdict,
-    whatLeaves,
+    PREFIX_LENGTH, attributionNote, describeHash, failureAdvice, formatCount, lookup, normaliseHash, parseRange,
+    rangeUrl, sha1Hex, splitHash, verdict, whatLeaves,
 } from '../pswdSafeModel.mjs';
 
 // A real response fragment from api.pwnedpasswords.com/range/5BAA6, captured with the tool built.
@@ -96,4 +96,31 @@ test('a failed lookup is never dressed up as a result', () => {
     assert.match(offline, /nothing was concluded/i);
     assert.doesNotMatch(offline, /content blocker/i);
     assert.notEqual(blocked, offline);
+});
+
+test('a hash the reader already has is accepted as-is, and anything else is refused', async () => {
+    const known = await sha1Hex('password');
+    assert.equal(normaliseHash(known.toLowerCase()), known);
+    assert.equal(normaliseHash('  ' + known + '  '), known);
+    for (const bad of ['', known.slice(0, 39), known + 'A', 'Z'.repeat(40), 'not a hash', null]) {
+        assert.equal(normaliseHash(bad), null);
+    }
+});
+
+test('the dig-deeper view splits a hash the same way the lookup does', async () => {
+    const known = await sha1Hex('password');
+    const details = describeHash(known);
+    assert.equal(details.hash, known);
+    assert.equal(details.prefix, '5BAA6');
+    assert.equal(details.suffix, '1E4C9B93F3F0682250B6CF8331B7EE68FD8');
+    assert.equal(details.prefix.length + details.suffix.length, 40);
+    assert.throws(() => describeHash('nope'), /forty hex characters/);
+});
+
+test('the count is never mistaken for the breach it came from', () => {
+    const note = attributionNote();
+    assert.match(note, /never which breach/i);
+    assert.match(note, /email addresses/i);
+    assert.match(note, /paid key/i);
+    assert.doesNotMatch(note, /LinkedIn|Adobe|Collection #1/);   // no invented attribution
 });
