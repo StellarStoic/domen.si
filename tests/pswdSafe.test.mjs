@@ -132,3 +132,17 @@ test('the blocker named, and the one place breach names exist', async () => {
     assert.match(view, /rel="noopener noreferrer"/, 'an outbound link must not hand over the opener');
     assert.match(failureAdvice({ online: true }), /NoScript/);
 });
+
+test('the hash can be taken away, and the mode toggle leaves the typed value alone', async () => {
+    const { readFileSync } = await import('node:fs');
+    const view = readFileSync(new URL('../pswdSafe.js', import.meta.url), 'utf8');
+    // the report offers a copy and a put-in-field, both carrying the hash itself
+    assert.match(view, /class="pswdsafe__copy" data-hash=/);
+    assert.match(view, /class="pswdsafe__usehash" data-hash=/);
+    assert.match(view, /field\.setSelectionRange\(0, field\.value\.length\)/);
+    // and switching mode must not wipe what the reader typed: the handler may not assign an empty value
+    const start = view.indexOf("hashModeButton.addEventListener('click'");
+    const handler = view.slice(start, view.indexOf('});', start));
+    assert.ok(start > 0, 'the mode toggle handler was not found');
+    assert.doesNotMatch(handler, /field\.value\s*=\s*(''|""|"")/, 'the toggle must not clear the input');
+});

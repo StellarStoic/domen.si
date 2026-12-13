@@ -183,7 +183,13 @@ import {
                         <dt>sent</dt><dd><code>${escape(prefix)}</code> — five characters, nothing else</dd>
                         <dt>answered</dt><dd>${hits.size} hashes under that prefix (${Math.round(body.length / 1024)} kB)</dd>
                         <dt>compared</dt><dd>in this tab</dd>
-                        <dt>full hash</dt><dd><code class="pswdsafe__hash">${escape(hash)}</code></dd>
+                        <dt>full hash</dt><dd>
+                            <code class="pswdsafe__hash" data-hash="${escape(hash)}">${escape(hash)}</code>
+                            <span class="pswdsafe__hashactions">
+                                <button type="button" class="pswdsafe__copy" data-hash="${escape(hash)}">COPY</button>
+                                <button type="button" class="pswdsafe__usehash" data-hash="${escape(hash)}">PUT IN FIELD</button>
+                            </span>
+                        </dd>
                     </dl>
                     <p class="pswdsafe__leaves">${escape(whatLeaves(prefix))}</p>
                 </div>`;
@@ -225,6 +231,37 @@ import {
             resultBox = root.querySelector('#pswdsafe-result');
             checkButton = root.querySelector('.pswdsafe__check');
             revealButton = root.querySelector('.pswdsafe__reveal');
+            resultBox.addEventListener('click', async event => {
+                const copy = event.target.closest('.pswdsafe__copy');
+                const use = event.target.closest('.pswdsafe__usehash');
+                if (copy) {
+                    const value = copy.dataset.hash || '';
+                    try {
+                        await navigator.clipboard.writeText(value);
+                        copy.textContent = 'COPIED';
+                    } catch {
+                        // no clipboard permission: select the hash on screen so it can still be taken
+                        const node = resultBox.querySelector('.pswdsafe__hash');
+                        if (node) {
+                            const range = document.createRange();
+                            range.selectNodeContents(node);
+                            const selection = global.getSelection();
+                            selection.removeAllRanges();
+                            selection.addRange(range);
+                        }
+                        copy.textContent = 'SELECTED — COPY IT';
+                    }
+                    setTimeout(() => { copy.textContent = 'COPY'; }, 2400);
+                    return;
+                }
+                if (use) {
+                    if (!state.hashMode) hashModeButton.click();      // read the value as a hash from now on
+                    field.value = use.dataset.hash || '';
+                    field.type = 'text';
+                    field.focus();
+                    field.setSelectionRange(0, field.value.length);   // ready to copy or replace
+                }
+            });
             hashModeButton = root.querySelector('.pswdsafe__hashmode');
             noteLine = root.querySelector('#pswdsafe-note');
             fieldLabel = root.querySelector('.pswdsafe__label');
@@ -235,11 +272,10 @@ import {
                 hashModeButton.textContent = state.hashMode ? 'CHECK A STRING INSTEAD' : 'CHECK A HASH INSTEAD';
                 fieldLabel.textContent = state.hashMode ? 'FORTY-CHARACTER SHA-1' : 'PASSWORD OR STRING';
                 field.placeholder = state.hashMode ? 'Paste the hash' : 'Never leaves this page';
-                field.value = '';
                 field.type = state.hashMode ? 'text' : 'password';
-                resultBox.innerHTML = '';
-                setStatus('');
+                // the mode changes how the value is read, so the value stays exactly as typed
                 field.focus();
+                field.setSelectionRange(field.value.length, field.value.length);
             });
             root.querySelector('.pswdsafe__back').addEventListener('click', () => (global.goBack ? global.goBack() : close()));
             checkButton.addEventListener('click', check);
