@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-12T16:20:56.318709+00:00",
+ "builtAt": "2026-12-13T06:20:56.037343+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-11T16:20:56.318709+00:00",
-  "to": "2026-12-12T16:20:56.318709+00:00"
+  "from": "2026-12-12T06:20:56.037343+00:00",
+  "to": "2026-12-13T06:20:56.037343+00:00"
  },
  "counts": {
-  "total": 13,
+  "total": 14,
   "cz": 12,
-  "policija": 1
+  "policija": 2
  },
  "bulletin": {
   "day": "12. 12. 2026",
@@ -154,9 +154,18 @@
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2623 klicev. Med 716 interventnimi dogodki smo policisti med drugim obravnavali 153 prometnih nesreč, 56 kršitev javnega reda in miru ter 52 kaznivih dejanj. V 133 prometnih nesrečah je nastala premoženjska škoda, v 17 nesrečah so bili udeleženci lažje, v 3 nesrečah huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 9 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznik. Zaradi kršitve javnega reda in miru smo opravili 49 intervencij na javnem kraju, 7 pa v zasebnih prostorih. 1 kršitelja, ki je kljub opozorilu nadaljeval s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 22 tatvin, 12 vlomov, 5 poškodovanj tuje stvari, 4 grožnje, 3 ponarejanja denarja, 2 povzročitvi telesne poškodbe, 1 drzno tatvino, 1 kaznivo dejanje v zvezi s prepovedanimi drogami, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo, 1 kaznivo dejanje nasilja v družini. V zadnjih 24 urah je bilo obravnavanih 37 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 32 na območju PU Novo mesto, 5 na območju PU Koper. Med njimi smo obravnavali največ državljanov Afganistana (15), Bangladeša (8), Egipta (4).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129800-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1958",
-   "published": "2026-12-12T05:14:34+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1992 klicev. Med 585 interventnimi dogodki smo policisti med drugim obravnavali 100 prometnih nesreč, 74 kršitev javnega reda in miru ter 54 kaznivih dejanj. V 97 prometnih nesrečah je nastala premoženjska škoda, v 3 nesrečah so bili udeleženci lažje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 3 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznike. Zaradi kršitve javnega reda in miru smo opravili 48 intervencij na javnem kraju, 26 pa v zasebnih prostorih. 5 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 23 tatvin, 10 vlomov, 5 povzročitev telesne poškodbe, 4 poškodovanja tuje stvari, 3 rope, 2 drzni tatvini, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 kaznivi dejanji nasilja v družini, 1 ponarejanje listin, 1 grožnjo. V zadnjih 24 urah je bilo obravnavanih 39 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 35 na območju PU Novo mesto, 4 na območju PU Koper. Med njimi smo obravnavali največ državljanov Palestine (12), Egipta (5), Pakistana (5).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129806-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1959",
+   "published": "2026-12-13T04:34:55+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V Kopru ukraden Range Rover Evoque",
+   "text": "V Kopru je bil danes ukraden osebni avto znamke Land Rover, Range Rover Evoque, črne barve, letnik 2018, reg. št. KP TS-237.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129803-v-kopru-ukraden-range-rover-evoque",
+   "published": "2026-12-12T22:56:01+00:00"
   }
  ]
 }
