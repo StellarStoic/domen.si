@@ -1,0 +1,247 @@
+/* STRING-M — the comparison view. Same shell rules as the other board views: it covers the container,
+   it owns one scrolling column, and a phone gets one column rather than an implicit second one. */
+
+.stringmatch-view {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    background: var(--panel, #10131a);
+    color: var(--text, #e8e8ea);
+}
+
+.stringmatch-view[hidden] { display: none !important; }
+
+.stringmatch__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.stringmatch__title {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: .14em;
+    font-weight: 600;
+}
+
+.stringmatch__back {
+    margin-left: auto;
+    order: 2;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.stringmatch__back:hover { border-color: rgba(255, 255, 255, .34); }
+
+.stringmatch__body {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stringmatch__lede {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(232, 232, 234, .82);
+}
+
+.stringmatch__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.stringmatch__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+.stringmatch__label {
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: rgba(232, 232, 234, .6);
+}
+
+.stringmatch__field textarea {
+    width: 100%;
+    min-width: 0;
+    resize: vertical;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .04);
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.stringmatch__field textarea:focus { outline: 2px solid rgba(120, 200, 140, .45); outline-offset: 1px; }
+
+.stringmatch__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 10px;
+}
+
+.stringmatch__options legend {
+    padding: 0 6px;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: rgba(232, 232, 234, .6);
+}
+
+.stringmatch__option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.stringmatch__unicode {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 4px 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+}
+
+.stringmatch__status {
+    margin: 0;
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1em;
+}
+
+.stringmatch__status[data-verdict="identical"] { color: #7fd18b; }
+.stringmatch__status[data-verdict="normalised"] { color: #e3c46a; }
+.stringmatch__status[data-verdict="different"] { color: #e08a7a; }
+
+.stringmatch__result { display: flex; flex-direction: column; gap: 12px; }
+
+.stringmatch__idle,
+.stringmatch__note,
+.stringmatch__similarity {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(232, 232, 234, .72);
+}
+
+.stringmatch__similarity span { color: rgba(232, 232, 234, .5); }
+
+.stringmatch__verdict { margin: 0; font-size: 13px; line-height: 1.5; }
+
+.stringmatch__diff {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(224, 138, 122, .35);
+    background: rgba(224, 138, 122, .08);
+}
+
+.stringmatch__diff h4,
+.stringmatch__invisible h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(232, 232, 234, .7);
+}
+
+.stringmatch__diff dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 13px;
+}
+
+.stringmatch__diff dt { color: rgba(232, 232, 234, .6); }
+.stringmatch__diff dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.stringmatch__lengths {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.stringmatch__lengths th,
+.stringmatch__lengths td {
+    padding: 6px 8px;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.stringmatch__lengths thead th,
+.stringmatch__lengths tbody th {
+    text-align: left;
+    font-weight: 500;
+    color: rgba(232, 232, 234, .66);
+}
+
+.stringmatch__lengths td { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.stringmatch__invisible ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stringmatch__side {
+    display: inline-block;
+    min-width: 62px;
+    color: rgba(232, 232, 234, .55);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.stringmatch__invisible code { font-size: 12px; }
+
+.stringmatch-panel__lede { margin: 0 0 10px; font-size: 13px; line-height: 1.5; }
+
+.stringmatch-panel__heading {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(232, 232, 234, .66);
+}
+
+.stringmatch-panel__list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
+.stringmatch-panel__hint { margin: 12px 0 0; font-size: 12px; color: rgba(232, 232, 234, .55); }
+
+/* A phone gets one column for the fields: two side-by-side textareas would be 140 px each. */
+@media (max-width: 620px) {
+    .stringmatch__fields { grid-template-columns: minmax(0, 1fr); }
+    .stringmatch__body { padding: 12px; }
+}

@@ -223,6 +223,21 @@
                     "url": "https://github.com/StellarStoic/hermes-tray"
                 }
             ]
+        },
+        {
+            "id": "builds-tiny-tools",
+            "name": "TINY TOOLS",
+            "description": "Small things that do one job: no accounts, no servers, nothing to install.",
+            "visible": true,
+            "subInterests": [
+                {
+                    "id": "string-m",
+                    "name": "STRING-M",
+                    "description": "Did the string come back the same? Compare what you sent with what a model returned: the first difference, invisible characters, code points, bytes and how close they really are.",
+                    "stats": "stringMatch",
+                    "visible": true
+                }
+            ]
         }
     ]
 }
