@@ -78,7 +78,7 @@ export function verdict(result) {
 
 /** What the request actually reveals, in the words the panel shows the reader. */
 export function whatLeaves(prefix) {
-    return `Only the first five characters of the SHA-1 leave this page: ${prefix || '—'}. The service answers with every hash under it, and the comparison happens here.`;
+    return `Sent: ${prefix || '—'}`;
 }
 
 /** The headers the request carries. Padding makes two different lookups look alike on the wire. */
@@ -113,7 +113,7 @@ export function describeHash(hash) {
  * paid key — a key cannot sit in a page that anyone can read.
  */
 export function attributionNote() {
-    return 'Have I Been Pwned reports how many times a password appears in its corpus, never which breach it came from — the range response carries a count and nothing else, and the dataset holds no per-breach attribution for passwords at all. Naming the breach exists only for email addresses, through the breach API, which needs a paid key that cannot live in a public page. Any tool that names a breach for a password is either guessing or using a paid private dataset.';
+    return 'The API reports a count, never the breach it came from.';
 }
 
 /** The exact address the page asks for, so a reader can open it themselves when something blocks it. */
@@ -132,8 +132,23 @@ export function rangeUrl(prefix) {
  * fixed by allowing the site, the other by reconnecting.
  */
 export function failureAdvice({ online = true } = {}) {
-    if (!online) {
-        return 'You appear to be offline, so nothing was looked up and nothing was concluded. The hash was never sent.';
-    }
-    return 'The request was blocked before it left the browser — that is a content blocker (uBlock Origin, NoScript, Brave Shields, AdGuard, Firefox strict protection), not this page. Nothing was looked up and nothing was concluded. This page makes exactly one request and carries no tracker; allow api.pwnedpasswords.com for this site, or check the prefix by hand below.';
+    if (!online) return 'Offline — nothing was checked.';
+    return 'Blocked by a content blocker (NoScript, uBlock) — nothing was checked.';
+}
+
+/**
+ * Was this a hash to begin with?
+ *
+ * Automatic, because the tool's second job is making hashes: type a string and you get one, paste one
+ * and it is checked as-is. No mode to switch.
+ */
+export function isHash(value) {
+    return normaliseHash(value) !== null;
+}
+
+/** The hash behind any input: a pasted hash stays as it is, a string is hashed here. */
+export async function hashFor(input, subtle = globalThis.crypto?.subtle) {
+    const pasted = normaliseHash(input);
+    if (pasted) return { hash: pasted, fromHash: true };
+    return { hash: await sha1Hex(String(input ?? ''), subtle), fromHash: false };
 }

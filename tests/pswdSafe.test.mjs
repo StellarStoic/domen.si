@@ -3,11 +3,14 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import {
-    PREFIX_LENGTH, attributionNote, describeHash, failureAdvice, formatCount, lookup, normaliseHash, parseRange,
-    rangeUrl, sha1Hex, splitHash, verdict, whatLeaves,
+    PREFIX_LENGTH, attributionNote, describeHash, failureAdvice, formatCount, hashFor, isHash, lookup,
+    normaliseHash, parseRange, rangeUrl, sha1Hex, splitHash, verdict, whatLeaves,
 } from '../pswdSafeModel.mjs';
+
+const view = readFileSync(new URL('../pswdSafe.js', import.meta.url), 'utf8');
 
 // A real response fragment from api.pwnedpasswords.com/range/5BAA6, captured with the tool built.
 const RANGE = [
@@ -75,8 +78,7 @@ test('"not found" is never reported as safe', () => {
 test('counts are formatted for reading and the prefix is named honestly', () => {
     assert.equal(formatCount(52373976), '52,373,976');
     assert.equal(formatCount(0), '0');
-    assert.match(whatLeaves('5BAA6'), /5BAA6/);
-    assert.match(whatLeaves('5BAA6'), /first five characters/);
+    assert.equal(whatLeaves('5BAA6'), 'Sent: 5BAA6', 'one short label, no paragraph');
 });
 
 test('the range address can be reopened by the reader', () => {
@@ -88,14 +90,15 @@ test('the range address can be reopened by the reader', () => {
 
 test('a failed lookup is never dressed up as a result', () => {
     const blocked = failureAdvice({ online: true });
-    assert.match(blocked, /nothing was concluded/i);
-    assert.match(blocked, /content blocker/i);
+    assert.match(blocked, /nothing was checked/i);
+    assert.match(blocked, /NoScript/);
     assert.doesNotMatch(blocked, /\bsafe\b|\bsecure\b|\bstrong\b/i);
     const offline = failureAdvice({ online: false });
     assert.match(offline, /offline/i);
-    assert.match(offline, /nothing was concluded/i);
-    assert.doesNotMatch(offline, /content blocker/i);
+    assert.match(offline, /nothing was checked/i);
+    assert.doesNotMatch(offline, /NoScript/);
     assert.notEqual(blocked, offline);
+    assert.ok(blocked.length < 90 && offline.length < 60, 'a refusal is a line, not an essay');
 });
 
 test('a hash the reader already has is accepted as-is, and anything else is refused', async () => {
@@ -105,6 +108,17 @@ test('a hash the reader already has is accepted as-is, and anything else is refu
     for (const bad of ['', known.slice(0, 39), known + 'A', 'Z'.repeat(40), 'not a hash', null]) {
         assert.equal(normaliseHash(bad), null);
     }
+});
+
+test('one field does both jobs: a string is hashed, a pasted hash is used as it is', async () => {
+    const known = await sha1Hex('password');
+    const typed = await hashFor('password');
+    assert.deepEqual(typed, { hash: known, fromHash: false });
+    const pasted = await hashFor(known.toLowerCase());
+    assert.deepEqual(pasted, { hash: known, fromHash: true });
+    assert.equal(isHash(known), true);
+    assert.equal(isHash('password'), false);
+    assert.equal(isHash('5BAA6'), false);
 });
 
 test('the dig-deeper view splits a hash the same way the lookup does', async () => {
@@ -119,30 +133,24 @@ test('the dig-deeper view splits a hash the same way the lookup does', async () 
 
 test('the count is never mistaken for the breach it came from', () => {
     const note = attributionNote();
-    assert.match(note, /never which breach/i);
-    assert.match(note, /email addresses/i);
-    assert.match(note, /paid key/i);
+    assert.match(note, /never the breach/i);
+    assert.ok(note.length < 70, 'one line, not a lecture');
     assert.doesNotMatch(note, /LinkedIn|Adobe|Collection #1/);   // no invented attribution
 });
 
-test('the blocker named, and the one place breach names exist', async () => {
-    const { readFileSync } = await import('node:fs');
-    const view = readFileSync(new URL('../pswdSafe.js', import.meta.url), 'utf8');
-    assert.match(view, /https:\/\/haveibeenpwned\.com\//, 'the view must link the site where account breaches are named');
+test('the hash is on show under DIG DEEPER, with the two ways to take it', () => {
+    assert.match(view, /pswdsafe__deeper/, 'the disclosure exists');
+    assert.match(view, /class="pswdsafe__hash" id="pswdsafe-hash"/, 'the whole hash has its own node');
+    assert.match(view, /class="pswdsafe__copy"/);
+    assert.match(view, /class="pswdsafe__usehash"/);
+    assert.match(view, /hashFor\(/, 'the hash is computed as the reader types');
+    assert.match(view, /field\.addEventListener\('input', scheduleHash\)/, 'and updates live');
     assert.match(view, /rel="noopener noreferrer"/, 'an outbound link must not hand over the opener');
-    assert.match(failureAdvice({ online: true }), /NoScript/);
 });
 
-test('the hash can be taken away, and the mode toggle leaves the typed value alone', async () => {
-    const { readFileSync } = await import('node:fs');
-    const view = readFileSync(new URL('../pswdSafe.js', import.meta.url), 'utf8');
-    // the report offers a copy and a put-in-field, both carrying the hash itself
-    assert.match(view, /class="pswdsafe__copy" data-hash=/);
-    assert.match(view, /class="pswdsafe__usehash" data-hash=/);
-    assert.match(view, /field\.setSelectionRange\(0, field\.value\.length\)/);
-    // and switching mode must not wipe what the reader typed: the handler may not assign an empty value
-    const start = view.indexOf("hashModeButton.addEventListener('click'");
-    const handler = view.slice(start, view.indexOf('});', start));
-    assert.ok(start > 0, 'the mode toggle handler was not found');
-    assert.doesNotMatch(handler, /field\.value\s*=\s*(''|""|"")/, 'the toggle must not clear the input');
+test('the view keeps no paragraph of explainer copy', () => {
+    const body = view.slice(view.indexOf('section.innerHTML'), view.indexOf('return section'));
+    const sentences = (body.match(/[.!?](\s|<)/g) || []).length;
+    assert.ok(sentences <= 4, `explainer copy crept back in: ${sentences} sentences in the shell`);
+    assert.doesNotMatch(body, /k-anonymity|Troy Hunt|password managers check against/i);
 });

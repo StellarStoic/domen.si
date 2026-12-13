@@ -13,7 +13,9 @@ test("PSWD SAFE's status writer survives being called before the shell exists", 
     const file = source("pswdSafe.js");
     assert.match(file, /function setStatus\(text, level = ''\) \{\n        if \(!statusLine\) return;/,
         "setStatus must return early when there is no status element yet");
-    assert.match(file, /if \(root\) wipe\(\)/, "close() must not wipe a shell it never built");
+    // either shape is fine, the point is that the wipe only happens when there is a shell to wipe
+    assert.match(file, /if \(root\) \{\n            wipe\(\);|if \(root\) wipe\(\);/,
+        "close() must not wipe a shell it never built");
 });
 
 test("every board view guards the shell it may never have built", () => {
