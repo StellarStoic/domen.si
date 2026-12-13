@@ -90,17 +90,20 @@ import {
         }
     }
 
+    // Every one of these runs from close(), and close() is called by renderBrain() before the board is
+    // drawn — including on the very first paint, when the shell does not exist yet. Touching a null
+    // statusLine there threw, and a throw inside renderBrain leaves the board empty for the reader.
     function setStatus(text, level = '') {
+        if (!statusLine) return;
         statusLine.textContent = text;
         if (level) statusLine.dataset.level = level; else delete statusLine.dataset.level;
     }
 
     function wipe() {
-        if (field) field.value = '';
+        if (field) { field.value = ''; field.type = 'password'; }
         if (resultBox) resultBox.innerHTML = '';
-        setStatus('');
+        if (statusLine) { statusLine.textContent = ''; delete statusLine.dataset.level; }
         state.revealed = false;
-        if (field) field.type = 'password';
         if (revealButton) { revealButton.textContent = 'SHOW'; revealButton.setAttribute('aria-pressed', 'false'); }
     }
 
@@ -198,7 +201,7 @@ import {
 
     function close() {
         state.open = false;
-        wipe();                                   // the string does not survive the view
+        if (root) wipe();                         // the string does not survive the view
         if (root) root.hidden = true;
         container()?.classList.remove('has-pswdsafe');
         clearPanel();
