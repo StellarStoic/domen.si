@@ -85,3 +85,25 @@ export function whatLeaves(prefix) {
 export function requestHeaders() {
     return { 'Add-Padding': 'true' };
 }
+
+/** The exact address the page asks for, so a reader can open it themselves when something blocks it. */
+export function rangeUrl(prefix) {
+    const value = String(prefix || '').toUpperCase();
+    if (!/^[0-9A-F]{5}$/.test(value)) throw new Error('A range lookup needs exactly five hex characters.');
+    return RANGE_BASE + value;
+}
+
+/**
+ * What to say when the request never completed.
+ *
+ * `ERR_BLOCKED_BY_CLIENT` is a content blocker in the reader's own browser — the single most common
+ * reason this lookup fails, because a request to a security API looks like any other third-party call to
+ * a blocklist. Offline is the other reason, and the two must not be confused in the wording: one is
+ * fixed by allowing the site, the other by reconnecting.
+ */
+export function failureAdvice({ online = true } = {}) {
+    if (!online) {
+        return 'You appear to be offline, so nothing was looked up and nothing was concluded. The hash was never sent.';
+    }
+    return 'The request was blocked before it left the browser — that is a content blocker (uBlock Origin, Brave Shields, AdGuard, Firefox strict protection), not this page. Nothing was looked up and nothing was concluded. This page makes exactly one request and carries no tracker; allow api.pwnedpasswords.com for this site, or check the prefix by hand below.';
+}

@@ -117,7 +117,12 @@
 .pswdsafe__report[data-level="common"] { border-color: rgba(224, 138, 122, .45); background: rgba(224, 138, 122, .08); }
 .pswdsafe__report[data-level="fresh"] { border-color: rgba(127, 209, 139, .35); background: rgba(127, 209, 139, .06); }
 
+.pswdsafe__report[data-level="blocked"] { border-color: rgba(227, 196, 106, .42); background: rgba(227, 196, 106, .06); }
+
 .pswdsafe__count { margin: 0; font-size: 14px; line-height: 1.5; }
+
+.pswdsafe__facts a { color: #8fc79a; text-decoration: underline; word-break: break-all; }
+.pswdsafe__facts code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .pswdsafe__advice { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(232, 232, 234, .8); }
 
 .pswdsafe__facts {

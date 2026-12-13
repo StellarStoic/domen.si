@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-    PREFIX_LENGTH, formatCount, lookup, parseRange, sha1Hex, splitHash, verdict, whatLeaves,
+    PREFIX_LENGTH, failureAdvice, formatCount, lookup, parseRange, rangeUrl, sha1Hex, splitHash, verdict,
+    whatLeaves,
 } from '../pswdSafeModel.mjs';
 
 // A real response fragment from api.pwnedpasswords.com/range/5BAA6, captured with the tool built.
@@ -76,4 +77,23 @@ test('counts are formatted for reading and the prefix is named honestly', () => 
     assert.equal(formatCount(0), '0');
     assert.match(whatLeaves('5BAA6'), /5BAA6/);
     assert.match(whatLeaves('5BAA6'), /first five characters/);
+});
+
+test('the range address can be reopened by the reader', () => {
+    assert.equal(rangeUrl('5baa6'), 'https://api.pwnedpasswords.com/range/5BAA6');
+    assert.throws(() => rangeUrl('5BAA'), /exactly five hex characters/);
+    assert.throws(() => rangeUrl(''), /exactly five hex characters/);
+    assert.throws(() => rangeUrl('ZZZZZ'), /exactly five hex characters/);
+});
+
+test('a failed lookup is never dressed up as a result', () => {
+    const blocked = failureAdvice({ online: true });
+    assert.match(blocked, /nothing was concluded/i);
+    assert.match(blocked, /content blocker/i);
+    assert.doesNotMatch(blocked, /\bsafe\b|\bsecure\b|\bstrong\b/i);
+    const offline = failureAdvice({ online: false });
+    assert.match(offline, /offline/i);
+    assert.match(offline, /nothing was concluded/i);
+    assert.doesNotMatch(offline, /content blocker/i);
+    assert.notEqual(blocked, offline);
 });

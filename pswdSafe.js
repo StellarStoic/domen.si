@@ -4,8 +4,9 @@
 // a URL. The digest happens in the tab with WebCrypto; only the five-character prefix is sent.
 
 import {
-    RANGE_BASE, formatCount, lookup, parseRange, requestHeaders, sha1Hex, splitHash, verdict, whatLeaves,
-} from './pswdSafeModel.mjs?v=1';
+    RANGE_BASE, failureAdvice, formatCount, lookup, parseRange, rangeUrl, requestHeaders, sha1Hex, splitHash,
+    verdict, whatLeaves,
+} from './pswdSafeModel.mjs?v=2';
 
 (function initPswdSafe(global) {
     const container = () => document.getElementById('brain-container');
@@ -122,8 +123,10 @@ import {
             try {
                 response = await fetch(RANGE_BASE + prefix, { headers: requestHeaders() });
             } catch {
-                setStatus('The lookup could not be made — the network or the service refused it.', 'warn');
-                resultBox.innerHTML = '';
+                // A content blocker answers this with a TypeError ("Failed to fetch") and the browser
+                // console shows ERR_BLOCKED_BY_CLIENT. Nothing was sent, so nothing is concluded — and the
+                // reader gets the prefix and the address so the check can still be done by hand.
+                blocked(prefix, suffix, navigator.onLine !== false);
                 return;
             }
             if (!response.ok) {
@@ -159,6 +162,24 @@ import {
             state.busy = false;
             checkButton.disabled = false;
         }
+    }
+
+    /** The failure state: what happened, why, and the two values needed to finish by hand. */
+    function blocked(prefix, suffix, online) {
+        setStatus(online ? 'Blocked before it left the browser — nothing was concluded.' : 'Offline — nothing was concluded.', 'warn');
+        resultBox.innerHTML = `
+            <div class="pswdsafe__report" data-level="blocked">
+                <p class="pswdsafe__count">${escape(failureAdvice({ online }))}</p>
+                <dl class="pswdsafe__facts">
+                    <dt>prefix</dt><dd><code>${escape(prefix)}</code></dd>
+                    <dt>suffix</dt><dd><code>${escape(suffix)}</code></dd>
+                    <dt>address</dt><dd><a href="${escape(rangeUrl(prefix))}" rel="noopener noreferrer" target="_blank"
+                        referrerpolicy="no-referrer">${escape(rangeUrl(prefix))}</a></dd>
+                </dl>
+                <p class="pswdsafe__leaves">Open that address in any tab and search the answer for the suffix
+                    above. Those two values are the hash of what you typed, not the string itself. Normally only
+                    the first five of its forty characters are ever sent; here, none were.</p>
+            </div>`;
     }
 
     function ensureShell() {
