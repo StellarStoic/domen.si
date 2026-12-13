@@ -6,7 +6,7 @@
 import {
     RANGE_BASE, attributionNote, describeHash, failureAdvice, formatCount, lookup, normaliseHash, parseRange,
     rangeUrl, requestHeaders, sha1Hex, splitHash, verdict, whatLeaves,
-} from './pswdSafeModel.mjs?v=3';
+} from './pswdSafeModel.mjs?v=4';
 
 (function initPswdSafe(global) {
     const container = () => document.getElementById('brain-container');
@@ -57,6 +57,10 @@ import {
                             sending five of its characters.</p>
                         <button type="button" class="pswdsafe__hashmode" aria-pressed="false">CHECK A HASH INSTEAD</button>
                         <p class="pswdsafe__note" id="pswdsafe-note"></p>
+                        <p class="pswdsafe__note">Breach <em>names</em> exist for accounts, not passwords:
+                            <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer"
+                                referrerpolicy="no-referrer">haveibeenpwned.com</a> lists them for an email
+                            address, on their own site.</p>
                     </div>
                 </details>
                 <p class="pswdsafe__hint">The string is wiped when you leave this view. Nothing is stored, and

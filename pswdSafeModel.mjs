@@ -135,5 +135,5 @@ export function failureAdvice({ online = true } = {}) {
     if (!online) {
         return 'You appear to be offline, so nothing was looked up and nothing was concluded. The hash was never sent.';
     }
-    return 'The request was blocked before it left the browser — that is a content blocker (uBlock Origin, Brave Shields, AdGuard, Firefox strict protection), not this page. Nothing was looked up and nothing was concluded. This page makes exactly one request and carries no tracker; allow api.pwnedpasswords.com for this site, or check the prefix by hand below.';
+    return 'The request was blocked before it left the browser — that is a content blocker (uBlock Origin, NoScript, Brave Shields, AdGuard, Firefox strict protection), not this page. Nothing was looked up and nothing was concluded. This page makes exactly one request and carries no tracker; allow api.pwnedpasswords.com for this site, or check the prefix by hand below.';
 }

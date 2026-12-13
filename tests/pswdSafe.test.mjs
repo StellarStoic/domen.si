@@ -124,3 +124,11 @@ test('the count is never mistaken for the breach it came from', () => {
     assert.match(note, /paid key/i);
     assert.doesNotMatch(note, /LinkedIn|Adobe|Collection #1/);   // no invented attribution
 });
+
+test('the blocker named, and the one place breach names exist', async () => {
+    const { readFileSync } = await import('node:fs');
+    const view = readFileSync(new URL('../pswdSafe.js', import.meta.url), 'utf8');
+    assert.match(view, /https:\/\/haveibeenpwned\.com\//, 'the view must link the site where account breaches are named');
+    assert.match(view, /rel="noopener noreferrer"/, 'an outbound link must not hand over the opener');
+    assert.match(failureAdvice({ online: true }), /NoScript/);
+});
