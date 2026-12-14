@@ -871,6 +871,26 @@ font-weight: bold;
     }
 }
 
+/* ── Inside a cell the header steps aside ─────────────────────────────────────────────────────────
+   The title, the subhead, the explainer and the theme button are the front door. They earn their
+   height on the homepage and nowhere else: once a cube is opened the reader is working inside the
+   board, so the whole header goes and its height goes to the cubes.
+
+   Two ways in, one rule. body.board-deep is set by syncBoardChrome() when a level has been pushed
+   onto the navigation stack (a sub-interest level, or the podcast list). The :has() half covers the
+   full-container views — KEYTOOL, PSWD SAFE, RADIO, 86400 … — which mark the container with has-*.
+   A browser without :has() simply keeps the header over those views, which is the old behaviour. */
+body.board-deep .header,
+body:has(#brain-container[class*="has-"]) .header {
+    display: none;
+}
+
+body.board-deep .main,
+body:has(#brain-container[class*="has-"]) .main {
+    padding: 0.75rem 1rem 1rem;
+    min-height: calc(100vh - 1.75rem);
+}
+
 /* The board was shaken and mixed: a short nudge so the reader knows the shake was heard. */
 .board-layer.is-mixed {
     animation: board-mixed 0.42s ease-out;

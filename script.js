@@ -708,6 +708,16 @@ function getVisibleInterests(interests) {
     return (interests || []).filter(isInterestVisible);
 }
 
+// The header is the front door: title, subhead, the explainer and the theme button. It earns its height
+// on the homepage and nowhere else. Once a cube is opened the reader is working inside the board, so the
+// chrome goes and the board keeps the space.
+//
+// It has to be called BEFORE the level is measured: cube positions are computed against the box the
+// container actually has, so hiding the header afterwards would leave them laid out for a shorter one.
+function syncBoardChrome() {
+    document.body.classList.toggle('board-deep', navigationStack.length > 0);
+}
+
 // Render the main brain shape with cubes
 function renderBrain() {
     const container = document.getElementById('brain-container');
@@ -743,6 +753,7 @@ function renderBrain() {
     podcastBoardContext = null;
     container.innerHTML = ''; // Clear container
     resetBoardView();
+    syncBoardChrome();   // the root level lives under the header, so it is measured with it
 
     // Start with main interests
     currentInterests = getVisibleInterests(interestsData.mainInterests);
@@ -1572,7 +1583,8 @@ function navigateToSubInterests(interest, parentPosition, parentDepth) {
         parentPosition: parentPosition,
         depth: parentDepth
     });
-    
+    syncBoardChrome();   // inside a cell the header steps aside, and the cubes get its height
+
     // Update current interests
     currentInterests = getVisibleInterests(interest.subInterests);
     
@@ -1751,6 +1763,7 @@ function goBack() {
 
     if (navigationStack.length > 0) {
         const previousState = navigationStack.pop();
+        syncBoardChrome();   // back at the root the header returns, before the level is measured
         const container = document.getElementById('brain-container');
         
         currentInterests = previousState.interests;
@@ -1871,6 +1884,7 @@ function openPodcastList(interest, position, depth) {
         parentPosition: position,
         depth: depth
     });
+    syncBoardChrome();
 
     podcastBoardContext = { interest, depth };
     currentInterests = [];
