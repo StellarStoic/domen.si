@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-07T05:10:43Z",
+  "generatedAt": "2026-12-14T05:10:19Z",
   "upstream": {
     "repo": "https://github.com/nostr-protocol/nips",
-    "commit": "7b2b4633a305db26e8356bb5454a6c190ad6083e",
-    "committedAt": "2026-12-02T12:21:23-03:00",
-    "mirror": "already at 7b2b463"
+    "commit": "adf7c72659a9b4e61231bbf042b9af31e66bd082",
+    "committedAt": "2026-12-13T20:45:10-03:00",
+    "mirror": "moved 8efedb1 -> adf7c72"
   },
   "counts": {
-    "nips": 100,
-    "kinds": 168
+    "nips": 101,
+    "kinds": 0
   },
   "nips": [
     {
@@ -20,9 +20,7 @@
         "relay"
       ],
       "note": "This NIP defines the basic protocol that should be implemented by everybody. New NIPs may add new optional (or mandatory) fields and messages and features to the structures and flows described here.",
-      "kinds": [
-        "0"
-      ],
+      "kinds": [],
       "file": "01.md"
     },
     {
@@ -33,9 +31,7 @@
         "optional"
       ],
       "note": "A special event with kind 3, meaning \"follow list\" is defined as having a list of p tags, one for each of the followed/known profiles one is following.",
-      "kinds": [
-        "3"
-      ],
+      "kinds": [],
       "file": "02.md"
     },
     {
@@ -47,9 +43,7 @@
         "optional"
       ],
       "note": "This NIP defines an event with kind:1040 that can contain an OpenTimestamps proof for any other event:",
-      "kinds": [
-        "1040"
-      ],
+      "kinds": [],
       "file": "03.md"
     },
     {
@@ -62,9 +56,7 @@
         "relay"
       ],
       "note": "A special event with kind 4, meaning \"encrypted direct message\". It is supposed to have the following attributes:",
-      "kinds": [
-        "4"
-      ],
+      "kinds": [],
       "file": "04.md"
     },
     {
@@ -122,9 +114,7 @@
         "relay"
       ],
       "note": "A special event with kind 5, meaning \"deletion request\" is defined as having a list of one or more e or a tags, each referencing an event the author is requesting to be deleted. Deletion requests S…",
-      "kinds": [
-        "5"
-      ],
+      "kinds": [],
       "file": "09.md"
     },
     {
@@ -135,9 +125,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:1 as a simple plaintext note.",
-      "kinds": [
-        "1"
-      ],
+      "kinds": [],
       "file": "10.md"
     },
     {
@@ -195,14 +183,7 @@
         "optional"
       ],
       "note": "Implemented in NostrMarket and Plebeian Market.",
-      "kinds": [
-        "1021",
-        "1022",
-        "30017",
-        "30018",
-        "30019",
-        "30020"
-      ],
+      "kinds": [],
       "file": "15.md"
     },
     {
@@ -225,10 +206,7 @@
         "relay"
       ],
       "note": "This NIP defines an encrypted chat scheme which uses NIP-44 encryption and NIP-59 gift-wrapping.",
-      "kinds": [
-        "14",
-        "15"
-      ],
+      "kinds": [],
       "file": "17.md"
     },
     {
@@ -239,10 +217,7 @@
         "optional"
       ],
       "note": "A repost is a kind 6 event that is used to signal to followers that a kind 1 text note is worth reading.",
-      "kinds": [
-        "6",
-        "16"
-      ],
+      "kinds": [],
       "file": "18.md"
     },
     {
@@ -286,9 +261,7 @@
         "optional"
       ],
       "note": "A comment is a threading note always scoped to a root event or an I-tag.",
-      "kinds": [
-        "1111"
-      ],
+      "kinds": [],
       "file": "22.md"
     },
     {
@@ -299,10 +272,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:30023 (an addressable event) for long-form text content, generally referred to as \"articles\" or \"blog posts\".",
-      "kinds": [
-        "30023",
-        "30024"
-      ],
+      "kinds": [],
       "file": "23.md"
     },
     {
@@ -324,10 +294,7 @@
         "optional"
       ],
       "note": "A reaction is a kind 7 event that is used to indicate user reactions to other events. A reaction's content field MUST include user-generated-content indicating the value of the reaction (convention…",
-      "kinds": [
-        "7",
-        "17"
-      ],
+      "kinds": [],
       "file": "25.md"
     },
     {
@@ -363,13 +330,7 @@
         "optional"
       ],
       "note": "This NIP defines new event kinds for public chat channels, channel messages, and basic client-side moderation.",
-      "kinds": [
-        "40",
-        "41",
-        "42",
-        "43",
-        "44"
-      ],
+      "kinds": [],
       "file": "28.md"
     },
     {
@@ -381,9 +342,7 @@
         "relay"
       ],
       "note": "This NIP defines a standard for groups that are only writable by a closed set of users. They can be public for reading by external users or not.",
-      "kinds": [
-        "39000-9"
-      ],
+      "kinds": [],
       "file": "29.md"
     },
     {
@@ -417,9 +376,7 @@
         "optional"
       ],
       "note": "This NIP defines two new indexable tags to label events and a new event kind (kind:1985) to attach those labels to existing events. This supports several use cases, including distributed moderation…",
-      "kinds": [
-        "1985"
-      ],
+      "kinds": [],
       "file": "32.md"
     },
     {
@@ -441,15 +398,7 @@
         "optional"
       ],
       "note": "This NIP defines all the ways code collaboration using and adjacent to git can be done using Nostr.",
-      "kinds": [
-        "1617",
-        "1618",
-        "1619",
-        "1621",
-        "1622",
-        "30617",
-        "30618"
-      ],
+      "kinds": [],
       "file": "34.md"
     },
     {
@@ -460,10 +409,7 @@
         "optional"
       ],
       "note": "This NIP defined a new kind 2003 which is a Torrent.",
-      "kinds": [
-        "2003",
-        "2004"
-      ],
+      "kinds": [],
       "file": "35.md"
     },
     {
@@ -485,11 +431,7 @@
         "optional"
       ],
       "note": "This NIP defines kind 31234 as an encrypted storage for unsigned draft events of any other kind.",
-      "kinds": [
-        "1234",
-        "10013",
-        "31234"
-      ],
+      "kinds": [],
       "file": "37.md"
     },
     {
@@ -500,9 +442,7 @@
         "optional"
       ],
       "note": "This NIP enables a way for users to share live statuses such as what music they are listening to, as well as what they are currently doing: work, play, out of office, etc.",
-      "kinds": [
-        "30315"
-      ],
+      "kinds": [],
       "file": "38.md"
     },
     {
@@ -513,9 +453,7 @@
         "optional"
       ],
       "note": "Users can declare their control over one or more online identities such as usernames, profile pages, keypairs in kind 10011 using i tags.",
-      "kinds": [
-        "10011"
-      ],
+      "kinds": [],
       "file": "39.md"
     },
     {
@@ -539,9 +477,7 @@
         "relay"
       ],
       "note": "This NIP defines a way for clients to authenticate to relays by signing an ephemeral event.",
-      "kinds": [
-        "22242"
-      ],
+      "kinds": [],
       "file": "42.md"
     },
     {
@@ -553,15 +489,7 @@
         "relay"
       ],
       "note": "This NIP defines a way for relays to advertise membership lists, and for clients to request admission to relays on behalf of users.",
-      "kinds": [
-        "8000",
-        "8001",
-        "13534",
-        "28934",
-        "28935",
-        "28936",
-        "33534"
-      ],
+      "kinds": [],
       "file": "43.md"
     },
     {
@@ -591,9 +519,7 @@
       "title": "Nostr Remote Signing",
       "status": [],
       "note": "Private keys should be exposed to as few systems - apps, operating systems, devices - as possible as each system adds to the attack surface.",
-      "kinds": [
-        "24133"
-      ],
+      "kinds": [],
       "file": "46.md"
     },
     {
@@ -604,11 +530,7 @@
         "optional"
       ],
       "note": "This NIP describes a way for clients to access a remote lightning wallet through a standardized protocol. Custodians may implement this, or the user may run a bridge that bridges their wallet/node …",
-      "kinds": [
-        "13194",
-        "23194",
-        "23195"
-      ],
+      "kinds": [],
       "file": "47.md"
     },
     {
@@ -653,42 +575,7 @@
         "optional"
       ],
       "note": "This NIP defines lists of things that users can create. Lists can contain references to anything, and these references can be public or private.",
-      "kinds": [
-        "10000",
-        "10001",
-        "10003",
-        "10004",
-        "10005",
-        "10006",
-        "10007",
-        "10008",
-        "10009",
-        "10012",
-        "10015",
-        "10020",
-        "10021",
-        "10026",
-        "10030",
-        "10050",
-        "10054",
-        "10064",
-        "10992",
-        "30000",
-        "30002",
-        "30003",
-        "30004",
-        "30005",
-        "30006",
-        "30007",
-        "30008",
-        "30015",
-        "30029",
-        "30030",
-        "30063",
-        "30267",
-        "39089",
-        "39092"
-      ],
+      "kinds": [],
       "file": "51.md"
     },
     {
@@ -699,12 +586,7 @@
         "optional"
       ],
       "note": "This specification defines calendar events representing an occurrence at a specific moment or between moments. These calendar events are addressable and deletable per NIP-09.",
-      "kinds": [
-        "31922",
-        "31923",
-        "31924",
-        "31925"
-      ],
+      "kinds": [],
       "file": "52.md"
     },
     {
@@ -715,13 +597,7 @@
         "optional"
       ],
       "note": "This NIP introduces event kinds to advertise live spaces and the participation of pubkeys in them.",
-      "kinds": [
-        "1311",
-        "10312",
-        "30311",
-        "30312",
-        "30313"
-      ],
+      "kinds": [],
       "file": "53.md"
     },
     {
@@ -732,11 +608,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:30818 (an addressable event) for descriptions (or encyclopedia entries) of particular subjects, and it's expected that multiple people will write articles about the exact same…",
-      "kinds": [
-        "818",
-        "30818",
-        "30819"
-      ],
+      "kinds": [],
       "file": "54.md"
     },
     {
@@ -757,9 +629,7 @@
         "optional"
       ],
       "note": "A report is a kind 1984 event that signals to users and relays that some referenced content is objectionable. The definition of objectionable is obviously subjective and all agents on the network (…",
-      "kinds": [
-        "1984"
-      ],
+      "kinds": [],
       "file": "56.md"
     },
     {
@@ -770,10 +640,7 @@
         "optional"
       ],
       "note": "This NIP defines two new event types for recording lightning payments between users. 9734 is a zap request, representing a payer's request to a recipient's lightning wallet for an invoice. 9735 is …",
-      "kinds": [
-        "9734",
-        "9735"
-      ],
+      "kinds": [],
       "file": "57.md"
     },
     {
@@ -784,10 +651,7 @@
         "optional"
       ],
       "note": "Four special events are used to define, award, display and categorize badges in user profiles:",
-      "kinds": [
-        "8",
-        "30009"
-      ],
+      "kinds": [],
       "file": "58.md"
     },
     {
@@ -798,11 +662,7 @@
         "relay"
       ],
       "note": "This NIP defines a protocol for encapsulating any nostr event. This makes it possible to obscure most metadata for a given event, perform collaborative signing, and more.",
-      "kinds": [
-        "13",
-        "1059",
-        "21059"
-      ],
+      "kinds": [],
       "file": "59.md"
     },
     {
@@ -813,12 +673,7 @@
         "optional"
       ],
       "note": "This NIP describes a method by which static websites can be hosted from Blossom assets.",
-      "kinds": [
-        "5128",
-        "15128",
-        "34128",
-        "35128"
-      ],
+      "kinds": [],
       "file": "5A.md"
     },
     {
@@ -829,12 +684,7 @@
         "optional"
       ],
       "note": "This NIP defines the operations of a cashu-based wallet.",
-      "kinds": [
-        "7374",
-        "7375",
-        "7376",
-        "17375"
-      ],
+      "kinds": [],
       "file": "60.md"
     },
     {
@@ -845,10 +695,7 @@
         "optional"
       ],
       "note": "A Nutzap is a P2PK Cashu token in which the payment itself is the receipt.",
-      "kinds": [
-        "9321",
-        "10019"
-      ],
+      "kinds": [],
       "file": "61.md"
     },
     {
@@ -860,9 +707,7 @@
         "relay"
       ],
       "note": "This NIP offers a Nostr-native way to request a complete reset of a key's fingerprint on the web. This procedure is legally binding in some jurisdictions, and thus, supporters of this NIP should tr…",
-      "kinds": [
-        "62"
-      ],
+      "kinds": [],
       "file": "62.md"
     },
     {
@@ -873,9 +718,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:64 notes representing chess games in [PGN][pgnspecification] format, which can be read by humans and is also supported by most chess software.",
-      "kinds": [
-        "64"
-      ],
+      "kinds": [],
       "file": "64.md"
     },
     {
@@ -886,9 +729,7 @@
         "optional"
       ],
       "note": "Defines a replaceable event using kind:10002 to advertise relays where the user generally writes to and relays where the user generally reads mentions.",
-      "kinds": [
-        "10002"
-      ],
+      "kinds": [],
       "file": "65.md"
     },
     {
@@ -900,10 +741,7 @@
         "relay"
       ],
       "note": "This NIP defines events for relay discovery and the announcement of relay monitors.",
-      "kinds": [
-        "10166",
-        "30166"
-      ],
+      "kinds": [],
       "file": "66.md"
     },
     {
@@ -925,9 +763,7 @@
         "optional"
       ],
       "note": "This NIP defines event kind 20 for picture-first clients. Images must be self-contained. They are hosted externally and referenced using imeta tags.",
-      "kinds": [
-        "20"
-      ],
+      "kinds": [],
       "file": "68.md"
     },
     {
@@ -938,9 +774,7 @@
         "optional"
       ],
       "note": "Peer-to-peer (P2P) platforms have seen an upturn in recent years, while having more and more options is positive, in the specific case of p2p, having several options contributes to the liquidity sp…",
-      "kinds": [
-        "38383"
-      ],
+      "kinds": [],
       "file": "69.md"
     },
     {
@@ -963,12 +797,7 @@
         "optional"
       ],
       "note": "This specification defines video events representing a dedicated post of externally hosted content.",
-      "kinds": [
-        "21",
-        "22",
-        "34235",
-        "34236"
-      ],
+      "kinds": [],
       "file": "71.md"
     },
     {
@@ -980,10 +809,7 @@
         "optional"
       ],
       "note": "The goal of this NIP is to enable public communities. It defines the replaceable event kind:34550 to define the community and the current list of moderators/administrators. Users that want to post …",
-      "kinds": [
-        "4550",
-        "34550"
-      ],
+      "kinds": [],
       "file": "72.md"
     },
     {
@@ -1005,9 +831,7 @@
         "optional"
       ],
       "note": "This NIP defines an event for creating fundraising goals. Users can contribute funds towards the goal by zapping the goal event.",
-      "kinds": [
-        "9041"
-      ],
+      "kinds": [],
       "file": "75.md"
     },
     {
@@ -1031,10 +855,7 @@
         "relay"
       ],
       "note": "The goal of this NIP is to enable remoteStorage-like capabilities for custom applications that do not care about interoperability.",
-      "kinds": [
-        "78",
-        "30078"
-      ],
+      "kinds": [],
       "file": "78.md"
     },
     {
@@ -1045,10 +866,19 @@
         "optional"
       ],
       "note": "A thread is a kind 11 event. Threads SHOULD include a title.",
-      "kinds": [
-        "11"
-      ],
+      "kinds": [],
       "file": "7D.md"
+    },
+    {
+      "nip": "82",
+      "title": "Software Applications",
+      "status": [
+        "draft",
+        "optional"
+      ],
+      "note": "This NIP defines kind 32267 to describe a software application, kind 30063 for a software release and kind 3063 for a software asset. It also defines app curation sets (kind 30267), a way for publi…",
+      "kinds": [],
+      "file": "82.md"
     },
     {
       "nip": "84",
@@ -1058,9 +888,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:9802, a \"highlight\" event, to signal content a user finds valuable.",
-      "kinds": [
-        "9802"
-      ],
+      "kinds": [],
       "file": "84.md"
     },
     {
@@ -1071,12 +899,7 @@
         "optional"
       ],
       "note": "Certain Webs of Trust calculations require access to a large volume of events and/or computing power, making it virtually impossible to perform them directly on clients. This NIP allows users to of…",
-      "kinds": [
-        "10040",
-        "30382",
-        "30383",
-        "30384"
-      ],
+      "kinds": [],
       "file": "85.md"
     },
     {
@@ -1098,11 +921,7 @@
         "optional"
       ],
       "note": "This NIP describes kind:38173, kind:38172 and kind:38000: a way to discover ecash mints, their capabilities, and people who recommend them.",
-      "kinds": [
-        "38000",
-        "38172",
-        "38173"
-      ],
+      "kinds": [],
       "file": "87.md"
     },
     {
@@ -1113,10 +932,7 @@
         "optional"
       ],
       "note": "This NIP defines the event scheme that describe Polls on nostr.",
-      "kinds": [
-        "1018",
-        "1068"
-      ],
+      "kinds": [],
       "file": "88.md"
     },
     {
@@ -1127,10 +943,7 @@
         "optional"
       ],
       "note": "This NIP describes kind:31989 and kind:31990: a way to discover applications that can handle unknown event-kinds.",
-      "kinds": [
-        "31989",
-        "31990"
-      ],
+      "kinds": [],
       "file": "89.md"
     },
     {
@@ -1161,9 +974,7 @@
         "optional"
       ],
       "note": "The purpose of this NIP is to allow an organization and classification of shared files. So that relays can filter and organize in any way that is of interest. With that, multiple types of fileshari…",
-      "kinds": [
-        "1063"
-      ],
+      "kinds": [],
       "file": "94.md"
     },
     {
@@ -1175,9 +986,7 @@
         "optional"
       ],
       "note": "This NIP defines a REST API for HTTP file storage servers intended to be used in conjunction with the nostr network. The API will enable nostr users to upload files and later reference them by url …",
-      "kinds": [
-        "10096"
-      ],
+      "kinds": [],
       "file": "96.md"
     },
     {
@@ -1188,9 +997,7 @@
         "optional"
       ],
       "note": "This NIP defines an ephemeral event used to authorize requests to HTTP servers using nostr events.",
-      "kinds": [
-        "27235"
-      ],
+      "kinds": [],
       "file": "98.md"
     },
     {
@@ -1201,10 +1008,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:30402: an addressable event to describe classified listings that list any arbitrary product, service, or other thing for sale or offer and includes enough structured metadata …",
-      "kinds": [
-        "30402",
-        "30403"
-      ],
+      "kinds": [],
       "file": "99.md"
     },
     {
@@ -1212,10 +1016,7 @@
       "title": "Voice Messages",
       "status": [],
       "note": "This NIP defines new events kind: 1222 for root messages and kind: 1244 for reply messages to be used for short voice messages, typically up to 60 seconds in length.",
-      "kinds": [
-        "1222",
-        "1244"
-      ],
+      "kinds": [],
       "file": "A0.md"
     },
     {
@@ -1226,9 +1027,7 @@
         "optional"
       ],
       "note": "This NIP standardizes how payment addresses are declared across any network or platform.",
-      "kinds": [
-        "10133"
-      ],
+      "kinds": [],
       "file": "A3.md"
     },
     {
@@ -1239,9 +1038,7 @@
         "optional"
       ],
       "note": "This NIP defines kind 24 as a simple plaintext message to one or more Nostr users.",
-      "kinds": [
-        "24"
-      ],
+      "kinds": [],
       "file": "A4.md"
     },
     {
@@ -1252,9 +1049,7 @@
         "optional"
       ],
       "note": "This NIP defines kind:39701 for a URI as editable web bookmark.",
-      "kinds": [
-        "39701"
-      ],
+      "kinds": [],
       "file": "B0.md"
     },
     {
@@ -1265,10 +1060,7 @@
         "optional"
       ],
       "note": "This NIP specifies how Nostr clients can use [Blossom][] for handling media.",
-      "kinds": [
-        "10063",
-        "24242"
-      ],
+      "kinds": [],
       "file": "B7.md"
     },
     {
@@ -1291,9 +1083,7 @@
         "optional"
       ],
       "note": "This NIP defines a new event kind for sharing and storing code snippets. Unlike regular text notes (kind:1), code snippets have specialized metadata like language, extension, and other code-specifi…",
-      "kinds": [
-        "1337"
-      ],
+      "kinds": [],
       "file": "C0.md"
     },
     {
@@ -1304,9 +1094,7 @@
         "optional"
       ],
       "note": "A reply to a kind 9 is an additional kind 9 which quotes the parent using a q tag.",
-      "kinds": [
-        "9"
-      ],
+      "kinds": [],
       "file": "C7.md"
     },
     {
@@ -1317,12 +1105,7 @@
         "optional"
       ],
       "note": "This NIP defines event kinds for geocaching on Nostr. These events allow users to create, share, and log geocaches in a decentralized manner.",
-      "kinds": [
-        "7516",
-        "7517",
-        "37516",
-        "37517"
-      ],
+      "kinds": [],
       "file": "CC.md"
     },
     {
@@ -1333,9 +1116,7 @@
         "optional"
       ],
       "note": "A slash command is an interface published by a service, invoked as plain text in the content of any event. Invocations carry no tags and require no client support.",
-      "kinds": [
-        "31992"
-      ],
+      "kinds": [],
       "file": "CD.md"
     },
     {
@@ -1358,853 +1139,9 @@
         "optional"
       ],
       "note": "This NIP defines how podcast episodes can be fetched from relays. It's intended to fit easily into existing podcast players.",
-      "kinds": [
-        "54",
-        "10154"
-      ],
+      "kinds": [],
       "file": "F4.md"
     }
   ],
-  "kinds": [
-    {
-      "kind": "0",
-      "title": "User Metadata",
-      "nip": "01"
-    },
-    {
-      "kind": "1",
-      "title": "Short Text Note",
-      "nip": "10"
-    },
-    {
-      "kind": "3",
-      "title": "Follows",
-      "nip": "02"
-    },
-    {
-      "kind": "4",
-      "title": "Encrypted Direct Messages",
-      "nip": "04"
-    },
-    {
-      "kind": "5",
-      "title": "Event Deletion Request",
-      "nip": "09"
-    },
-    {
-      "kind": "6",
-      "title": "Repost",
-      "nip": "18"
-    },
-    {
-      "kind": "7",
-      "title": "Reaction",
-      "nip": "25"
-    },
-    {
-      "kind": "8",
-      "title": "Badge Award",
-      "nip": "58"
-    },
-    {
-      "kind": "9",
-      "title": "Chat Message",
-      "nip": "C7"
-    },
-    {
-      "kind": "11",
-      "title": "Thread",
-      "nip": "7D"
-    },
-    {
-      "kind": "13",
-      "title": "Seal",
-      "nip": "59"
-    },
-    {
-      "kind": "14",
-      "title": "Direct Message",
-      "nip": "17"
-    },
-    {
-      "kind": "15",
-      "title": "File Message",
-      "nip": "17"
-    },
-    {
-      "kind": "16",
-      "title": "Generic Repost",
-      "nip": "18"
-    },
-    {
-      "kind": "17",
-      "title": "Reaction to a website",
-      "nip": "25"
-    },
-    {
-      "kind": "20",
-      "title": "Picture",
-      "nip": "68"
-    },
-    {
-      "kind": "21",
-      "title": "Video Event",
-      "nip": "71"
-    },
-    {
-      "kind": "22",
-      "title": "Short-form Portrait Video Event",
-      "nip": "71"
-    },
-    {
-      "kind": "24",
-      "title": "Public Message",
-      "nip": "A4"
-    },
-    {
-      "kind": "40",
-      "title": "Channel Creation",
-      "nip": "28"
-    },
-    {
-      "kind": "41",
-      "title": "Channel Metadata",
-      "nip": "28"
-    },
-    {
-      "kind": "42",
-      "title": "Channel Message",
-      "nip": "28"
-    },
-    {
-      "kind": "43",
-      "title": "Channel Hide Message",
-      "nip": "28"
-    },
-    {
-      "kind": "44",
-      "title": "Channel Mute User",
-      "nip": "28"
-    },
-    {
-      "kind": "54",
-      "title": "Podcast Episode",
-      "nip": "F4"
-    },
-    {
-      "kind": "62",
-      "title": "Request to Vanish",
-      "nip": "62"
-    },
-    {
-      "kind": "64",
-      "title": "Chess (PGN)",
-      "nip": "64"
-    },
-    {
-      "kind": "78",
-      "title": "Application-specific Data",
-      "nip": "78"
-    },
-    {
-      "kind": "818",
-      "title": "Merge Requests",
-      "nip": "54"
-    },
-    {
-      "kind": "1018",
-      "title": "Poll Response",
-      "nip": "88"
-    },
-    {
-      "kind": "1021",
-      "title": "Bid",
-      "nip": "15"
-    },
-    {
-      "kind": "1022",
-      "title": "Bid confirmation",
-      "nip": "15"
-    },
-    {
-      "kind": "1040",
-      "title": "OpenTimestamps",
-      "nip": "03"
-    },
-    {
-      "kind": "1059",
-      "title": "Gift Wrap",
-      "nip": "59"
-    },
-    {
-      "kind": "1063",
-      "title": "File Metadata",
-      "nip": "94"
-    },
-    {
-      "kind": "1068",
-      "title": "Poll",
-      "nip": "88"
-    },
-    {
-      "kind": "1111",
-      "title": "Comment",
-      "nip": "22"
-    },
-    {
-      "kind": "1222",
-      "title": "Voice Message",
-      "nip": "A0"
-    },
-    {
-      "kind": "1234",
-      "title": "Draft Checkpoint",
-      "nip": "37"
-    },
-    {
-      "kind": "1244",
-      "title": "Voice Message Comment",
-      "nip": "A0"
-    },
-    {
-      "kind": "1311",
-      "title": "Live Chat Message",
-      "nip": "53"
-    },
-    {
-      "kind": "1337",
-      "title": "Code Snippet",
-      "nip": "C0"
-    },
-    {
-      "kind": "1617",
-      "title": "Patches",
-      "nip": "34"
-    },
-    {
-      "kind": "1618",
-      "title": "Pull Requests",
-      "nip": "34"
-    },
-    {
-      "kind": "1619",
-      "title": "Pull Request Updates",
-      "nip": "34"
-    },
-    {
-      "kind": "1621",
-      "title": "Issues",
-      "nip": "34"
-    },
-    {
-      "kind": "1622",
-      "title": "Git Replies (deprecated)",
-      "nip": "34"
-    },
-    {
-      "kind": "1984",
-      "title": "Reporting",
-      "nip": "56"
-    },
-    {
-      "kind": "1985",
-      "title": "Label",
-      "nip": "32"
-    },
-    {
-      "kind": "2003",
-      "title": "Torrent",
-      "nip": "35"
-    },
-    {
-      "kind": "2004",
-      "title": "Torrent Comment",
-      "nip": "35"
-    },
-    {
-      "kind": "4550",
-      "title": "Community Post Approval",
-      "nip": "72"
-    },
-    {
-      "kind": "5128",
-      "title": "nsite manifest snapshot",
-      "nip": "5A"
-    },
-    {
-      "kind": "7374",
-      "title": "Reserved Cashu Wallet Tokens",
-      "nip": "60"
-    },
-    {
-      "kind": "7375",
-      "title": "Cashu Wallet Tokens",
-      "nip": "60"
-    },
-    {
-      "kind": "7376",
-      "title": "Cashu Wallet History",
-      "nip": "60"
-    },
-    {
-      "kind": "7516",
-      "title": "Geocache log",
-      "nip": "CC"
-    },
-    {
-      "kind": "7517",
-      "title": "Geocache proof of find",
-      "nip": "CC"
-    },
-    {
-      "kind": "8000",
-      "title": "Add User",
-      "nip": "43"
-    },
-    {
-      "kind": "8001",
-      "title": "Remove User",
-      "nip": "43"
-    },
-    {
-      "kind": "9041",
-      "title": "Zap Goal",
-      "nip": "75"
-    },
-    {
-      "kind": "9321",
-      "title": "Nutzap",
-      "nip": "61"
-    },
-    {
-      "kind": "9734",
-      "title": "Zap Request",
-      "nip": "57"
-    },
-    {
-      "kind": "9735",
-      "title": "Zap",
-      "nip": "57"
-    },
-    {
-      "kind": "9802",
-      "title": "Highlights",
-      "nip": "84"
-    },
-    {
-      "kind": "10000",
-      "title": "Mute list",
-      "nip": "51"
-    },
-    {
-      "kind": "10001",
-      "title": "Pin list",
-      "nip": "51"
-    },
-    {
-      "kind": "10002",
-      "title": "Relay List Metadata",
-      "nip": "65"
-    },
-    {
-      "kind": "10003",
-      "title": "Bookmark list",
-      "nip": "51"
-    },
-    {
-      "kind": "10004",
-      "title": "Communities list",
-      "nip": "51"
-    },
-    {
-      "kind": "10005",
-      "title": "Public chats list",
-      "nip": "51"
-    },
-    {
-      "kind": "10006",
-      "title": "Blocked relays list",
-      "nip": "51"
-    },
-    {
-      "kind": "10007",
-      "title": "Search relays list",
-      "nip": "51"
-    },
-    {
-      "kind": "10008",
-      "title": "Profile Badges",
-      "nip": "51"
-    },
-    {
-      "kind": "10009",
-      "title": "User groups",
-      "nip": "51"
-    },
-    {
-      "kind": "10011",
-      "title": "External Identities",
-      "nip": "39"
-    },
-    {
-      "kind": "10012",
-      "title": "Favorite relays list",
-      "nip": "51"
-    },
-    {
-      "kind": "10013",
-      "title": "Private event relay list",
-      "nip": "37"
-    },
-    {
-      "kind": "10015",
-      "title": "Interests list",
-      "nip": "51"
-    },
-    {
-      "kind": "10019",
-      "title": "Nutzap Mint Recommendation",
-      "nip": "61"
-    },
-    {
-      "kind": "10020",
-      "title": "Media follows",
-      "nip": "51"
-    },
-    {
-      "kind": "10021",
-      "title": "Favorite follow sets",
-      "nip": "51"
-    },
-    {
-      "kind": "10026",
-      "title": "Subscribed mute sets",
-      "nip": "51"
-    },
-    {
-      "kind": "10030",
-      "title": "User emoji list",
-      "nip": "51"
-    },
-    {
-      "kind": "10040",
-      "title": "Trusted Service Providers",
-      "nip": "85"
-    },
-    {
-      "kind": "10050",
-      "title": "Relay list to receive DMs",
-      "nip": "51"
-    },
-    {
-      "kind": "10054",
-      "title": "Favorite podcasts list",
-      "nip": "51"
-    },
-    {
-      "kind": "10063",
-      "title": "User server list",
-      "nip": "B7"
-    },
-    {
-      "kind": "10064",
-      "title": "Authored podcasts list",
-      "nip": "51"
-    },
-    {
-      "kind": "10096",
-      "title": "File storage server list",
-      "nip": "96"
-    },
-    {
-      "kind": "10133",
-      "title": "Payment Targets",
-      "nip": "A3"
-    },
-    {
-      "kind": "10154",
-      "title": "Podcast Metadata",
-      "nip": "F4"
-    },
-    {
-      "kind": "10166",
-      "title": "Relay Monitor Announcement",
-      "nip": "66"
-    },
-    {
-      "kind": "10312",
-      "title": "Room Presence",
-      "nip": "53"
-    },
-    {
-      "kind": "10992",
-      "title": "Installed slash commands",
-      "nip": "51"
-    },
-    {
-      "kind": "13194",
-      "title": "Wallet Info",
-      "nip": "47"
-    },
-    {
-      "kind": "13534",
-      "title": "Membership Lists",
-      "nip": "43"
-    },
-    {
-      "kind": "15128",
-      "title": "Root nsite manifest",
-      "nip": "5A"
-    },
-    {
-      "kind": "17375",
-      "title": "Cashu Wallet Event",
-      "nip": "60"
-    },
-    {
-      "kind": "21059",
-      "title": "Ephemeral Gift Wrap",
-      "nip": "59"
-    },
-    {
-      "kind": "22242",
-      "title": "Client Authentication",
-      "nip": "42"
-    },
-    {
-      "kind": "23194",
-      "title": "Wallet Request",
-      "nip": "47"
-    },
-    {
-      "kind": "23195",
-      "title": "Wallet Response",
-      "nip": "47"
-    },
-    {
-      "kind": "24133",
-      "title": "Nostr Connect",
-      "nip": "46"
-    },
-    {
-      "kind": "24242",
-      "title": "Blobs stored on mediaservers",
-      "nip": "B7"
-    },
-    {
-      "kind": "27235",
-      "title": "HTTP Auth",
-      "nip": "98"
-    },
-    {
-      "kind": "28934",
-      "title": "Join Request",
-      "nip": "43"
-    },
-    {
-      "kind": "28935",
-      "title": "Invite Request",
-      "nip": "43"
-    },
-    {
-      "kind": "28936",
-      "title": "Leave Request",
-      "nip": "43"
-    },
-    {
-      "kind": "30000",
-      "title": "Follow sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30002",
-      "title": "Relay sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30003",
-      "title": "Bookmark sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30004",
-      "title": "Curation sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30005",
-      "title": "Video sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30006",
-      "title": "Picture sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30007",
-      "title": "Kind mute sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30008",
-      "title": "Badge sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30009",
-      "title": "Badge Definition",
-      "nip": "58"
-    },
-    {
-      "kind": "30015",
-      "title": "Interest sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30017",
-      "title": "Create or update a stall",
-      "nip": "15"
-    },
-    {
-      "kind": "30018",
-      "title": "Create or update a product",
-      "nip": "15"
-    },
-    {
-      "kind": "30019",
-      "title": "Marketplace UI/UX",
-      "nip": "15"
-    },
-    {
-      "kind": "30020",
-      "title": "Product sold as an auction",
-      "nip": "15"
-    },
-    {
-      "kind": "30023",
-      "title": "Long-form Content",
-      "nip": "23"
-    },
-    {
-      "kind": "30024",
-      "title": "Draft Long-form Content",
-      "nip": "23"
-    },
-    {
-      "kind": "30029",
-      "title": "Mute sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30030",
-      "title": "Emoji sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30063",
-      "title": "Release artifact sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30078",
-      "title": "Application-specific Data",
-      "nip": "78"
-    },
-    {
-      "kind": "30166",
-      "title": "Relay Discovery",
-      "nip": "66"
-    },
-    {
-      "kind": "30267",
-      "title": "App curation sets",
-      "nip": "51"
-    },
-    {
-      "kind": "30311",
-      "title": "Live Event",
-      "nip": "53"
-    },
-    {
-      "kind": "30312",
-      "title": "Interactive Room",
-      "nip": "53"
-    },
-    {
-      "kind": "30313",
-      "title": "Conference Event",
-      "nip": "53"
-    },
-    {
-      "kind": "30315",
-      "title": "User Statuses",
-      "nip": "38"
-    },
-    {
-      "kind": "30382",
-      "title": "User Trusted Assertion",
-      "nip": "85"
-    },
-    {
-      "kind": "30383",
-      "title": "Event Trusted Assertion",
-      "nip": "85"
-    },
-    {
-      "kind": "30384",
-      "title": "Addressable Trusted Assertion",
-      "nip": "85"
-    },
-    {
-      "kind": "30402",
-      "title": "Classified Listing",
-      "nip": "99"
-    },
-    {
-      "kind": "30403",
-      "title": "Draft Classified Listing",
-      "nip": "99"
-    },
-    {
-      "kind": "30617",
-      "title": "Repository announcements",
-      "nip": "34"
-    },
-    {
-      "kind": "30618",
-      "title": "Repository state announcements",
-      "nip": "34"
-    },
-    {
-      "kind": "30818",
-      "title": "Wiki article",
-      "nip": "54"
-    },
-    {
-      "kind": "30819",
-      "title": "Redirects",
-      "nip": "54"
-    },
-    {
-      "kind": "31234",
-      "title": "Draft Event",
-      "nip": "37"
-    },
-    {
-      "kind": "31922",
-      "title": "Date-Based Calendar Event",
-      "nip": "52"
-    },
-    {
-      "kind": "31923",
-      "title": "Time-Based Calendar Event",
-      "nip": "52"
-    },
-    {
-      "kind": "31924",
-      "title": "Calendar",
-      "nip": "52"
-    },
-    {
-      "kind": "31925",
-      "title": "Calendar Event RSVP",
-      "nip": "52"
-    },
-    {
-      "kind": "31989",
-      "title": "Handler recommendation",
-      "nip": "89"
-    },
-    {
-      "kind": "31990",
-      "title": "Handler information",
-      "nip": "89"
-    },
-    {
-      "kind": "31992",
-      "title": "Slash command definition",
-      "nip": "CD"
-    },
-    {
-      "kind": "33534",
-      "title": "Role Definition",
-      "nip": "43"
-    },
-    {
-      "kind": "34128",
-      "title": "Legacy nsite manifest",
-      "nip": "5A"
-    },
-    {
-      "kind": "34235",
-      "title": "Addressable Video Event",
-      "nip": "71"
-    },
-    {
-      "kind": "34236",
-      "title": "Addressable Short Video Event",
-      "nip": "71"
-    },
-    {
-      "kind": "34550",
-      "title": "Community Definition",
-      "nip": "72"
-    },
-    {
-      "kind": "35128",
-      "title": "Named nsite manifest",
-      "nip": "5A"
-    },
-    {
-      "kind": "37516",
-      "title": "Geocache Listing",
-      "nip": "CC"
-    },
-    {
-      "kind": "37517",
-      "title": "Geocache Curation List",
-      "nip": "CC"
-    },
-    {
-      "kind": "38000",
-      "title": "Mint Recommendation",
-      "nip": "87"
-    },
-    {
-      "kind": "38172",
-      "title": "Cashu Mint Announcement",
-      "nip": "87"
-    },
-    {
-      "kind": "38173",
-      "title": "Fedimint Announcement",
-      "nip": "87"
-    },
-    {
-      "kind": "38383",
-      "title": "Peer-to-peer Order events",
-      "nip": "69"
-    },
-    {
-      "kind": "39089",
-      "title": "Starter packs",
-      "nip": "51"
-    },
-    {
-      "kind": "39092",
-      "title": "Media starter packs",
-      "nip": "51"
-    },
-    {
-      "kind": "39701",
-      "title": "Web bookmarks",
-      "nip": "B0"
-    },
-    {
-      "kind": "39000-9",
-      "title": "Group metadata events",
-      "nip": "29"
-    }
-  ]
+  "kinds": []
 }

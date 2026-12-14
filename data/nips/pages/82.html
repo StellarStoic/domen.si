@@ -1,0 +1,423 @@
+<article class="nips-doc" id="nip-82">
+<p>This NIP defines kind <code>32267</code> to describe a software application, kind <code>30063</code> for a software release and kind <code>3063</code> for a software asset. It also defines app curation sets (kind <code>30267</code>), a way for publishers to link the signing certificate of their software to their Nostr key (kind <code>30509</code>) and a list of relays used to fetch software applications from (kind <code>10067</code>).</p>
+<p>All software assets MUST be installable or executable given only the target platform and a standard runtime implied by the MIME type. Assets that require additional dependency resolution beyond what that runtime ordinarily performs are out of scope. Native executables SHOULD be statically linked.</p>
+<h2>Software Application</h2>
+<p>An application is an addressable event, as a pubkey may maintain many different ones and update their descriptions over time.</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 32267,
+  // full description of the application, markdown is allowed
+  &quot;content&quot;: &quot;&lt;description&gt;&quot;,
+  &quot;tags&quot;: [
+    // REQUIRED: reverse-domain identifier (com.example.app) recommended, can be any string
+    [&quot;d&quot;, &quot;&lt;app-id&gt;&quot;],
+
+    // REQUIRED: app name
+    [&quot;name&quot;, &quot;&lt;human-readable project name&gt;&quot;],
+
+    // REQUIRED, MULTIPLE: platform identifiers (see Appendix A)
+    [&quot;f&quot;, &quot;&lt;platform-identifier&gt;&quot;],
+
+    // OPTIONAL: short description, markdown not allowed
+    [&quot;summary&quot;, &quot;&lt;summary-text&gt;&quot;],
+
+    // OPTIONAL: icon URL
+    [&quot;icon&quot;, &quot;&lt;icon-url&gt;&quot;],
+
+    // OPTIONAL, MULTIPLE: screenshot or other image URLs
+    [&quot;image&quot;, &quot;&lt;image-url&gt;&quot;],
+
+    // OPTIONAL, MULTIPLE: tags used to describe the application
+    [&quot;t&quot;, &quot;&lt;tag&gt;&quot;],
+
+    // OPTIONAL: website URL for the application
+    [&quot;url&quot;, &quot;&lt;website-url&gt;&quot;],
+
+    // OPTIONAL: source code repository URL, must be able to `git clone &lt;repo-url&gt;`
+    [&quot;repository&quot;, &quot;&lt;repo-url&gt;&quot;],
+
+    // OPTIONAL: pointer to a NIP-34 repository
+    [&quot;a&quot;, &quot;30617:&lt;pubkey&gt;:&lt;repo-id&gt;&quot;, &quot;&lt;relay-url&gt;&quot;],
+
+    // OPTIONAL: SPDX license ID (https://spdx.org/licenses/)
+    [&quot;license&quot;, &quot;&lt;spdx-id&gt;&quot;]
+  ]
+}
+</code></pre>
+<p>Applications SHOULD use their application or bundle identifier (typically in reverse-domain notation) as the <code>d</code> tag. Application and asset identifiers are independent: an Android app may have <code>com.example.android</code> as ID while its macOS counterpart may use <code>com.example.mac</code>.</p>
+<p>The <code>f</code> tags MUST list every platform for which there are assets available, so clients can filter applications using <code>{"kinds": [32267], "#f": ["&lt;platform&gt;"]}</code>. Software that runs on all architectures of a given operating system MUST list all of them.</p>
+<p>For <code>icon</code> and <code>image</code> tags any URL is valid but a Blossom <a href="https://github.com/hzrd149/blossom/blob/master/buds/01.md#get-sha256---get-blob" target="_blank" rel="noopener noreferrer">BUD-01</a> endpoint is recommended.</p>
+<h2>Software Release</h2>
+<p>A release is an addressable event, as it is important for developers to be able to overwrite a bad release and update pointers to the right assets.</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 30063,
+  // full release notes, markdown allowed
+  &quot;content&quot;: &quot;&lt;release-notes&gt;&quot;,
+  &quot;tags&quot;: [
+    // REQUIRED: this MUST be the `d` tag of the application kind 32267
+    [&quot;i&quot;, &quot;&lt;app-id&gt;&quot;],
+
+    // REQUIRED: release version, i.e. 1.2.3, v0.1.2-rc1
+    [&quot;version&quot;, &quot;&lt;version&gt;&quot;],
+
+    // REQUIRED: MUST be the `i` and `version` tags joined by '@'
+    [&quot;d&quot;, &quot;&lt;app-id&gt;@&lt;version&gt;&quot;],
+
+    // REQUIRED: see Appendix B for channel IDs
+    [&quot;c&quot;, &quot;&lt;channel-id&gt;&quot;],
+
+    // REQUIRED, MULTIPLE: union of the platforms supported by all assets in this release
+    [&quot;f&quot;, &quot;&lt;platform-identifier&gt;&quot;],
+
+    // REQUIRED, MULTIPLE: software asset event ids (kind 3063)
+    [&quot;e&quot;, &quot;&lt;asset-event-id&gt;&quot;, &quot;&lt;relay-hint&gt;&quot;]
+  ]
+}
+</code></pre>
+<p>The <code>e</code> tags are pointers to all <a href="#software-asset">Software Assets</a> in this release. This event MUST be the authoritative source for assets belonging to a given version.</p>
+<p>The event's <code>created_at</code> timestamp MUST be the release date.</p>
+<p>A release version, typically a git tag, does not need to coincide with any of the linked asset versions.</p>
+<h2>Software Asset</h2>
+<p>An asset is a regular event, mainly used to cryptographically link a file through its SHA-256 hash. This kind is an extension of <a href="#" data-nip="94">kind 1063</a>.</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 3063,
+  &quot;content&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    // REQUIRED: asset identifier, here &quot;i&quot; stands for &quot;identifier&quot;, not &quot;infohash&quot;
+    [&quot;i&quot;, &quot;&lt;app-id&gt;&quot;],
+
+    // REQUIRED: SHA-256 hash of the asset
+    [&quot;x&quot;, &quot;&lt;sha256-hash&gt;&quot;],
+
+    // REQUIRED: version, i.e. 1.2.3, 0.1.2-rc1
+    [&quot;version&quot;, &quot;&lt;version&gt;&quot;],
+
+    // REQUIRED: MIME type of the asset, the primary source of truth for its runtime (see Appendix C)
+    [&quot;m&quot;, &quot;&lt;mime-type&gt;&quot;],
+
+    // REQUIRED, MULTIPLE: platforms this asset can run on (see Appendix A)
+    [&quot;f&quot;, &quot;&lt;platform-identifier&gt;&quot;],
+
+    // OPTIONAL, MULTIPLE: download URLs, may be Blossom URLs
+    [&quot;url&quot;, &quot;&lt;asset-url&gt;&quot;],
+
+    // OPTIONAL: size of the asset in bytes
+    [&quot;size&quot;, &quot;&lt;size-bytes&gt;&quot;],
+
+    // OPTIONAL: minimum platform version (see below)
+    [&quot;min_platform_version&quot;, &quot;&lt;min-platform-version&gt;&quot;],
+
+    // OPTIONAL: platform version the software was designed for
+    [&quot;target_platform_version&quot;, &quot;&lt;target-platform-version&gt;&quot;],
+
+    // OPTIONAL, MULTIPLE: NIPs supported by this software
+    [&quot;supported_nip&quot;, &quot;&lt;nip-id&gt;&quot;],
+
+    // OPTIONAL: name used to differentiate sibling assets of the same version, i.e. &quot;offline&quot;, &quot;fdroid&quot;
+    [&quot;variant&quot;, &quot;&lt;variant-name&gt;&quot;],
+
+    // OPTIONAL: original filename, used as a fallback to differentiate sibling assets when there is no `variant`
+    [&quot;filename&quot;, &quot;&lt;filename&gt;&quot;],
+
+    // OPTIONAL: commit used to build the asset (same as NIP-34), needed for reproducible builds
+    [&quot;commit&quot;, &quot;&lt;commit-id&gt;&quot;],
+
+    // OPTIONAL: minimum version of this asset that is still allowed to run (see Appendix D)
+    [&quot;min_allowed_version&quot;, &quot;&lt;version&gt;&quot;],
+
+    // REQUIRED for Android, OPTIONAL otherwise: integer version code
+    [&quot;version_code&quot;, &quot;&lt;version-code-int&gt;&quot;],
+
+    // OPTIONAL: minimum allowed version as an integer version code
+    [&quot;min_allowed_version_code&quot;, &quot;&lt;version-code-int&gt;&quot;],
+
+    // REQUIRED for Android APKs, MULTIPLE: SHA-256 hash of the APK signing certificate
+    [&quot;apk_certificate_hash&quot;, &quot;&lt;certificate-sha256-hash&gt;&quot;]
+  ]
+}
+</code></pre>
+<p>Both the asset <code>i</code> and <code>version</code> tags MAY be different from the application identifier and release version.</p>
+<p><code>min_platform_version</code> and <code>target_platform_version</code> refer to the runtime version when the MIME type implies one (e.g. VS Code for VSIX, Chrome for CRX) and to the operating system version otherwise (e.g. the Android API level, the macOS version).</p>
+<p>When no <code>url</code> is given, or none of them work, clients SHOULD locate the asset via its SHA-256 hash using a Blossom <a href="https://github.com/hzrd149/blossom/blob/master/buds/01.md#get-sha256---get-blob" target="_blank" rel="noopener noreferrer">BUD-01</a> endpoint.</p>
+<h2>App curation sets</h2>
+<p>Kind <code>30267</code> is a <a href="#" data-nip="51">NIP-51</a> set of applications.</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 30267,
+  &quot;content&quot;: &quot;&lt;encrypted private items, optional&gt;&quot;,
+  &quot;tags&quot;: [
+    [&quot;d&quot;, &quot;&lt;identifier&gt;&quot;],
+    [&quot;title&quot;, &quot;&lt;set title&gt;&quot;],
+    [&quot;description&quot;, &quot;&lt;set description&gt;&quot;],
+    [&quot;image&quot;, &quot;&lt;image-url&gt;&quot;],
+
+    // REQUIRED: the platform this set was made for
+    [&quot;f&quot;, &quot;&lt;platform-identifier&gt;&quot;],
+
+    // MULTIPLE: applications in this set, in order
+    [&quot;a&quot;, &quot;32267:&lt;pubkey&gt;:&lt;app-id&gt;&quot;, &quot;&lt;relay-url&gt;&quot;]
+  ]
+}
+</code></pre>
+<p>Only <code>a</code> tags pointing to kind <code>32267</code> are allowed. Private items are encrypted in <code>.content</code> following the standard <a href="#" data-nip="51">NIP-51</a> scheme, i.e. a NIP-44-encrypted stringified JSON array of <code>["a", ...]</code> tags.</p>
+<h2>Identity proofs</h2>
+<p>Kind <code>30509</code> links an X.509 certificate (for example, the one used to sign an Android APK) to the Nostr key that publishes the software, so clients can know which certificates a publisher controls:</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 30509,
+  &quot;content&quot;: &quot;&quot;,
+  &quot;created_at&quot;: &lt;timestamp&gt;,
+  &quot;tags&quot;: [
+    // lowercase hex SHA-256 of the DER-encoded certificate
+    [&quot;d&quot;, &quot;&lt;certificate-hash&gt;&quot;],
+
+    // base64 signature made with the certificate's private key
+    [&quot;signature&quot;, &quot;&lt;base64-signature&gt;&quot;],
+
+    // unix timestamp after which the proof is no longer valid
+    [&quot;expiry&quot;, &quot;&lt;timestamp&gt;&quot;],
+
+    // OPTIONAL: marks the proof as revoked
+    [&quot;revoked&quot;, &quot;&lt;reason&gt;&quot;]
+  ]
+}
+</code></pre>
+<p>The signed message is the UTF-8 string <code>Verifying at &lt;created_at&gt; until &lt;expiry&gt; that I control the following Nostr public key: &lt;hex-pubkey&gt;</code>, where <code>&lt;created_at&gt;</code> MUST be equal to the event's <code>created_at</code>. It is signed with RSA PKCS#1 v1.5 over SHA-256, with ECDSA over SHA-256 (ASN.1 DER signature), or with Ed25519 over the raw message, according to the certificate's key type.</p>
+<p>Before installing an Android asset, clients SHOULD fetch kind <code>30509</code> events with <code>{"#d": [&lt;apk_certificate_hash&gt;]}</code>. They SHOULD then verify the signature against the certificate embedded in the APK, and check that the proof is authored by the asset publisher and is neither expired nor revoked.</p>
+<h2>App catalog relays</h2>
+<p>Kind <code>10067</code> is a replaceable list of the relays a user wants to fetch kinds <code>32267</code>, <code>30063</code>, <code>3063</code> and <code>30267</code> from. It contains <code>r</code> tags with optional <code>read</code> or <code>write</code> markers, as in <a href="#" data-nip="65">NIP-65</a>. Private relays can be encrypted in <code>.content</code> following the <a href="#" data-nip="51">NIP-51</a> scheme.</p>
+<pre><code class="language-yaml">{
+  &quot;kind&quot;: 10067,
+  &quot;content&quot;: &quot;&quot;,
+  &quot;tags&quot;: [
+    [&quot;r&quot;, &quot;wss://relay.zapstore.dev&quot;],
+    [&quot;r&quot;, &quot;wss://relay.example.com&quot;, &quot;read&quot;]
+  ]
+}
+</code></pre>
+<h2>Appendix A: Platform identifiers</h2>
+<p>A platform is the specific underlying system on which the application is executed: a combination of operating system and hardware architecture. We use the <code>f</code> tag for this purpose, with the following identifiers loosely based on <code>uname -sm</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>OS</th>
+<th>Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>android-arm64-v8a</code></td>
+<td>Android</td>
+<td>ARMv8-A</td>
+</tr>
+<tr>
+<td><code>android-armeabi-v7a</code></td>
+<td>Android</td>
+<td>ARMv7-A</td>
+</tr>
+<tr>
+<td><code>android-x86</code></td>
+<td>Android</td>
+<td>x86</td>
+</tr>
+<tr>
+<td><code>android-x86_64</code></td>
+<td>Android</td>
+<td>x86-64</td>
+</tr>
+<tr>
+<td><code>darwin-arm64</code></td>
+<td>macOS</td>
+<td>ARM64</td>
+</tr>
+<tr>
+<td><code>darwin-x86_64</code></td>
+<td>macOS</td>
+<td>x86-64</td>
+</tr>
+<tr>
+<td><code>linux-aarch64</code></td>
+<td>Linux</td>
+<td>ARM64</td>
+</tr>
+<tr>
+<td><code>linux-x86_64</code></td>
+<td>Linux</td>
+<td>x86-64</td>
+</tr>
+<tr>
+<td><code>linux-armv7l</code></td>
+<td>Linux</td>
+<td>ARMv7 (32-bit)</td>
+</tr>
+<tr>
+<td><code>linux-riscv64</code></td>
+<td>Linux</td>
+<td>RISC-V 64-bit</td>
+</tr>
+<tr>
+<td><code>windows-aarch64</code></td>
+<td>Windows</td>
+<td>ARM64</td>
+</tr>
+<tr>
+<td><code>windows-x86_64</code></td>
+<td>Windows</td>
+<td>x86-64</td>
+</tr>
+<tr>
+<td><code>ios-arm64</code></td>
+<td>iOS</td>
+<td>ARM64</td>
+</tr>
+<tr>
+<td><code>freebsd-x86_64</code></td>
+<td>FreeBSD</td>
+<td>x86-64</td>
+</tr>
+<tr>
+<td><code>freebsd-aarch64</code></td>
+<td>FreeBSD</td>
+<td>ARM64</td>
+</tr>
+<tr>
+<td><code>wasm32</code></td>
+<td>WebAssembly</td>
+<td>WASM 32-bit</td>
+</tr>
+<tr>
+<td><code>wasm64</code></td>
+<td>WebAssembly</td>
+<td>WASM 64-bit</td>
+</tr>
+<tr>
+<td><code>wasi-wasm32</code></td>
+<td>WASI</td>
+<td>WASM 32-bit</td>
+</tr>
+<tr>
+<td><code>wasi-wasm64</code></td>
+<td>WASI</td>
+<td>WASM 64-bit</td>
+</tr>
+</tbody>
+</table>
+<p>Universal builds (e.g. an APK without native libraries, or a macOS fat binary) MUST list every architecture they support.</p>
+<h2>Appendix B: Channel IDs</h2>
+<p>Standard channel identifiers:</p>
+<ul>
+<li><code>main</code> (default)</li>
+<li><code>beta</code></li>
+<li><code>nightly</code></li>
+<li><code>dev</code></li>
+</ul>
+<p>Custom channel identifiers MAY be used for organization-specific needs (e.g. <code>internal</code>, <code>canary</code>, <code>lts</code>).</p>
+<h2>Appendix C: MIME types</h2>
+<p>The MIME type is the primary source of truth for determining the asset's runtime and handling. Generic archives (e.g. <code>application/gzip</code>, <code>application/zip</code>) and dependency-based packages (e.g. <code>.deb</code>, <code>.rpm</code>) are NOT supported.</p>
+<table>
+<thead>
+<tr>
+<th>MIME type</th>
+<th>Platform/Runtime</th>
+<th>Common Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application/vnd.android.package-archive</code></td>
+<td>Android</td>
+<td><code>.apk</code></td>
+</tr>
+<tr>
+<td><code>application/vnd.apple.ipa</code></td>
+<td>iOS</td>
+<td><code>.ipa</code></td>
+</tr>
+<tr>
+<td><code>application/x-apple-diskimage</code></td>
+<td>macOS</td>
+<td><code>.dmg</code></td>
+</tr>
+<tr>
+<td><code>application/vnd.apple.installer+xml</code></td>
+<td>macOS</td>
+<td><code>.pkg</code></td>
+</tr>
+<tr>
+<td><code>application/x-msi</code></td>
+<td>Windows</td>
+<td><code>.msi</code></td>
+</tr>
+<tr>
+<td><code>application/vnd.appimage</code></td>
+<td>Linux</td>
+<td><code>.AppImage</code></td>
+</tr>
+<tr>
+<td><code>application/vnd.flatpak</code></td>
+<td>Linux (Flatpak)</td>
+<td><code>.flatpak</code></td>
+</tr>
+<tr>
+<td><code>application/vnd.oci.image.manifest.v1+json</code></td>
+<td>OCI (Docker/Podman)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>application/x-executable</code></td>
+<td>Linux (ELF)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>application/x-mach-binary</code></td>
+<td>macOS (Mach-O)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>application/vnd.microsoft.portable-executable</code></td>
+<td>Windows (PE)</td>
+<td><code>.exe</code></td>
+</tr>
+<tr>
+<td><code>application/vsix</code></td>
+<td>VS Code</td>
+<td><code>.vsix</code></td>
+</tr>
+<tr>
+<td><code>application/x-chrome-extension</code></td>
+<td>Chrome / Chromium</td>
+<td><code>.crx</code></td>
+</tr>
+<tr>
+<td><code>application/x-xpinstall</code></td>
+<td>Firefox</td>
+<td><code>.xpi</code></td>
+</tr>
+<tr>
+<td><code>application/wasm</code></td>
+<td>Browser / WASI</td>
+<td><code>.wasm</code></td>
+</tr>
+<tr>
+<td><code>application/webbundle</code></td>
+<td>Browser (PWA)</td>
+<td><code>.wbn</code>, <code>.swbn</code></td>
+</tr>
+</tbody>
+</table>
+<p>Native executables (<code>application/x-executable</code>, <code>application/x-mach-binary</code>, <code>application/vnd.microsoft.portable-executable</code>) SHOULD be statically linked. Self-contained formats like AppImage or Flatpak are preferred when additional dependencies are required.</p>
+<h2>Appendix D: Version comparison</h2>
+<p>Version strings are used in the <code>version</code>, <code>min_platform_version</code>, <code>target_platform_version</code> and <code>min_allowed_version</code> tags. Implementations MUST follow <a href="https://semver.org/" target="_blank" rel="noopener noreferrer">Semantic Versioning 2.0.0</a> precedence rules for versions that conform to SemVer. Other versions are compared as follows:</p>
+<ol>
+<li>Split the version string into segments using <code>.</code>, <code>-</code> and <code>_</code> as delimiters.</li>
+<li>Compare segments left-to-right:
+   - numeric segments are compared as integers: <code>9 &lt; 10 &lt; 100</code>;
+   - alphanumeric segments are compared lexicographically (case-insensitive);
+   - numeric segments sort before alphanumeric segments;
+   - missing segments are less than present segments: <code>1.0 &lt; 1.0.0 &lt; 1.0.0.1</code>.</li>
+</ol>
+<p>Common pre-release identifiers sort as <code>dev</code> &lt; <code>alpha</code> &lt; <code>beta</code> &lt; <code>rc</code>:</p>
+<pre><code>1.0.0-dev &lt; 1.0.0-alpha &lt; 1.0.0-alpha.2 &lt; 1.0.0-beta &lt; 1.0.0-beta.2 &lt; 1.0.0-rc1 &lt; 1.0.0 &lt; 1.0.1
+</code></pre>
+<p>Purely numeric versions (e.g. Android API levels) are compared directly as integers. <code>version_code</code> and <code>min_allowed_version_code</code> MUST be monotonically increasing integers.</p>
+<h2>Appendix E: Attribution</h2>
+<p>Signers MAY include other pubkeys as <code>p</code> tags and <code>zap</code> tags as per <a href="#" data-nip="57">NIP-57 - Appendix G</a> in any of the event kinds defined here. This is useful when the signer is not the maintainer of the software, or in the case of multiple authors.</p>
+</article>

@@ -108,7 +108,7 @@ to allow smooth resolution switching without interrupting audio. The <code>ov</c
 <li><code>origin</code> - Track original platform and ID: <code>["origin", "&lt;platform&gt;", "&lt;external-id&gt;", "&lt;original-url&gt;", "&lt;optional-metadata&gt;"]</code></li>
 </ul>
 <pre><code class="language-yaml">{
-  &quot;id&quot;: &quot;&lt;32-bytes lowercase hex-encoded SHA-256 of the the serialized event data&gt;&quot;,
+  &quot;id&quot;: &quot;&lt;32-bytes lowercase hex-encoded SHA-256 of the serialized event data&gt;&quot;,
   &quot;pubkey&quot;: &quot;&lt;32-bytes lowercase hex-encoded public key of the event creator&gt;&quot;,
   &quot;created_at&quot;: &lt;Unix timestamp in seconds&gt;,
   &quot;kind&quot;: 21 | 22,
@@ -151,7 +151,7 @@ to allow smooth resolution switching without interrupting audio. The <code>ov</c
 </code></pre>
 <h2>Addressable Event Example</h2>
 <pre><code class="language-yaml">{
-  &quot;id&quot;: &lt;32-bytes lowercase hex-encoded SHA-256 of the the serialized event data&gt;,
+  &quot;id&quot;: &lt;32-bytes lowercase hex-encoded SHA-256 of the serialized event data&gt;,
   &quot;pubkey&quot;: &lt;32-bytes lowercase hex-encoded public key of the event creator&gt;,
   &quot;created_at&quot;: &lt;Unix timestamp in seconds&gt;,
   &quot;kind&quot;: 34235 | 34236,

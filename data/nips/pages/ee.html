@@ -35,7 +35,7 @@
 </blockquote>
 <p>The MLS protocol's job is to manage and evolve the cryptographic state of a group. This includes managing the membership of a group, the cryptographic state of a group (ratchet tree, keys, and encryption/decryption/authentication of messages), and managing the evolution of the group over time.</p>
 <h3>Groups</h3>
-<p>Groups are created by their first member, who then invites one or more other members. Groups evolve over time in blocks called <code>Epochs</code>. New epochs are proposed via one ore more <code>Proposal</code> messages and then committed to via a <code>Commit</code> message.</p>
+<p>Groups are created by their first member, who then invites one or more other members. Groups evolve over time in blocks called <code>Epochs</code>. New epochs are proposed via one or more <code>Proposal</code> messages and then committed to via a <code>Commit</code> message.</p>
 <h3>Clients</h3>
 <p>The device/client pair (e.g. Primal on iOS or Coracle on web) with which a user joins the group is represented as a <code>LeafNode</code> in the tree. The terms <code>Client</code> and <code>Member</code> are interchangeable in this regard. It is not possible to share group state across multiple <code>Clients</code>. If a user joins a group from 2 separate devices, their state is separate and they will be tracked as 2 separate members of the group.</p>
 <h3>Messages</h3>
@@ -95,7 +95,7 @@
 <p>A <code>Credential</code> in MLS is an assertion of who the user is coupled with a signing key. When constructing <code>Credentials</code> for MLS, clients MUST use the <code>BasicCredential</code> type and set the <code>identity</code> value as the 32-byte hex-encoded public key of the user's Nostr identity key. Clients MUST not allow users to change the identity field and MUST validate that all <code>Proposal</code> messages do not attempt to change the identity field on any credential in the group.</p>
 <p>A <code>Credential</code> also has an associated signing key. The initial signing key for a user is included in the KeyPackage event. The signing key MUST be different from the user's Nostr identity key. This signing key SHOULD be rotated over time to provide improved post-compromise security.</p>
 <h2>Nostr Group Data Extension</h2>
-<p>As mentioned above, the <code>nostr_group_data</code> extension is a required MLS extension used to associate Nostr-specific data with an MLS group in a cryptographically secure and proveable way. This extension MUST be included as a required capability when creating a new group.</p>
+<p>As mentioned above, the <code>nostr_group_data</code> extension is a required MLS extension used to associate Nostr-specific data with an MLS group in a cryptographically secure and provable way. This extension MUST be included as a required capability when creating a new group.</p>
 <p>The extension stores the following data about the group:</p>
 <ul>
 <li><code>nostr_group_id</code>: A 32-byte ID for the group. This is a different value from the group ID used by MLS and CAN be changed over time. This value is the group ID value used in the <code>h</code> tags when sending group message events.</li>
@@ -200,7 +200,7 @@
 <li>The <code>h</code> tag is the nostr group ID value (from the Nostr Group Data Extension).</li>
 </ul>
 <h3>Application Messages</h3>
-<p>Application messages are the messages that are sent within the group by members. These are contained within the <code>MLSMessage</code> object. The format of these messages should be unsigned Nostr events of the appropriate kind. For normal DM or group messages, clents SHOULD use <code>kind: 9</code> chat message events. If the user reacts to a message, it would be a <code>kind: 7</code> event, and so on.</p>
+<p>Application messages are the messages that are sent within the group by members. These are contained within the <code>MLSMessage</code> object. The format of these messages should be unsigned Nostr events of the appropriate kind. For normal DM or group messages, clients SHOULD use <code>kind: 9</code> chat message events. If the user reacts to a message, it would be a <code>kind: 7</code> event, and so on.</p>
 <p>This means that once the application message has been decrypted and deserialized, clients can store those events and treat them as any other Nostr event, effectively creating a private Nostr feed of the group's activity and taking advantage of all the features of Nostr.</p>
 <p>These inner unsigned Nostr events MUST use the member's Nostr identity key for the <code>pubkey</code> field and clients MUST check that the identity of them member who sent the message matches the pubkey of the inner Nostr event.</p>
 <p>These Nostr events MUST remain <strong>unsigned</strong> to ensure that if they were to leak to relays they would not be published publicly. These Nostr events MUST not include any "h" tags or other tags that would identify the group that they belong to.</p>
