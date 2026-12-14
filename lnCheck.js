@@ -241,9 +241,39 @@ import {decodeInvoice, describeLnurl, detectKind, formatAmount, formatReport, ln
         append(fields, problemList(invoice.problems), code('The invoice, decoded', JSON.stringify(invoice, null, 2)));
     }
 
+    /** Where the site's reader lives — the same host podcast feeds are read through. */
+    function readerBase() {
+        const declared = document.querySelector('meta[name="feed-reader"]')?.getAttribute('content');
+        if (declared) return declared.replace(/\/+$/, '');
+        const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+        return local ? 'http://127.0.0.1:8860' : 'https://feeds.domen.si';
+    }
+
+    /**
+     * A second route for a document this browser is not allowed to read.
+     *
+     * A content blocker refuses the third-party request before it leaves the page, and from inside the
+     * page that is indistinguishable from a missing CORS header or a dead host — "Failed to fetch" is all
+     * three. The site's own reader is a host the reader already allows for podcasts, and it fetches the
+     * document server-side: it answers with the origin's status and the body as received, so nothing is
+     * guessed from a failure. The report names the reader when this route was the one that worked.
+     */
+    async function readThroughReader(url) {
+        try {
+            const response = await fetch(`${readerBase()}/raw?url=${encodeURIComponent(url)}`,
+                {cache: 'no-store', headers: {Accept: 'application/json'}});
+            if (!response.ok) return null;
+            const payload = await response.json();
+            if (!payload || payload.ok !== true || typeof payload.document !== 'string') return null;
+            return {status: payload.status, document: payload.document};
+        } catch {
+            return null;
+        }
+    }
+
     async function fetchJson(url) {
         const started = performance.now();
-        const record = {url, status: null, ms: null, body: '', error: '', contentType: ''};
+        const record = {url, status: null, ms: null, body: '', error: '', contentType: '', via: ''};
         try {
             const response = await fetch(url, {cache: 'no-store', headers: {Accept: 'application/json'}});
             record.status = response.status;
@@ -252,8 +282,18 @@ import {decodeInvoice, describeLnurl, detectKind, formatAmount, formatReport, ln
             record.ms = Math.round(performance.now() - started);
             if (!response.ok) record.error = `the server answered ${response.status}`;
         } catch (error) {
+            // Before calling the endpoint unreadable, try the one route that can tell a blocked browser
+            // apart from an unreachable host: the site's own reader.
+            const proxied = await readThroughReader(url);
             record.ms = Math.round(performance.now() - started);
-            record.error = `${error.message} — the browser could not read the answer at all, which is what a missing CORS header, a blocker or an unreachable host all look like from here`;
+            if (proxied) {
+                record.status = proxied.status;
+                record.contentType = 'read through the site reader';
+                record.body = proxied.document.slice(0, 4000);
+                record.via = readerBase();
+            } else {
+                record.error = `${error.message} — the browser could not read the answer at all, which is what a missing CORS header, a blocker or an unreachable host all look like from here`;
+            }
         }
         return record;
     }
@@ -265,6 +305,7 @@ import {decodeInvoice, describeLnurl, detectKind, formatAmount, formatReport, ln
             ['HTTP status', record.status === null ? 'no answer' : record.status],
             ['Content type', record.contentType],
             ['Time', record.ms === null ? '' : `${record.ms} ms`],
+            ...(record.via ? [['Read through', `${record.via} — the browser's own request never reached the endpoint`]] : []),
             ['Error', record.error],
         ]));
         return box;
