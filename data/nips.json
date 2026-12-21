@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-14T05:10:19Z",
+  "generatedAt": "2026-12-21T05:10:05Z",
   "upstream": {
     "repo": "https://github.com/nostr-protocol/nips",
-    "commit": "adf7c72659a9b4e61231bbf042b9af31e66bd082",
-    "committedAt": "2026-12-13T20:45:10-03:00",
-    "mirror": "moved 8efedb1 -> adf7c72"
+    "commit": "6de9d2415411fbaf8f6fa808eb0332d643392479",
+    "committedAt": "2026-12-16T16:09:51-03:00",
+    "mirror": "already at 6de9d24"
   },
   "counts": {
     "nips": 101,
