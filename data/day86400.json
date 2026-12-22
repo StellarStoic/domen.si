@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-21T16:20:03.853459+00:00",
+ "builtAt": "2026-12-22T06:20:35.979899+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-20T16:20:03.853459+00:00",
-  "to": "2026-12-21T16:20:03.853459+00:00"
+  "from": "2026-12-21T06:20:35.979899+00:00",
+  "to": "2026-12-22T06:20:35.979899+00:00"
  },
  "counts": {
   "total": 14,
@@ -123,6 +123,15 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2160 klicev. Med 596 interventnimi dogodki smo policisti med drugim obravnavali 120 prometnih nesreč, 44 kršitev javnega reda in miru ter 54 kaznivih dejanj. V 113 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lažje, v 3 nesrečah pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznike. Zaradi kršitve javnega reda in miru smo opravili 31 intervencij na javnem kraju, 13 pa v zasebnih prostorih. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 19 tatvin, 12 vlomov, 8 poškodovanj tuje stvari, 7 povzročitev telesne poškodbe, 4 kazniva dejanja nasilja v družini, 2 ponarejanji denarja, 1 drzno tatvino ter 1 grožnjo. V zadnjih 24 urah je bilo obravnavanih 57 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 54 na območju PU Novo mesto, 2 na območju PU Koper in 1 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (13), Afganistana (11), Pakistana (6).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129905-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1972",
+   "published": "2026-12-22T04:29:25+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "Generalna policijska uprava",
    "title": "Razveselili otroke, ki na Pediatrični kliniki preživljajo praznične dni",
@@ -156,15 +165,6 @@
    "text": "V preteklem tednu sta se na slovenskih cestah zgodili 2 smrtni prometni nesreči, v katerih sta umrli 2 osebi. V letošnjem letu so slovenske ceste terjale 86 smrtnih žrtev, v enakem obdobju lanskega leta pa 89 smrtnih žrtev.",
    "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129887-stanje-prometne-varnosti-2026-od-14-do-20-decembra",
    "published": "2026-12-21T09:31:43+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1598 klicev. Med 428 interventnimi dogodki smo policisti med drugim obravnavali 52 prometnih nesreč, 35 kršitev javnega reda in miru ter 34 kaznivih dejanj. V 47 prometnih nesrečah je nastala premoženjska škoda, v 5 nesrečah so bili udeleženci lažje telesno poškodovani. Zaradi kršitve javnega reda in miru smo opravili 25 intervencij na javnem kraju, 10 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 14 tatvin, 12 vlomov, 5 povzročitev telesne poškodbe, 2 grožnji, 1 kaznivo dejanje nasilja v družini. V zadnjih 24 urah je bilo obravnavanih 35 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 28 na območju PU Novo mesto, 4 na območju PU Koper, 2 na območju PU Maribor, 1 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (14), Egipta (4), Turčije (4).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129884-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1971",
-   "published": "2026-12-21T04:27:57+00:00"
   }
  ]
 }
