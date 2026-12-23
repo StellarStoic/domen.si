@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-22T16:20:35.844259+00:00",
+ "builtAt": "2026-12-23T06:20:57.430445+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-21T16:20:35.844259+00:00",
-  "to": "2026-12-22T16:20:35.844259+00:00"
+  "from": "2026-12-22T06:20:57.430445+00:00",
+  "to": "2026-12-23T06:20:57.430445+00:00"
  },
  "counts": {
   "total": 18,
@@ -135,6 +135,15 @@
    "source": "policija",
    "topic": "dogodki",
    "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2222 klicev. Med 625 interventnimi dogodki smo policisti med drugim obravnavali 144 prometnih nesreč, 52 kršitev javnega reda in miru ter 57 kaznivih dejanj. V 129 prometnih nesrečah je nastala premoženjska škoda, v 14 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 3 voznike. Zaradi kršitve javnega reda in miru smo opravili 36 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 5 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 18 tatvin, 13 vlomov, 6 poškodovanj tuje stvari, 6 groženj, 4 kazniva dejanja nasilja v družini, 3 povzročitve telesne poškodbe, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop, 1 drzno tatvino, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo. V zadnjih 24 urah je bilo obravnavanih 31 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 29 na območju PU Novo mesto in 2 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (10), Afganistana (5) in Maroka (3).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129932-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1973",
+   "published": "2026-12-23T04:33:29+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
    "title": "V Celju je bil ukraden Renault modus",
    "text": "Preko noči je bil v Celju ukraden Renault modus, sive barve, letnik 2011, registrskih oznak CEAC-039.",
    "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129929-v-celju-je-bil-ukraden-renault-modus",
@@ -193,15 +202,6 @@
    "text": "Ob odpiranju slovenskih smučišč in pred božično-novoletnimi prazniki skupaj s Smučarsko zvezo Slovenije in Združenjem slovenskih žičničarjev pripravljamo novinarsko konferenco o varnosti na smučiščih, ki bo v torek, 22. decembra 2026 , ob 10.00 v sejni sobi Smučarske zveze Slovenije, Podutiška cesta 146, Ljubljana.",
    "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129908-ob-odpiranju-slovenskih-smucisc-bomo-opozorili-na-varnost-na-snegu-vabilo-na-novinarsko-konferenco",
    "published": "2026-12-22T06:36:46+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2160 klicev. Med 596 interventnimi dogodki smo policisti med drugim obravnavali 120 prometnih nesreč, 44 kršitev javnega reda in miru ter 54 kaznivih dejanj. V 113 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lažje, v 3 nesrečah pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 4 voznike. Zaradi kršitve javnega reda in miru smo opravili 31 intervencij na javnem kraju, 13 pa v zasebnih prostorih. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 19 tatvin, 12 vlomov, 8 poškodovanj tuje stvari, 7 povzročitev telesne poškodbe, 4 kazniva dejanja nasilja v družini, 2 ponarejanji denarja, 1 drzno tatvino ter 1 grožnjo. V zadnjih 24 urah je bilo obravnavanih 57 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 54 na območju PU Novo mesto, 2 na območju PU Koper in 1 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (13), Afganistana (11), Pakistana (6).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129905-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1972",
-   "published": "2026-12-22T04:29:25+00:00"
   }
  ]
 }
