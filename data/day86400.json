@@ -1,23 +1,23 @@
 {
- "builtAt": "2026-12-23T06:20:57.430445+00:00",
+ "builtAt": "2026-12-23T16:20:57.238643+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-22T06:20:57.430445+00:00",
-  "to": "2026-12-23T06:20:57.430445+00:00"
+  "from": "2026-12-22T16:20:57.238643+00:00",
+  "to": "2026-12-23T16:20:57.238643+00:00"
  },
  "counts": {
-  "total": 18,
-  "cz": 10,
-  "policija": 8
+  "total": 14,
+  "cz": 11,
+  "policija": 3
  },
  "bulletin": {
-  "day": "22. 12. 2026",
-  "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/"
+  "day": "23. 12. 2026",
+  "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/"
  },
  "sources": {
   "cz": {
    "label": "CZ — dnevni informativni bilten",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/"
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/"
   },
   "policija": {
    "label": "Policija — sporočila in dogodki",
@@ -26,17 +26,17 @@
  },
  "failures": [],
  "categories": [
+  "Delovne nesreče",
+  "Eksplozije",
   "Generalna policijska uprava",
-  "Močan veter z deževjem",
-  "Najdbe neeksplodiranih ubojnih sredstev",
   "Nesreče v cestnem prometu",
   "Nesreče z nevarnimi snovmi",
-  "PU Kranj",
-  "Pogrešane osebe, živali in stvari",
   "Policija",
   "Požari na prometnih sredstvih",
+  "Požari v komunalnih in drugih zabojnikih",
+  "Požari v naravi oziroma na prostem",
   "Požari v objektih",
-  "Sproščanja nevarnih plinov",
+  "Reševanja obolelih oseb",
   "Tehnična in druga pomoč",
   "Uvod"
  ],
@@ -46,90 +46,117 @@
    "topic": "bilten",
    "category": "Uvod",
    "title": "Uvod",
-   "text": "Pomembnejši dogodki s področja sistema varstva pred naravnimi in drugimi nesrečami dne 21. decembra 2026.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Pomembnejši dogodki s področja sistema varstva pred naravnimi in drugimi nesrečami dne 22. decembra 2026.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
-   "category": "Močan veter z deževjem",
-   "title": "Močan veter z deževjem",
-   "text": "Zaradi obilnih padavin in močnega vetra, ki sta v nedeljo in ponedeljek prizadela predvsem severozahodni del države, so bile za odpravljanje posledic aktivirane dve poklicni gasilski enoti in 11 prostovoljnih gasilskih društev. Gasilci so iz objektov črpali meteorno vodo, prekrivali poškodovana oziroma odkrita ostrešja ter odstranjevali podrta drevesa.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "category": "Delovne nesreče",
+   "title": "Delovne nesreče",
+   "text": "Regijski center za obveščanje Celje Ob 6.56 je na Partizanski cesti v Velenju prišlo do delovne nesreče. Gasilci PGE Velenje so nudili pomoč reševalcem NMP Velenje pri oskrbi poškodovane osebe. Oseba je bila prepeljana v SB Celje.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
-   "category": "Pogrešane osebe, živali in stvari",
-   "title": "Pogrešane osebe, živali in stvari",
-   "text": "Regijski center za obveščanje Ljubljana Ob 8.13 se je na območju naselja Lazec, občina Loški potok, pod vodstvom Policije nadaljevalo iskanje osebe, pogrešane od 20.12.2026. Posredovali so gasilci PGD Hrib - Loški potok, Podpreska, Mali log, Trava, Travnik Retje in Ribnica. Pregledali so širšo območje, vendar pogrešane osebe niso našli.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "category": "Reševanja obolelih oseb",
+   "title": "Reševanja obolelih oseb",
+   "text": "Regijski center za obveščanje Maribor Ob 8.46 so v naselju Kozjak pri Ceršaku, občina Šentilj, gasilci PGD Ceršak osvetljevali kraj dogodka in nudili prvo pomoč poškodovani osebi do prihoda reševalcev NMP.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
    "category": "Nesreče v cestnem prometu",
    "title": "Nesreče v cestnem prometu",
-   "text": "Regijski center za obveščanje Brežice Ob 5.34 sta na avtocesti v naselju Gorenje Skopice v občini Brežice trčili osebno in tovorno vozilo. Gasilci PGE Krško so zavarovali in razsvetljevali kraj dogodka, poškodovanima osebama nudili pomoč do prihoda reševalcev nujne medicinske pomoči ter odklopili akumulatorja. Reševalci NMP Krško so poškodovani osebi prepeljali v SB Brežice. Regijski center za obveščanje Celje Ob 12.53 sta v naselju Spodnje Sečovo v občini Rogaška Slatina trčili osebno in kombinirano vozilo. Pri tem se je kombinirano vozilo prevrnilo. Gasilci PGD Steklarna Rogaška Slatina so zavarovali kraj dogodka, odklopili akumulatorja, pomagali vlečni službi pri odstranitvi vozila, nevtralizirali razlite motorne tekočine ter očistili vozišče. Poškodovanih oseb ni bilo. Regijski center za obveščanje Kranj Ob 7.13 je v naselju Spodnja Bela v občini Preddvor osebno vozilo zapeljalo v obcestni jarek. Gasilci GARS Kranj so zavarovali kraj dogodka, odklopili akumulator, poškodovani osebi nudili pomoč do prihoda reševalcev NMP, s tehničnim posegom vozilo izvlekli na cestišče ter nevtralizirali razlite motorne tekočine. Regijski center za obveščanje Ljubljana Ob 16.29 so na Kolodvorski cesti v Kočevju trčila tovorno in dve osebni vozili. Gasilci PGD Kočevje so zavarovali kraj dogodka, s tehničnim posegom rešili ukleščeno osebo iz vozila, odklopili akumulator ter nevtralizirali razlite motorne tekočine. V dogodku je bila ena oseba poškodovana. Regijski center za obveščanje Nova Gorica Ob 9.59 je v naselju Žagolič v občini Ajdovščina osebno vozilo zapeljalo s cestišča in trčilo v brežino. Gasilci GRC Ajdovščina so zavarovali kraj dogodka, odklopili akumulator in s tehničnim posegom vozilo postavili nazaj na vozišče. V nesreči ni bilo poškodovanih oseb. Regijski center za obveščanje Ptuj Ob 18.38 sta v Hajdošah, občina Hajdina, trčili osebni vozili. Gasilci PGD Ptuj so zavarovali in razsvetljevali kraj dogodka, s tehničnim posegom rešili ujetega voznika, pomagali reševalcem in nevtralizirali razlite motorne tekočine. Dve poškodovani osebi so na zdravljenje v SB Ptuj prepeljali reševalci NMP Ptuj.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Regijski center za obveščanje Celje Ob 7.19 sta v naselju Ložnica pri Žalcu, občina Žalec, trčili osebni vozili. Gasilci PGE Celje in PGD Ložnica so zavarovali kraj dogodka, odklopili akumulatorja, nudili prvo pomoč poškodovani osebi do prihoda reševalcev NMP in nevtralizirali iztekle motorne tekočine. Poškodovana oseba je bila prepeljana v SB Celje. Ob 10.48 je v naselju Bodriška vas, občina Šmarje pri Jelšah, osebno vozilo zapeljalo s cestišča in trčilo v drevo. Gasilci PGD Steklarna Rogaška Slatina in Šmarje pri Jelšah so zavarovali kraj dogodka in odklopili akumulator. Poškodovanih ni bilo. Regijski center za obveščanje Kranj Ob 8.42 je na cesti Jereka–Koprivnik, občina Bohinj, osebno vozilo zapeljalo s cestišča. Gasilci PGD Bohinjska Bistrica so zavarovali kraj dogodka in s tehničnim posegom vozilo postavili na cestišče. Poškodovanih ni bilo. Regijski center za obveščanje Ljubljana Ob 15.45 je na primorski avtocesti Logatec–Vrhnika pri Štampetovem mostu, občina Vrhnika, osebno vozilo trčilo v ograjo. Gasilci Dolnji Logatec in Stara Vrhnika so zavarovali kraj dogodka, nevtralizirali iztekle tekočine in odklopili akumulator. Poškodovanih ni bilo. Regijski center za obveščanje Nova Gorica Ob 8.14 je na cesti Solkan–Lokve pri naselju Ravnica v občini Nova Gorica osebno vozilo zapeljalo s cestišča in trčilo v zid. Gasilci JZ GRD GE Nova Gorica so zavarovali kraj dogodka, odklopili akumulator, nevtralizirali razlite motorne tekočine in odstranili poškodovano vozilo. Reševalci NMP Nova Gorica so na kraju oskrbeli poškodovano osebo in jo prepeljali v SB Šempeter. Regijski center za obveščanje Slovenj Gradec Ob 9.34 je v ulici Trg v občini Prevalje osebno vozilo zapeljalo s cestišča in se prevrnilo na bok. Gasilci KGZ Ravne so zavarovali kraj dogodka, nudili prvo pomoč poškodovanima osebama do prihoda reševalcev NMP, odklopili akumulator, nevtralizirali razlite motorne tekočine in vozilo postavili nazaj na cestišče. Poškodovani osebi sta bili prepeljani v SB Slovenj Gradec.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
    "category": "Požari v objektih",
    "title": "Požari v objektih",
-   "text": "Regijski center za obveščanje Kranj Ob 11.16 sta v naselju Breg v občini Žirovnica goreli ostrešji brunarice in gospodarskega objekta. Gasilci PGD Smokuč, Zabreznica in GARS Jesenice so zavarovali kraj dogodka, pogasili požar, odkrili obe ostrešji, iznesli goreče predmete, prezračili objekta ter ju pregledali s termovizijsko kamero. Regijski center za obveščanje Ljubljana Ob 10.50 so v Peskah v Trzinu gorele saje v dimniški tuljavi gostinskega objekta. Gasilci PGD Trzin so zavarovali kraj dogodka, nadzorovali izgorevanje saj, prezračili prostore ter s termovizijsko kamero pregledali okolico dimnika. Ob 17.50 so na Tržaški cesti v Brezovici pri Ljubljani, občina Brezovica, gorele saje v dimniški tuljavi stanovanjskega objekta. Gasilci PGD Brezovica pri Ljubljani so zavarovali kraj dogodka, pogasili požar, očistili dimnik, prezračili objekt ter ga pregledali s termovizijsko kamero. Ob 20.02 je v Vegovi ulici v Moravčah v domu upokojencev gorel adventni venček. Zaposleni so požar pogasili. Gasilci PGD Moravče so prezračili prostore. Reševalci NMP so pregledali eno osebo.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Regijski center za obveščanje Ljubljana Ob 20.23 je v Ulici bratov Babnik v Ljubljani dimniški požar v stanovanjskem objektu zajel tudi ostrešje in notranje prostore. Gasilci PGD Dravlje, Zgornja Šiška in GB Ljubljana so zavarovali kraj dogodka, izklopili električno napajanje, zaprli plinsko pipo in pogasili požar. Odkrili so približno 100 kvadratnih metrov ostrešja, dodatno zalili skrita žarišča ter območje pregledali s termovizijsko kamero. Po končani sanaciji požarišča so ostrešje začasno prekrili. Regijski center za obveščanje Maribor Ob 18.20 je v naselju Jareninski Dol v občini Pesnica v stanovanjskem objektu zagorela peč na pelete. Gasilci PGD Jarenina in Pernica so zavarovali kraj dogodka, požar pogasili, prezračili objekt ter ga pregledali s termovizijsko kamero. Regijski center za obveščanje Murska Sobota Ob 17.57 je v Slomškovi ulici v Murski Soboti v kletnih prostorih nestanovanjskega objekta gorel bojler. Gasilci PGD Murska Sobota so požar pogasili in prezračili prostore. Regijski center za obveščanje Postojna Ob 21.43 so v naselju Senadole v občini Divača gorele saje v dimniški tuljavi. Gasilci PGE Sežana in PGD Senožeče so zavarovali kraj dogodka, pogasili požar, očistili dimniško tuljavo ter okolico dimnika pregledali s termovizijsko kamero.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
    "category": "Požari na prometnih sredstvih",
    "title": "Požari na prometnih sredstvih",
-   "text": "Regijski center za obveščanje Ljubljana Ob 4.10 je na Dunajski cesti v Ljubljani gorelo osebno vozilo. Gasilci GB Ljubljana in PGD Črnuče so požar pogasili in odklopili akumulator. Ob 8.09 je v naselju Loka pri Mengšu v občini Mengeš gorelo osebno vozilo. Gasilci PGD Loka pri Mengšu, Mengeš in Topole so zavarovali kraj dogodka, pogasili požar, odklopili akumulator ter pregledali okolico s termovizijsko kamero. Regijski center za obveščanje Nova Gorica Ob 8.04 je v Novi Gorici zaradi okvare motorja gorelo osebno vozilo. Gasilci JZ GRD GE Nova Gorica so zavarovali kraj dogodka, pogasili požar in odklopili akumulator. O dogodku je bila obveščena tudi policija.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Regijski center za obveščanje Brežice Ob 2.03 je v Boštanju, občina Sevnica, gorel delovni stroj. Gasilci PGD Boštanj in Sevnica so požar pogasili in vozilo pregledali s termovizijsko kamero.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
-   "category": "Sproščanja nevarnih plinov",
-   "title": "Sproščanja nevarnih plinov",
-   "text": "Regijski center za obveščanje Novo mesto Ob 13.51 so v naselju Bučka v občini Škocjan v stanovanjskem objektu zaznali vonj po plinu. Gasilci GRC Novo mesto in PGD Škocjan so zavarovali kraj dogodka, iz objekta iznesli plinsko jeklenko, iz katere je uhajal plin, prezračili prostore in opravili meritve koncentracije plinov.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "category": "Požari v naravi oziroma na prostem",
+   "title": "Požari v naravi oziroma na prostem",
+   "text": "Regijski center za obveščanje Maribor Ob 16.55 je v bližini Makedonske ulice v Mariboru gorelo drevo. Gasilci JZ GB Maribor in PGD Maribor - Pobrežje so požar pogasili.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
+  },
+  {
+   "source": "cz",
+   "topic": "bilten",
+   "category": "Požari v komunalnih in drugih zabojnikih",
+   "title": "Požari v komunalnih in drugih zabojnikih",
+   "text": "Regijski center za obveščanje Murska Sobota Ob 7.40 je v naselju Trimlini, občina Lendava, gorela vsebina v zabojniku za odpadke. Požar so pred prihodom gasilcev pogasili zaposleni. Gasilci IGE Lendava in PGD Lendava so iznesli tleče predmete in prezračili prostore.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
+  },
+  {
+   "source": "cz",
+   "topic": "bilten",
+   "category": "Eksplozije",
+   "title": "Eksplozije",
+   "text": "Regijski center za obveščanje Nova Gorica Ob 8.57 je v Biljah v občini Miren - Kostanjevica med delovnim procesom v podjetju prišlo do vžiga in eksplozije hlapov. Eksplozija je poškodovala dve osebi in delno odkrila streho objekta. Gasilci JZ GRD GE Nova Gorica so zavarovali kraj dogodka in prekrili poškodovani del strehe objekta. Reševalci NMP so na kraju oskrbeli poškodovani osebi in eno od njih prepeljali v SB Šempeter.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
    "category": "Nesreče z nevarnimi snovmi",
    "title": "Nesreče z nevarnimi snovmi",
-   "text": "Regijski center za obveščanje Ljubljana Ob 21.12 je na avtocesti med priključkoma Dragomer in Vrhnika v občini Log-Dragomer iz kombiniranega vozila zaradi okvare iztekalo gorivo. Gasilci GB Ljubljana, PGD Verd in Stara Vrhnika so zavarovali kraj dogodka in nevtralizirali izteklo nafto.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
-  },
-  {
-   "source": "cz",
-   "topic": "bilten",
-   "category": "Najdbe neeksplodiranih ubojnih sredstev",
-   "title": "Najdbe neeksplodiranih ubojnih sredstev",
-   "text": "Regijski center za obveščanje Ptuj Ob 13.11 je v gozdu ob Volkmerjevi cesti na Ptuju krajan naletel na neeksplodirano ubojno sredstvo. Pripadnika Državne enote za varstvo pred NUS Zahodnoštajerske regije sta identificirala minometno mino, kalibra 81 mm, nemške izdelave iz obdobja 2. svetovne vojne. Najdbo sta odstranila in odpeljala v začasno skladiščenje do uničenja.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Regijski center za obveščanje Ljubljana Ob 11.55 je na dolenjski avtocesti pri uvozu Ivančna Gorica v smeri Ljubljane tovorno vozilo trčilo v ograjo in poškodovalo rezervoar za gorivo. Gorivo je skoraj v celoti izteklo iz rezervoarja. Gasilci GB Ljubljana, PGD Stična in Ivančna Gorica so zavarovali kraj dogodka in prečrpali preostanek goriva iz rezervoarja. Gorivo se je razlilo po obeh voznih pasovih in po odstavnem pasu na površini okoli 150 kvadratnih metrov. Mimovozeči vozniki so razlito gorivo razvozili še v približni razdalji naslednje 3 kilometre. Gasilci so skupaj z DARS-om pristopili k sanaciji razlitja, za katero so porabili večjo količino absorbenta. O dogodku so bile obveščene pristojne službe. Ob 16.39 je v Celjski ulici v Ljubljani iz osebnega vozila iztekalo gorivo. Gasilci GB Ljubljana zavarovali kraj dogodka, nevtralizirali izteklo gorivo in pod vozilo namestili pivnike. Regijski center za obveščanje Maribor Ob 19.55 so v Ljubljanski ulici v Mariboru stanovalci večstanovanjskega objekta zaznali vonj po plinu. Gasilci JZ GB Maribor so zavarovali kraj dogodka in opravili meritve, ki niso pokazale prisotnosti nevarnih plinov.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
   },
   {
    "source": "cz",
    "topic": "bilten",
    "category": "Tehnična in druga pomoč",
    "title": "Tehnična in druga pomoč",
-   "text": "Regijski center za obveščanje Brežice Ob 14.25 so v Jurčičevi ulici v Brežicah gasilci PGD Brežice s tehničnim posegom odprli vrata stanovanja in oskrbeli onemoglo osebo do prihoda reševalcev NMP. O dogodku so bile obveščene pristojne službe. Regijski center za obveščanje Koper Ob 12.34 se je v marini na Velikem trgu v Izoli zaradi kratkega stika na električni napeljavi iz čolna začel širiti dim. Gasilci PGD Izola in JZ GB Koper so zavarovali kraj dogodka, odklopili akumulator ter s termovizijsko kamero pregledali plovilo. Požara ni bilo. Regijski center za obveščanje Ljubljana Ob 9.29 so v Tbilisijski ulici v Ljubljani gasilci GB Ljubljana s tehničnim posegom odprli vrata in omogočili dostop reševalcem NMP in policistom do preminule osebe. Regijski center za obveščanje Nova Gorica Ob 3.29 se je v Cankarjevi ulici v Novi Gorici kadilo izpod pokrova osebnega avtomobila. Gasilci JZ GRD Nova Gorici so odklopili akumulator. Regijski center za obveščanje Slovenj Gradec Ob 17.47 so na Javorniku v Ravnah na Koroškem gasilci PGE Koroški gasilski zavod s tehničnim posegom iz okvarjenega dvigala rešili ujeto osebo. Ob 21.05 je v Podjunski ulici v Mežici voda zalivala stanovanjsko hišo. Gasilci PGD Mežica so omejili vdor vode v objekt in prečrpali vodo. Ugotovljeno je, da voda teče iz privatnega zemljišča (umeten jez) do ogrožene hiše. Regijski center za obveščanje Trbovlje Ob 9.57 so v Koloniji 1. maja v Trbovljah gasilci PGD Trbovlje-mesto iz večstanovanjskega objekta izčrpali izteklo vodo in zaprli ventil v stanovanju.",
-   "url": "https://www.gov.si/novice/2026-12-22-dnevni-informativni-bilten-centra-za-obvescanje/",
-   "published": "2026-12-22T05:00:00+00:00"
+   "text": "Regijski center za obveščanje Kranj Ob 14.03 so v naselju Sv. Duh, občina Škofja Loka, gasilci PGD Škofja Loka in Virmaše-Sv. Duh s pomočjo avto lestve nudili pomoč reševalcem NMP pri prenosu obolele osebe iz prvega nadstropja stanovanjskega objekta. Ob 18.35 so v Levstikovi ulici v Kranju gasilci GARS Kranj s tehničnim posegom odprli vrata in reševalcem NMP omogočili dostop do obolele osebe. Regijski center za obveščanje Ljubljana Ob 12.40 je v Žaucerjevi ulici v Ljubljani oseba obtičala na balkonu večstanovanjskega objekta. Gasilci GB Ljubljana so s tehničnim posegom odprli vrata stanovanja in osebi omogočili vstop v stanovanje. Ob 12.44 so v Topniški ulici v Ljubljani gasilci GB Ljubljana s tehničnim posegom odprli vrata stanovanja in reševalcem NMP omogočili dostop do onemogle osebe. Regijski center za obveščanje Maribor Ob 11.56 so v Pajkovi ulici v Mariboru gasilci JZ GB Maribor s tehničnim posegom odprli vrata stanovanjskega objekta in omogočili reševalcem NMP dostop do obolele osebe. Regijski center za obveščanje Novo mesto Ob 9.25 se je v naselju Križe, občina Novo mesto, v stanovanjskem objektu nahajala obolela oseba. Gasilci GRC Novo mesto so s tehničnim posegom odprli vhodna vrata in nudili pomoč reševalcem NMP pri prenosu do reševalnega vozila. Oseba je bila prepeljana v SB Novo mesto. Regijski center za obveščanje Slovenj Gradec Ob 15.25 je v naselju Stražišče, občina Ravne na Koroškem, zdrsnilo tovorno vozilo. Gasilci KGZ Ravne so vozilo s tehničnim posegom potegnili nazaj na cestišče. Ob 20.57 je na Mariborski cesti v Dravogradu zaradi okvare vrat v stanovanjskem objektu oseba ostala ujeta v prostoru. Gasilci PGD Dravograd so s tehničnim posegom odprli vrata in osebo rešili.",
+   "url": "https://www.gov.si/novice/2026-12-23-dnevni-informativni-bilten-centra-za-obvescanje/",
+   "published": "2026-12-23T05:00:00+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "sporocila",
+   "category": "Generalna policijska uprava",
+   "title": "Tudi med prazniki bomo policisti skrbeli za vašo varnost",
+   "text": "Pred nami je čas šolskih počitnic, dopustov in obdobje božično-novoletnih praznikov, ki ga zaznamujejo številna druženja, praznične prireditve, potovanja, večja mobilnost ljudi, preživljanje časa z družino in prijatelji, pa tudi pogostejše odsotnosti od doma. Vse to lahko vpliva na varnost ljudi in premoženja, zato smo v tem prazničnem obdobju policisti prilagodili svoje delo.",
+   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129938-tudi-med-prazniki-bomo-policisti-skrbeli-za-vaso-varnost",
+   "published": "2026-12-23T13:11:28+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V Ljubljani je bila ukradena Toyota RAW4",
+   "text": "Preko noči je bila v Ljubljani ukradena Toyota RAV4, reg. št. LJ49-MAD, letnik 2020, bele barve.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129935-v-ljubljani-je-bila-ukradena-toyota-raw4",
+   "published": "2026-12-23T09:26:28+00:00"
   },
   {
    "source": "policija",
@@ -139,69 +166,6 @@
    "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2222 klicev. Med 625 interventnimi dogodki smo policisti med drugim obravnavali 144 prometnih nesreč, 52 kršitev javnega reda in miru ter 57 kaznivih dejanj. V 129 prometnih nesrečah je nastala premoženjska škoda, v 14 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 3 voznike. Zaradi kršitve javnega reda in miru smo opravili 36 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 5 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 18 tatvin, 13 vlomov, 6 poškodovanj tuje stvari, 6 groženj, 4 kazniva dejanja nasilja v družini, 3 povzročitve telesne poškodbe, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop, 1 drzno tatvino, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo. V zadnjih 24 urah je bilo obravnavanih 31 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 29 na območju PU Novo mesto in 2 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (10), Afganistana (5) in Maroka (3).",
    "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129932-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1973",
    "published": "2026-12-23T04:33:29+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "V Celju je bil ukraden Renault modus",
-   "text": "Preko noči je bil v Celju ukraden Renault modus, sive barve, letnik 2011, registrskih oznak CEAC-039.",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129929-v-celju-je-bil-ukraden-renault-modus",
-   "published": "2026-12-22T14:19:43+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Več kot stoletje tradicije in zaupanja. V Muzeju slovenske policije odprli razstavo o policijski konjenici",
-   "text": "V Muzeju slovenske policije na Kotnikovi ulici v Ljubljani smo včeraj, 21. decembra 2026, slovesno odprli občasno razstavo z naslovom \"Policijska konjenica – tradicija, znanje in zaupanje\", posvečeno več kot stoletni tradiciji uporabe konj pri opravljanju policijskih nalog na Slovenskem in več kot petim desetletjem organiziranega delovanja konjeniške policijske enote v Ljubljani.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129926-v-muzeju-slovenske-policije-odprli-razstavo-o-policijski-konjenici-vec-kot-stoletje-tradicije-in-zaupanja",
-   "published": "2026-12-22T11:32:15+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Znani rezultati 14-dnevnega poostrenega nadzora: 526 voznikov pod vplivom alkohola, 92 pod vplivom drog",
-   "text": "Objavljamo rezultate 14-dnevnega nadzora, ko smo policisti v minulih dveh tednih po vsej državi poostreno kontrolirali psihofizično stanje voznikov. Preverjali smo vsebnost alkohola v izdihanem zraku in izvajali preizkuse s sredstvi za hitro ugotavljanje prisotnosti drog v organizmu.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129923-znani-rezultati-14-dnevnega-nadzora-nad-psihofizicnim-stanjem-voznikov",
-   "published": "2026-12-22T10:49:10+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Previdno pri spletnih nakupih, lažnih bančnih sporočilih in obljubah o visokih zaslužkih – opozorilo",
-   "text": "Policija tudi v zadnjih mesecih leta 2026 obravnava številne spletne goljufije, pri katerih storilci z različnimi oblikami zavajanja od oškodovancev pridobivajo denar, podatke plačilnih kartic ali dostop do spletnega bančništva. Skupno smo v letu 2026 prejeli že okoli 2.700 prijav spletnih goljufij, s škodo okoli 53 milijonov evrov. Med pogostejšimi načini izstopajo goljufije pri spletnem nakupovanju in prodaji, zlorabe bančnih podatkov ter lažne investicijske ponudbe.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129917-policija-opozarja-previdno-pri-spletnih-nakupih-laznih-bancnih-sporocilih-in-obljubah-o-visokih-zasluzkih",
-   "published": "2026-12-22T09:05:47+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Varnost med prazniki – vabilo medijem na izjavo za javnost",
-   "text": "Čeprav so varnostne razmere v Sloveniji stabilne, želimo pred šolskimi počitnicami in prihajajočimi prazniki spomniti na nekaj preprostih ukrepov, s katerimi lahko vsak prispeva k temu, da bodo praznična druženja in poti minili kar se da varno. Za ta namen vabimo na izjavo za javnost, ki bo v sredo, 23. decembra 2026 , ob 11. uri pred stavbo Ministrstva za notranje zadeve in javno upravo na Litostrojski cesti 54 v Ljubljani.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129914-varnost-med-prazniki-vabilo-medijem-na-izjavo-za-javnost",
-   "published": "2026-12-22T08:42:06+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "PU Kranj",
-   "title": "Policisti smo s predprazničnim obiskom razveselili tudi otroke v Splošni bolnišnici Jesenice",
-   "text": "Gorenjski policisti smo včeraj, 21. decembra 2026, obiskali otroke na pediatričnem oddelku Splošne bolnišnice Jesenice. Pri obisku so se nam pridružili tudi otroci iz Inštituta Zlata pentljica – otroci z rakom.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-pu-kranj/129911-policisti-smo-s-predpraznicnim-obiskom-razveselili-tudi-otroke-v-splosni-bolnisnici-jesenice",
-   "published": "2026-12-22T08:00:03+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Ob odpiranju slovenskih smučišč bomo opozorili na varnost na snegu – vabilo na novinarsko konferenco",
-   "text": "Ob odpiranju slovenskih smučišč in pred božično-novoletnimi prazniki skupaj s Smučarsko zvezo Slovenije in Združenjem slovenskih žičničarjev pripravljamo novinarsko konferenco o varnosti na smučiščih, ki bo v torek, 22. decembra 2026 , ob 10.00 v sejni sobi Smučarske zveze Slovenije, Podutiška cesta 146, Ljubljana.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129908-ob-odpiranju-slovenskih-smucisc-bomo-opozorili-na-varnost-na-snegu-vabilo-na-novinarsko-konferenco",
-   "published": "2026-12-22T06:36:46+00:00"
   }
  ]
 }
