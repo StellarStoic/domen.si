@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-23T16:20:57.238643+00:00",
+ "builtAt": "2026-12-24T06:20:58.658535+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-22T16:20:57.238643+00:00",
-  "to": "2026-12-23T16:20:57.238643+00:00"
+  "from": "2026-12-23T06:20:58.658535+00:00",
+  "to": "2026-12-24T06:20:58.658535+00:00"
  },
  "counts": {
-  "total": 14,
+  "total": 17,
   "cz": 11,
-  "policija": 3
+  "policija": 6
  },
  "bulletin": {
   "day": "23. 12. 2026",
@@ -142,6 +142,42 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2602 klicev. Med 680 interventnimi dogodki smo policisti med drugim obravnavali 172 prometnih nesreč, 64 kršitev javnega reda in miru, ter 74 kaznivih dejanj. V 156 prometnih nesrečah je nastala premoženjska škoda, v 11 nesrečah so bili udeleženci lažje in v 5 nesrečah huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 48 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 6 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 22 tatvin, 18 vlomov, 9 poškodovanj tuje stvari, 8 kaznivih dejanj nasilja v družini, 6 povzročitev telesne poškodbe, 5 groženj, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop in 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 36 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 32 na območju PU Novo mesto in 4 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (13), Bangladeša (10) in Eritreje (5).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129947-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1975",
+   "published": "2026-12-24T04:22:16+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2602 klicev. Med 680 interventnimi dogodki smo policisti med drugim obravnavali 172 prometnih nesreč, 64 kršitev javnega reda in miru, ter 74 kaznivih dejanj. V 156 prometnih nesrečah je nastala premoženjska škoda, v 11 nesrečah so bili udeleženci lažje in v 5 nesrečah huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 48 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 6 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 22 tatvin, 18 vlomov, 9 poškodovanj tuje stvari, 8 kaznivih dejanj nasilja v družini, 6 povzročitev telesne poškodbe, 5 groženj, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop in 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 36 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 32 na območju PU Novo mesto in 4 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (13), Bangladeša (10) in Eritreje (5).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129944-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1974",
+   "published": "2026-12-24T04:22:07+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V Mariboru je bila ukradena Fiat panda",
+   "text": "V noči na 24. 12. 2026 je bil v Mariboru ukraden osebni avtomobil Fiat panda 1.2, letnik 2020, bele barve, z registrsko tablico MB EG-343.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129941-v-mariboru-je-bila-ukradena-fiat-panda",
+   "published": "2026-12-24T04:17:35+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "sporocila",
+   "category": "Generalna policijska uprava",
+   "title": "Vesel božič in srečno 2027!",
+   "text": "Ko si ob koncu leta izmenjujemo lepe želje in drobne pozornosti, se velja spomniti na nekaj, česar ne moremo položiti pod božično drevesce, a sodi med najdragocenejše darove – občutek varnosti. Najdemo ga predvsem v vsakdanjih trenutkih, v brezskrbnem koraku na poti, v miru domačega zavetja in zavedanju, da so naši najdražji na varnem.",
+   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129899-vesel-bozic-in-srecno-2027",
+   "published": "2026-12-24T02:54:02+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "Generalna policijska uprava",
    "title": "Tudi med prazniki bomo policisti skrbeli za vašo varnost",
@@ -157,15 +193,6 @@
    "text": "Preko noči je bila v Ljubljani ukradena Toyota RAV4, reg. št. LJ49-MAD, letnik 2020, bele barve.",
    "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129935-v-ljubljani-je-bila-ukradena-toyota-raw4",
    "published": "2026-12-23T09:26:28+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2222 klicev. Med 625 interventnimi dogodki smo policisti med drugim obravnavali 144 prometnih nesreč, 52 kršitev javnega reda in miru ter 57 kaznivih dejanj. V 129 prometnih nesrečah je nastala premoženjska škoda, v 14 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 3 voznike. Zaradi kršitve javnega reda in miru smo opravili 36 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 5 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Med kaznivimi dejanji smo zabeležili 18 tatvin, 13 vlomov, 6 poškodovanj tuje stvari, 6 groženj, 4 kazniva dejanja nasilja v družini, 3 povzročitve telesne poškodbe, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop, 1 drzno tatvino, 1 preprečitev uradnega dejanja oz. napada na pooblaščeno osebo. V zadnjih 24 urah je bilo obravnavanih 31 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 29 na območju PU Novo mesto in 2 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (10), Afganistana (5) in Maroka (3).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129932-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1973",
-   "published": "2026-12-23T04:33:29+00:00"
   }
  ]
 }
