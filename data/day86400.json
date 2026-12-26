@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-25T16:20:57.495683+00:00",
+ "builtAt": "2026-12-26T06:20:57.647157+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-24T16:20:57.495683+00:00",
-  "to": "2026-12-25T16:20:57.495683+00:00"
+  "from": "2026-12-25T06:20:57.647157+00:00",
+  "to": "2026-12-26T06:20:57.647157+00:00"
  },
  "counts": {
-  "total": 11,
+  "total": 12,
   "cz": 9,
-  "policija": 2
+  "policija": 3
  },
  "bulletin": {
   "day": "25. 12. 2026",
@@ -122,21 +122,30 @@
   },
   {
    "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Minister Matoz in v. d. generalnega direktorja policije Slokan na božični večer obiskala policiste v Ljubljani",
-   "text": "Minister za notranje zadeve in javno upravo Franci Matoz ter vršilec dolžnosti generalnega direktorja policije dr. Simon Slokan sta na večer pred božičem obiskala policistke in policiste v Ljubljani.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129962-minister-matoz-in-v-d-generalnega-direktorja-policije-slokan-na-bozicni-vecer-obiskala-policiste-v-ljubljani",
-   "published": "2026-12-25T08:56:26+00:00"
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1379 klicev. Med 414 interventnimi dogodki smo policisti med drugim obravnavali 53 prometnih nesreč, 44 kršitev javnega reda in miru ter 26 kaznivih dejanj. V 48 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 29 intervencij na javnem kraju, 15 pa v zasebnih prostorih. 6 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 6 vlomov, 6 tatvin, 5 kaznivih dejanj nasilja v družini, 3 poškodovanja tuje stvari, 2 povzročitvi telesne poškodbe, 2 grožnji, 1 rop, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 55 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 39 na območju PU Novo mesto, 9 na območju PU Ljubljana in 7 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (28), Afganistana (8) in Sudana (6).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129968-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1978",
+   "published": "2026-12-26T04:47:59+00:00"
   },
   {
    "source": "policija",
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2263 klicev. Med 620 interventnimi dogodki smo policisti med drugim obravnavali 107 prometnih nesreč, 49 kršitev javnega reda in miru ter 58 kaznivih dejanj. V 101 prometnih nesrečah je nastala premoženjska škoda, v 5 nesrečah so bili udeleženci lažje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 30 intervencij na javnem kraju, 19 pa v zasebnih prostorih. 4 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 5 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 17 tatvin, 11 vlomov, 8 povzročitev telesne poškodbe, 8 poškodovanj tuje stvari, 4 kazniva dejanja nasilja v družini, 4 grožnje, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 rop, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 89 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 63 na območju PU Novo mesto, 22 na območju PU Maribor, 4 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (26), Afganistana (22), Palestine (13).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129959-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1976",
-   "published": "2026-12-25T04:58:54+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1379 klicev. Med 414 interventnimi dogodki smo policisti med drugim obravnavali 53 prometnih nesreč, 44 kršitev javnega reda in miru ter 26 kaznivih dejanj. V 48 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 6 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 29 intervencij na javnem kraju, 15 pa v zasebnih prostorih. 6 kršiteljev, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 6 vlomov, 6 tatvin, 5 kaznivih dejanj nasilja v družini, 3 poškodovanja tuje stvari, 2 povzročitvi telesne poškodbe, 2 grožnji, 1 rop, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 55 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 39 na območju PU Novo mesto, 9 na območju PU Ljubljana in 7 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (28), Afganistana (8) in Sudana (6).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129965-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1977",
+   "published": "2026-12-26T04:47:51+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "sporocila",
+   "category": "Generalna policijska uprava",
+   "title": "Minister Matoz in v. d. generalnega direktorja policije Slokan na božični večer obiskala policiste v Ljubljani",
+   "text": "Minister za notranje zadeve in javno upravo Franci Matoz ter vršilec dolžnosti generalnega direktorja policije dr. Simon Slokan sta na večer pred božičem obiskala policistke in policiste v Ljubljani.",
+   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129962-minister-matoz-in-v-d-generalnega-direktorja-policije-slokan-na-bozicni-vecer-obiskala-policiste-v-ljubljani",
+   "published": "2026-12-25T08:56:26+00:00"
   }
  ]
 }
