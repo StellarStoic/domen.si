@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-27T16:20:57.226718+00:00",
+ "builtAt": "2026-12-28T06:20:57.497641+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-26T16:20:57.226718+00:00",
-  "to": "2026-12-27T16:20:57.226718+00:00"
+  "from": "2026-12-27T06:20:57.497641+00:00",
+  "to": "2026-12-28T06:20:57.497641+00:00"
  },
  "counts": {
-  "total": 11,
+  "total": 10,
   "cz": 9,
-  "policija": 2
+  "policija": 1
  },
  "bulletin": {
   "day": "27. 12. 2026",
@@ -26,7 +26,6 @@
  },
  "failures": [],
  "categories": [
-  "Generalna policijska uprava",
   "Nesreče pri športnih, rekreativnih in drugih aktivnostih",
   "Nesreče v cestnem prometu",
   "Policija",
@@ -125,18 +124,9 @@
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1724 klicev. Med 509 interventnimi dogodki smo policisti med drugim obravnavali 66 prometnih nesreč, 53 kršitev javnega reda in miru ter 39 kaznivih dejanj. V 63 prometnih nesrečah je nastala premoženjska škoda, v 3 nesrečah so bili udeleženci lažje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 8 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 6 voznikov. Zaradi kršitve javnega reda in miru smo opravili 35 intervencij na javnem kraju, 18 pa v zasebnih prostorih. 4 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 13 vlomov, 8 povzročitev telesne poškodbe, 8 poškodovanj tuje stvari, 3 tatvine, 3 grožnje, 2 ponarejanji listin, 1 kaznivo dejanje v zvezi s prepovedanimi drogami, 1 kaznivo dejanje nasilja v družini. V zadnjih 24 urah je bilo obravnavanih 59 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 56 na območju PU Novo mesto, 3 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (37), Bangladeša (6), Pakistana (5).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129971-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1979",
-   "published": "2026-12-27T04:28:32+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "sporocila",
-   "category": "Generalna policijska uprava",
-   "title": "Ljubitelji zgodovine, policijski muzej vas vabi na dan odprtih vrat!",
-   "text": "Muzej slovenske policije vse ljubitelje zgodovine vabi na dan odprtih vrat, ki bo v torek, 29. decembra 2026, med 9. in 13. uro.",
-   "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/129953-ljubitelji-zgodovine-policijski-muzej-vas-vabi-na-dan-odprtih-vrat",
-   "published": "2026-12-26T18:36:46+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1353 klicev. Med 420 interventnimi dogodki smo policisti med drugim obravnavali 50 prometnih nesreč, 41 kršitev javnega reda in miru ter 40 kaznivih dejanj. V 47 prometnih nesrečah je nastala premoženjska škoda, v 2 nesrečah so bili udeleženci lažje, v 1 nesreči huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 5 voznikov. Zaradi kršitve javnega reda in miru smo opravili 30 intervencij na javnem kraju, 11 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 12 vlomov, 9 tatvin, 8 poškodovanj tuje stvari, 7 povzročitev telesne poškodbe, 3 kazniva dejanja nasilja v družini, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 65 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 52 na območju PU Novo mesto, 11 na območju PU Ljubljana, 2 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (28), Sudana (13), Afganistana (8).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129974-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1980",
+   "published": "2026-12-28T04:51:58+00:00"
   }
  ]
 }
