@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-28T16:20:13.602454+00:00",
+ "builtAt": "2026-12-29T06:20:17.137393+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-27T16:20:13.602454+00:00",
-  "to": "2026-12-28T16:20:13.602454+00:00"
+  "from": "2026-12-28T06:20:17.137393+00:00",
+  "to": "2026-12-29T06:20:17.137393+00:00"
  },
  "counts": {
-  "total": 11,
+  "total": 12,
   "cz": 9,
-  "policija": 2
+  "policija": 3
  },
  "bulletin": {
   "day": "28. 12. 2026",
@@ -123,19 +123,28 @@
    "source": "policija",
    "topic": "dogodki",
    "category": "Policija",
-   "title": "Stanje prometne varnosti 2026 (od 21. do 27. decembra)",
-   "text": "V preteklem tednu se je na slovenskih cestah zgodila 1 smrtna prometna nesreča, v kateri je umrla 1 oseba. V letošnjem letu so slovenske ceste terjale 87 smrtnih žrtev, v enakem obdobju lanskega leta pa 91 smrtnih žrtev.",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129983-stanje-prometne-varnosti-2026-od-21-do-27-decembra",
-   "published": "2026-12-28T11:08:37+00:00"
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2203 klicev. Med 596 interventnimi dogodki smo policisti med drugim obravnavali 104 prometne nesreče, 47 kršitev javnega reda in miru ter 80 kaznivih dejanj. V 93 prometnih nesrečah je nastala premoženjska škoda, v 9 nesrečah so bili udeleženci lažje, v 2 nesrečah pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 8 voznikom zasegli vozilo. Zaradi kršitve javnega reda in miru smo opravili 30 intervencij na javnem kraju, 17 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 23 vlomov, 23 tatvin, 8 povzročitev telesne poškodbe, 8 poškodovanj tuje stvari, 5 drznih tatvin, 5 kaznivih dejanj nasilja v družini, 4 grožnje, 3 ponarejanja denarja ter 1 kaznivo dejanje v zvezi s prepovedanimi drogami. V zadnjih 24 urah je bilo obravnavanih 29 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 23 na območju PU Novo mesto, 3 na območju PU Koper, 2 na območju PU Ljubljana in 1 na območju PU Kranj. Med njimi smo obravnavali največ državljanov Bangladeša (12), Afganistana (7), Alžirije (3)",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129998-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1981",
+   "published": "2026-12-29T04:42:44+00:00"
   },
   {
    "source": "policija",
    "topic": "dogodki",
    "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1353 klicev. Med 420 interventnimi dogodki smo policisti med drugim obravnavali 50 prometnih nesreč, 41 kršitev javnega reda in miru ter 40 kaznivih dejanj. V 47 prometnih nesrečah je nastala premoženjska škoda, v 2 nesrečah so bili udeleženci lažje, v 1 nesreči huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 7 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 5 voznikov. Zaradi kršitve javnega reda in miru smo opravili 30 intervencij na javnem kraju, 11 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 12 vlomov, 9 tatvin, 8 poškodovanj tuje stvari, 7 povzročitev telesne poškodbe, 3 kazniva dejanja nasilja v družini, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 65 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 52 na območju PU Novo mesto, 11 na območju PU Ljubljana, 2 na območju PU Koper. Med njimi smo obravnavali največ državljanov Bangladeša (28), Sudana (13), Afganistana (8).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129974-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1980",
-   "published": "2026-12-28T04:51:58+00:00"
+   "title": "V Ljubljani je bil ukraden Volkswagen caddy",
+   "text": "Med 24. in 28.12. 2026 je bil v Ljubljani ukraden osebni avtomobil Volkswagen caddy 2.0 TDI, temno sivo-modre barve, letnik 2022, registrskih oznak LJ34-UGB.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129995-v-ljubljani-je-bil-ukraden-volkswagen-caddy-2",
+   "published": "2026-12-28T19:35:01+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Stanje prometne varnosti 2026 (od 21. do 27. decembra)",
+   "text": "V preteklem tednu se je na slovenskih cestah zgodila 1 smrtna prometna nesreča, v kateri je umrla 1 oseba. V letošnjem letu so slovenske ceste terjale 87 smrtnih žrtev, v enakem obdobju lanskega leta pa 91 smrtnih žrtev.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129983-stanje-prometne-varnosti-2026-od-21-do-27-decembra",
+   "published": "2026-12-28T11:08:37+00:00"
   }
  ]
 }
