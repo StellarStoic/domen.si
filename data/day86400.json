@@ -1,14 +1,14 @@
 {
- "builtAt": "2026-12-29T16:20:17.095777+00:00",
+ "builtAt": "2026-12-30T06:20:17.429121+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-28T16:20:17.095777+00:00",
-  "to": "2026-12-29T16:20:17.095777+00:00"
+  "from": "2026-12-29T06:20:17.429121+00:00",
+  "to": "2026-12-30T06:20:17.429121+00:00"
  },
  "counts": {
-  "total": 12,
+  "total": 11,
   "cz": 9,
-  "policija": 3
+  "policija": 2
  },
  "bulletin": {
   "day": "29. 12. 2026",
@@ -122,30 +122,21 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2171 klicev. Med 598 interventnimi dogodki smo policisti med drugim obravnavali 107 prometnih nesreč, 57 kršitev javnega reda in miru ter 61 kaznivih dejanj. V 102 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lahko in v 1 nesreči hudo telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 4 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 43 intervencij na javnem kraju, 14 pa v zasebnih prostorih. 3 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 19 vlomov, 13 tatvin, po 9 povzročitev telesne poškodbe in poškodovanj tuje stvari, 5 kaznivih dejanj nasilja v družini, po 2 ponarejanji listin in ponarejanji denarja ter po 1 rop in preprečitev uradnega dejanja oz. napada na pooblaščeno osebo. V zadnjih 24 urah je bilo obravnavanih 55 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 49 na območju PU Novo mesto, 4 na območju PU Koper ter po 1 na območju PU Kranj in PU Ljubljana. Med njimi smo obravnavali največ, 17 državljanov Afganistana, 7 Pakistana in 6 Turčije.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130004-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1982",
+   "published": "2026-12-30T04:36:58+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "Generalna policijska uprava",
    "title": "V slovenskih gorah so zahtevne zimske razmere, opozarjamo na previdnost - vabilo medijem",
    "text": "Predstavnika Policije in Gorske reševalne službe bosta predstavila trenutne zimske razmere v slovenskih gorah in priporočila za varen obisk gora med prazniki.",
    "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/130001-v-slovenskih-gorah-so-zahtevne-zimske-razmere-opozarjamo-na-previdnost-vabilo-medijem",
    "published": "2026-12-29T13:45:38+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2203 klicev. Med 596 interventnimi dogodki smo policisti med drugim obravnavali 104 prometne nesreče, 47 kršitev javnega reda in miru ter 80 kaznivih dejanj. V 93 prometnih nesrečah je nastala premoženjska škoda, v 9 nesrečah so bili udeleženci lažje, v 2 nesrečah pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 8 voznikom zasegli vozilo. Zaradi kršitve javnega reda in miru smo opravili 30 intervencij na javnem kraju, 17 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 23 vlomov, 23 tatvin, 8 povzročitev telesne poškodbe, 8 poškodovanj tuje stvari, 5 drznih tatvin, 5 kaznivih dejanj nasilja v družini, 4 grožnje, 3 ponarejanja denarja ter 1 kaznivo dejanje v zvezi s prepovedanimi drogami. V zadnjih 24 urah je bilo obravnavanih 29 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 23 na območju PU Novo mesto, 3 na območju PU Koper, 2 na območju PU Ljubljana in 1 na območju PU Kranj. Med njimi smo obravnavali največ državljanov Bangladeša (12), Afganistana (7), Alžirije (3)",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129998-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1981",
-   "published": "2026-12-29T04:42:44+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "V Ljubljani je bil ukraden Volkswagen caddy",
-   "text": "Med 24. in 28.12. 2026 je bil v Ljubljani ukraden osebni avtomobil Volkswagen caddy 2.0 TDI, temno sivo-modre barve, letnik 2022, registrskih oznak LJ34-UGB.",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/129995-v-ljubljani-je-bil-ukraden-volkswagen-caddy-2",
-   "published": "2026-12-28T19:35:01+00:00"
   }
  ]
 }
