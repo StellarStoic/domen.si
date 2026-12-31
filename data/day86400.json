@@ -1,9 +1,9 @@
 {
- "builtAt": "2026-12-30T16:20:16.913416+00:00",
+ "builtAt": "2026-12-31T06:20:17.397050+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-29T16:20:16.913416+00:00",
-  "to": "2026-12-30T16:20:16.913416+00:00"
+  "from": "2026-12-30T06:20:17.397050+00:00",
+  "to": "2026-12-31T06:20:17.397050+00:00"
  },
  "counts": {
   "total": 13,
@@ -133,6 +133,15 @@
   },
   {
    "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2170 klicev. Med 617 interventnimi dogodki smo policisti med drugim obravnavali 106 prometnih nesreč, 52 kršitev javnega reda in miru ter 52 kaznivih dejanj. V 97 prometnih nesrečah je nastala premoženjska škoda, v 8 nesrečah so bili udeleženci lažje, v 1 nesreči pa huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 8 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 7 voznikov. Zaradi kršitve javnega reda in miru smo opravili 36 intervencij na javnem kraju, 16 pa v zasebnih prostorih. 3 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 16 tatvin, 13 vlomov, 9 poškodovanj tuje stvari, 3 kazniva dejanja nasilja v družini, 2 povzročitvi telesne poškodbe, 2 ropa, 2 kaznivi dejanji v zvezi s prepovedanimi drogami, 2 ponarejanji denarja, 1 ponarejanje listin, 1 drzno tatvino in 1 grožnjo. V zadnjih 24 urah je bilo obravnavanih 61 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 48 na območju PU Novo mesto, 8 na območju PU Maribor, 5 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Afganistana (29), Bangladeša (13) in Alžirije (3).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130022-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1983",
+   "published": "2026-12-31T05:05:07+00:00"
+  },
+  {
+   "source": "policija",
    "topic": "sporocila",
    "category": "PU Kranj",
    "title": "Spremenjen prometni režim zaradi tekmovanj 66. Pokal Vitranc in Pokljuka 2027 – nasveti za obiskovalce in navijače",
@@ -148,15 +157,6 @@
    "text": "Pred nami so novoletni prazniki, ko se številni ljubitelji gora odločajo za obisk planinskih poti in vrhov. Čeprav je v slovenskih gorah za ta letni čas razmeroma malo snega, to še ne pomeni, da so razmere varne. Nasprotno, zaradi neobičajnih vremenskih razmer, poledenelih poti, pomrznjenega snega in lokalnih nanosov napihanega snega so lahko tudi na videz nezahtevne ture nevarne. Gorski reševalci zato obiskovalce gora pozivamo k previdnosti, odgovornemu načrtovanju tur in pravočasnemu prilagajanju razmeram.",
    "url": "https://www.policija.si/medijsko-sredisce/sporocila-za-javnost/sporocila-za-javnost-gpue/130010-naj-bodo-praznicni-dnevi-v-gorah-varni-tam-so-trenutno-netipicne-razmere-zato-previdno",
    "published": "2026-12-30T10:52:08+00:00"
-  },
-  {
-   "source": "policija",
-   "topic": "dogodki",
-   "category": "Policija",
-   "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2171 klicev. Med 598 interventnimi dogodki smo policisti med drugim obravnavali 107 prometnih nesreč, 57 kršitev javnega reda in miru ter 61 kaznivih dejanj. V 102 prometnih nesrečah je nastala premoženjska škoda, v 4 nesrečah so bili udeleženci lahko in v 1 nesreči hudo telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 4 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 43 intervencij na javnem kraju, 14 pa v zasebnih prostorih. 3 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 2 osebama izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 19 vlomov, 13 tatvin, po 9 povzročitev telesne poškodbe in poškodovanj tuje stvari, 5 kaznivih dejanj nasilja v družini, po 2 ponarejanji listin in ponarejanji denarja ter po 1 rop in preprečitev uradnega dejanja oz. napada na pooblaščeno osebo. V zadnjih 24 urah je bilo obravnavanih 55 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 49 na območju PU Novo mesto, 4 na območju PU Koper ter po 1 na območju PU Kranj in PU Ljubljana. Med njimi smo obravnavali največ, 17 državljanov Afganistana, 7 Pakistana in 6 Turčije.",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130004-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1982",
-   "published": "2026-12-30T04:36:58+00:00"
   }
  ]
 }
