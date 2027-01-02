@@ -1,14 +1,14 @@
 {
- "builtAt": "2027-01-01T16:20:16.804047+00:00",
+ "builtAt": "2027-01-02T06:20:18.123117+00:00",
  "window": {
   "hours": 24,
-  "from": "2026-12-31T16:20:16.804047+00:00",
-  "to": "2027-01-01T16:20:16.804047+00:00"
+  "from": "2027-01-01T06:20:18.123117+00:00",
+  "to": "2027-01-02T06:20:18.123117+00:00"
  },
  "counts": {
-  "total": 12,
+  "total": 13,
   "cz": 11,
-  "policija": 1
+  "policija": 2
  },
  "bulletin": {
   "day": "1. 1. 2027",
@@ -144,9 +144,18 @@
    "topic": "dogodki",
    "category": "Policija",
    "title": "Kratek statistični pregled dogodkov v zadnjih 24 urah",
-   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 2510 klicev. Med 729 interventnimi dogodki smo policisti med drugim obravnavali 92 prometnih nesreč, 107 kršitev javnega reda in miru ter 59 kaznivih dejanj. V 78 prometnih nesrečah je nastala premoženjska škoda, v 13 nesrečah so bili udeleženci lažje, v 1 nesreči huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 5 voznikom zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 73 intervencij na javnem kraju, 34 pa v zasebnih prostorih. 4 kršitelje, ki so kljub opozorilu nadaljevali s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 4 osebam izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 14 poškodovanj tuje stvari, 11 povzročitev telesne poškodbe, 11 vlomov, 11 tatvin, 4 kazniva dejanja nasilja v družini, 3 ponarejanja denarja, 3 grožnje, 2 ropa. V zadnjih 24 urah je bilo obravnavanih 63 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 60 na območju PU Novo mesto, 3 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (44), Pakistana (8), Indije (3).",
-   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130025-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1984",
-   "published": "2027-01-01T04:39:44+00:00"
+   "text": "V zadnjih 24 urah je bilo na interventni številki policije '113' zabeleženih 1295 klicev. Med 387 interventnimi dogodki smo policisti med drugim obravnavali 51 prometnih nesreč, 29 kršitev javnega reda in miru ter 44 kaznivih dejanj. V 48 prometnih nesrečah je nastala premoženjska škoda, v 2 nesrečah so bili udeleženci lažje, v 1 nesreči huje telesno poškodovani. Zaradi storitve hujših prekrškov v cestnem prometu smo 1 vozniku zasegli vozilo, zaradi vožnje pod vplivom alkohola pa smo pridržali 2 voznika. Zaradi kršitve javnega reda in miru smo opravili 15 intervencij na javnem kraju, 14 pa v zasebnih prostorih. 2 kršitelja, ki sta kljub opozorilu nadaljevala s prekrškom, smo pridržali. Da bi zaščitili žrtve nasilja v družini smo 1 osebi izrekli ukrep prepovedi približevanja. Med kaznivimi dejanji smo zabeležili 13 poškodovanj tuje stvari, 10 tatvin, 5 povzročitev telesne poškodbe, 5 vlomov, 4 kazniva dejanja v zvezi s prepovedanimi drogami, 2 kaznivi dejanji nasilja v družini, 2 grožnji, 1 ponarejanje listin, 1 rop, 1 drzno tatvino. V zadnjih 24 urah je bilo obravnavanih 45 oseb zaradi nezakonitega vstopa na meji z Republiko Hrvaško in sicer 41 na območju PU Novo mesto, 4 na območju PU Ljubljana. Med njimi smo obravnavali največ državljanov Bangladeša (33), Pakistana (3), Afganistana (2).",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130031-kratek-statisticni-pregled-dogodkov-v-zadnjih-24-urah-1985",
+   "published": "2027-01-02T04:59:54+00:00"
+  },
+  {
+   "source": "policija",
+   "topic": "dogodki",
+   "category": "Policija",
+   "title": "V okolici Maribora ukraden Renault clio",
+   "text": "1. 1. 2027 v večernem času je bil v okolici Maribora ukraden osebni avtomobil Renault clio, rdeče barve, letnik 2009, registrskih oznak MB ZU-993.",
+   "url": "https://www.policija.si/medijsko-sredisce/dogodki-v-zadnjih-24-urah/130028-v-okolici-maribora-ukraden-renault-clio-3",
+   "published": "2027-01-02T00:22:09+00:00"
   }
  ]
 }
